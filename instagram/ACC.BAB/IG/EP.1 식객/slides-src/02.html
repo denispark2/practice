@@ -1,0 +1,40 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+:root{--navy:#082E73;--blue:#105AFB;--sky:#A4C1F9;--ink:#151922;--warn:#FFD54A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+body{font-family:'Noto Sans KR',sans-serif;color:#fff;letter-spacing:-0.015em}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#C9CED8}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.ph.empty{background:#C9CED8;display:flex;align-items:center;justify-content:center;color:#5A6170;font:500 30px 'Noto Sans KR'}
+.fadeB{position:absolute;left:0;right:0;bottom:0;height:620px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.35) 55%,rgba(0,0,0,.62))}
+.title{position:absolute;left:60px;width:960px;font:700 67px/1.36 'Noto Sans KR';letter-spacing:-0.07em;white-space:nowrap}
+.label{position:absolute;left:0;right:0;bottom:52px;text-align:center;font:700 17px 'Noto Sans KR';letter-spacing:.1em;opacity:.9}
+.stop{position:absolute;left:0;right:0;bottom:110px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.num{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--ink);font:900 30px/58px 'Noto Sans KR'}
+.name{font:700 66px/1.2 'Noto Sans KR';letter-spacing:-0.03em}
+.desc{font:400 34px/1.6 'Noto Sans KR';letter-spacing:-0.02em;opacity:.95}
+.walk{font:500 26px 'Noto Sans KR';color:#E3E8F2;opacity:.9}
+.walk b.todo{color:var(--warn)}
+.tag{position:absolute;display:flex;flex-direction:column;gap:8px}
+.tag .sw{display:flex;gap:6px}.tag .sw i{width:36px;height:36px;border:3px solid #fff;display:block}
+.tag .lb{background:#fff;color:var(--ink);border:2px solid var(--ink);font:500 26px 'Noto Sans KR';padding:10px 18px;letter-spacing:-0.02em;white-space:nowrap}
+.cut{position:absolute;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
+</style></head><body><div class="s">
+<style>ul{position:absolute;left:60px;top:300px;list-style:none;display:flex;flex-direction:column;gap:40px}
+li{display:flex;align-items:center;gap:20px;font:500 36px 'Noto Sans KR';letter-spacing:-0.02em} li b{font-weight:500} li em{font:400 25px 'Noto Sans KR';font-style:normal;opacity:.85}
+.d{width:12px;height:12px;border-radius:50%;background:#fff;flex:none} .rail{position:absolute;left:65px;top:318px;height:300px;border-left:2px dotted rgba(255,255,255,.55)}</style>
+<div class="ph" style="background-image:url(../photos/sikgaek-poster.jpg)"></div><div style="position:absolute;inset:0;background:rgba(18,22,32,.62)"></div>
+<div style="position:absolute;left:60px;top:110px;font:700 34px 'Noto Sans KR';letter-spacing:-0.02em">식객 보고 뭐 먹을 지 고민은 그만!</div>
+<div style="position:absolute;left:60px;top:160px;font:700 58px 'Noto Sans KR';letter-spacing:-0.03em">혼자 둘러보기 좋은 동명동 3시간 코스</div>
+<div class="rail"></div><ul><li><span class="d"></span><b>식객: 맛의 뒤편</b><em>| 전시 · 45분</em></li><li><span class="d"></span><b>아라타</b><em>| 식당 · 45분 + 웨이팅</em></li><li><span class="d"></span><b>여행자의 ZIP</b><em>| 관광 스폿 · 30분</em></li><li><span class="d"></span><b>비미</b><em>| 카페 · 30분</em></li><li><span class="d"></span><b>여덟번째파장하우스</b><em>| 소품숍 · 20분</em></li></ul>
+<svg width="1080" height="1350" style="position:absolute;inset:0">
+ <path d="M400 1350 L380 900 C 420 720, 520 600, 700 520 L 860 440 L 1080 430 L 1080 1350 Z" fill="#D9DDE4" opacity=".93"/>
+ <polyline points="584,1340 586,1180 592,880 712,756 746,592 770,470" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><polyline points="380,900 592,880 760,830 896,853 1060,900" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><polyline points="560,680 650,661 818,637 1060,560" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><polyline points="840,470 812,605 800,707 764,899 720,1100" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><polyline points="390,1160 586,1180 760,1200 1060,1170" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+ <polyline points="470,1240 586,1180 592,880 712,756 640,688 712,756 760,830 896,853 760,830 800,707 812,605 966,522 812,605 800,707 764,899 790,935" fill="none" stroke="#151922" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="470" cy="1240" r="24" fill="#151922" stroke="#fff" stroke-width="4"/><text x="470" y="1250" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="26" fill="#fff">1</text><circle cx="640" cy="688" r="24" fill="#151922" stroke="#fff" stroke-width="4"/><text x="640" y="698" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="26" fill="#fff">2</text><circle cx="896" cy="853" r="24" fill="#151922" stroke="#fff" stroke-width="4"/><text x="896" y="863" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="26" fill="#fff">3</text><circle cx="966" cy="522" r="24" fill="#151922" stroke="#fff" stroke-width="4"/><text x="966" y="532" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="26" fill="#fff">4</text><circle cx="790" cy="935" r="24" fill="#151922" stroke="#fff" stroke-width="4"/><text x="790" y="945" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="26" fill="#fff">5</text>
+</svg>
+<img class="cut" src="../cutouts/arata-1-1.png" style="width:360px;right:30px;top:270px">
+<img class="cut" src="../cutouts/bimi-2-1.png" style="width:300px;right:360px;top:560px">
+<img class="cut" src="../cutouts/bimi-1-1.png" style="width:300px;left:40px;top:860px">
+</div></body></html>

@@ -1,0 +1,22 @@
+{
+  "status": "검토용 제안 (상상); 자동 적용 안 함",
+  "checked_date": "2026-11-27",
+  "apply_by_default": false,
+  "restaurant": {
+    "binned_approximation_minutes": 57.75,
+    "proposed_planning_minutes": 60,
+    "observed_local_mean_minutes": null,
+    "source": "https://hrcopinion.co.kr/wp-content/uploads/2021/06/136-1-%EA%B2%B0%EA%B3%BC%ED%91%9C_%ED%95%9C%EA%B5%AD%EB%A6%AC%EC%84%9C%EC%B9%98-%EC%A3%BC%EA%B0%84%EB%A6%AC%ED%8F%AC%ED%8A%B8_%EC%97%AC%EB%A1%A0%EC%86%8D%EC%9D%98%EC%97%AC%EB%A1%A0-%EC%A0%9C136-1%ED%98%B82021%EB%85%84-6%EC%9B%94-30%EC%9D%BC_%EC%BD%94%EB%A1%9C%EB%82%9819-35%EC%B0%A8-%EC%9D%B8%EC%8B%9D%EC%A1%B0%EC%82%AC.pdf"
+  },
+  "cafe": {
+    "reported_secondary_mean_minutes": 84,
+    "proposed_planning_minutes": 90,
+    "observed_local_mean_minutes": null,
+    "source": "https://www.mhdata.or.kr/bbs/board.php?bo_table=koreadata&wr_id=224",
+    "primary_chart_verified": false
+  },
+  "observed_local_status": "확인 못 함",
+  "external_wait_included": false,
+  "transfer_included": false,
+  "proposal_sum_minutes": 150
+}

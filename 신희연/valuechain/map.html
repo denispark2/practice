@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY 밸류체인 맵</title>
+<!--
+  원본 표: valuechain/to-check.md 1장 표 (구간 · 단계 · 누가 · 무엇을 · 돈 · 데이터(표) · 상태 · 표시)
+  고치는 순서: ① to-check.md 표를 먼저 고친다 → ② 아래 STAGES 배열을 표와 똑같이 고친다 → ③ 새로고침하면 다시 그려진다
+  규칙: 표에 없는 내용은 더하지 않는다. 미정 · (상상) · 제안 · 계획은 점선으로 그린다.
+-->
+<style>
+:root{
+  --navy:#1F2A44; --cream:#F5F1E8; --orange:#E8792B; --bg:#FBF9F4; --muted:#6f7486;
+  --bottleneck:#C0392B; --cost:#E8792B; --chance:#2E8B57;
+  --money:#1F2A44; --data:#3B6FB6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--navy);font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;padding:28px 32px 40px;min-width:1400px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.4px}
+.lede{font-size:14px;color:var(--muted);margin-top:6px}
+.controls{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap;align-items:center}
+.controls button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;align-items:center}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.ln{display:inline-block;width:28px;height:0;border-top:2.5px solid;vertical-align:3px;margin-right:5px}
+.ln.dash{border-top-style:dashed}
+
+#stage{position:relative;margin-top:14px}
+svg#lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.band-title{font-size:12px;font-weight:800;color:var(--muted);margin:4px 0 6px;letter-spacing:.3px;position:relative}
+.band-title span{background:var(--bg);padding:0 6px 0 0;position:relative}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
+.lanes{display:grid;grid-template-columns:3fr 4fr 2fr;gap:12px;margin-bottom:6px}
+.lane{background:var(--cream);border-radius:10px;font-size:13px;font-weight:800;padding:6px 10px}
+.lane span{font-weight:600;color:var(--muted);font-size:12px;margin-left:6px}
+
+.chip{background:#fff;border:1.5px solid var(--navy);border-radius:10px;padding:7px 8px;font-size:12px;line-height:1.45;min-height:54px}
+.chip.money{border-color:var(--money)}
+.chip.data{border-color:var(--data);color:#21406e}
+.chip.dash{border-style:dashed;background:#fdfcf9}
+.chip .k{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:2px}
+
+.box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px 10px 11px;min-height:212px;display:flex;flex-direction:column;position:relative}
+.box.dash{border-style:dashed}
+.box .flags{display:flex;gap:4px;flex-wrap:wrap;min-height:20px;margin-bottom:4px}
+.flag{font-size:10.5px;font-weight:800;color:#fff;border-radius:999px;padding:2px 8px}
+.flag.병목{background:var(--bottleneck)} .flag.비용{background:var(--cost)} .flag.기회{background:var(--chance)}
+.box.f-병목{box-shadow:inset 0 5px 0 var(--bottleneck)}
+.box.f-비용{box-shadow:inset 0 5px 0 var(--cost)}
+.box.f-기회{box-shadow:inset 0 5px 0 var(--chance)}
+.box.f-병목.f-비용{box-shadow:inset 0 5px 0 var(--bottleneck),inset 0 10px 0 var(--cost)}
+.name{font-size:15.5px;font-weight:800;line-height:1.25;margin-bottom:6px}
+.row{font-size:12px;line-height:1.5;margin-top:4px}
+.row b{display:block;font-size:10.5px;color:var(--muted)}
+.tbd{border-bottom:1.5px dashed var(--muted)}
+.state{margin-top:auto;padding-top:6px;font-size:11px;color:var(--muted)}
+
+.spacer{height:46px}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:12.5px;background:#fff;border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid #eee;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--cream);font-size:12px}
+caption{caption-side:top;text-align:left;font-size:14px;font-weight:800;padding:0 0 8px}
+.note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+.hide-money .money-layer, .hide-data .data-layer{display:none}
+</style>
+</head>
+<body>
+<h1>OUR ACC JOURNEY 밸류체인 맵</h1>
+<div class="lede">원본: <code>valuechain/to-check.md</code> 1장 표 · 위쪽 = 돈 줄, 가운데 = 단계 상자, 아래쪽 = 데이터 줄 · 표에 없는 내용은 그리지 않음</div>
+
+<div class="controls">
+  <button id="tMoney" aria-pressed="true">돈 줄 보기</button>
+  <button id="tData" aria-pressed="true">데이터 줄 보기</button>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--bottleneck)"></i>병목</span>
+    <span><i class="sw" style="background:var(--cost)"></i>비용</span>
+    <span><i class="sw" style="background:var(--chance)"></i>기회</span>
+    <span><i class="ln" style="border-color:var(--money)"></i>돈 줄</span>
+    <span><i class="ln" style="border-color:var(--data)"></i>데이터 줄</span>
+    <span><i class="ln dash" style="border-color:var(--muted)"></i>미정 · (상상) · 제안 · 계획</span>
+  </div>
+</div>
+
+<div id="stage">
+  <svg id="lines"></svg>
+  <div class="lanes" id="lanes"></div>
+  <div class="money-layer"><div class="band-title"><span>돈 — 누가 누구에게</span></div><div class="grid" id="moneyRow"></div><div class="spacer"></div></div>
+  <div class="grid" id="boxRow"></div>
+  <div class="data-layer"><div class="spacer"></div><div class="band-title" style="padding-left:calc((100% - 96px)/9 + 12px)"><span>데이터 — 어느 표에 담기나</span></div><div class="grid" id="dataRow"></div><div style="height:120px"></div></div>
+</div>
+
+<table id="srcTable"><caption>원본 표 (to-check.md 1장과 같아야 함)</caption></table>
+<div class="note">
+  표시 근거(to-check.md): 병목 = 인사이트 2(시간 데이터: ③·⑥)·6(유입 채널: ④) · 비용 = 돈 칸에 비용이 미정인 단계(①·②·③) · 기회 = 인사이트 2(⑧)·3(⑨)·7(⑦)<br>
+  데이터 줄 연결은 '데이터(표)' 칸에서만 읽었다: ①의 input 표 → ②의 output 표, ①·②의 표 → ③ '4표 연결', ②의 output → ⑨ 'output 집계', ④~⑧의 사용 기록(모두 미정 표) → ⑨ '사용 기록'.
+</div>
+
+<script>
+/* ===== 원본 표 (to-check.md 1장) — 고칠 때는 표를 먼저 고치고 여기를 같이 고친다 ===== */
+const STAGES = [
+  {no:"①", lane:"만들기", name:"데이터 모으기", who:"정선아 · 신희연 · 박대식", what:"블로그·플레이스 리뷰, ACC 공식 운영시간·휴관일, 데이터랩·공공데이터를 모으고 도보 시간은 직접 측정", money:"수집 비용 미정", data:"blog-input · place-input · exhibition-list · place-acc", state:"파일에 있음", flags:["비용"]},
+  {no:"②", lane:"만들기", name:"리뷰 정리·태그", who:"AI · 신희연(검수) · 등록자 미정", what:"공식·협찬 글 거르기 → AI 태그·요약 → 기대치 카드", money:"AI 비용 미정", data:"blog-output · place-output · 리뷰_태그(미정)", state:"일부 미정", flags:["비용"]},
+  {no:"③", lane:"만들기", name:"코스 엔진 (핵심)", who:"우리 서비스 · 개발 담당 미정", what:"남은 시간 역산 → 동행에 맞는 전시 → 걷기 짧은 순서, 넘치면 \"다 볼 수 없어요\"", money:"서버·지도 API 미정", data:"4표 연결 · 소요(분) 추정치", state:"시간 데이터 필요", flags:["병목","비용"]},
+  {no:"④", lane:"만나기·쓰기", name:"알리기·유입", who:"미정", what:"웹 링크(설치·로그인 없음), 카톡 공유, 행사 기간 알림", money:"미정", data:"유입 경로(미정)", state:"계획만 있음", flags:["병목"]},
+  {no:"⑤", lane:"만나기·쓰기", name:"코스 받기", who:"타깃", what:"\"돌아가는 기차가 몇 시예요?\" → 남은 시간·동행 입력", money:"타깃 → 우리 0원 (제안)", data:"입력값(미정)", state:"파일에 있음", flags:[]},
+  {no:"⑥", lane:"만나기·쓰기", name:"ACC 관람", who:"타깃 · ACC · ACC재단", what:"송정역 → 문화전당역(24분) → 길 안내 → 전시 1~2개, 나갈 시각 알림", money:"타깃 → ACC·재단 관람료", data:"관람 완료·관람시간(미정)", state:"파일에 있음", flags:["병목"]},
+  {no:"⑦", lane:"만나기·쓰기", name:"다음 갈 곳", who:"타깃 → 지역 가게", what:"남은 시간 안에서 옛 도청·동명동·양림동, 리뷰 많은 음식점·카페", money:"타깃 → 가게 · 제휴 미정", data:"가게 리뷰 · 근방 이동(미정)", state:"파일에 있음", flags:["기회"]},
+  {no:"⑧", lane:"사용 뒤", name:"관람 후 2문항·공유", who:"타깃", what:"실제 걸린 시간·동행 적합 2문항, 코스 공유 링크", money:"미정", data:"공유 기록(미정)", state:"계획", flags:["기회"]},
+  {no:"⑨", lane:"사용 뒤", name:"운영자 화면·리뷰 대시보드 (핵심)", who:"4팀 → ACC", what:"전시 성적표, 불만 경보, 혼잡·관람 수요, 외지 비율, 빠진 전시", money:"ACC → 4팀 미정", data:"output 집계 + 사용 기록", state:"과금 근거 없음", flags:["기회"]}
+];
+/* 데이터 줄: '데이터(표)' 칸에서 읽은 연결만. dashed = 받는 쪽 또는 보내는 쪽 표가 미정 */
+const DATA_EDGES = [
+  {from:0, to:1, label:"input → output", dashed:false},
+  {from:0, to:2, label:"exhibition-list · place-acc", dashed:false},
+  {from:1, to:2, label:"output", dashed:false},
+  {from:1, to:8, label:"output 집계", dashed:false},
+  {from:3, to:8, label:"사용 기록", dashed:true},
+  {from:4, to:8, label:"사용 기록", dashed:true},
+  {from:5, to:8, label:"사용 기록", dashed:true},
+  {from:6, to:8, label:"사용 기록", dashed:true},
+  {from:7, to:8, label:"사용 기록", dashed:true}
+];
+const LANE_NOTE = {"만들기":"우리 팀 + AI","만나기·쓰기":"타깃 = 다른 일정 중 광주에 들른 외지 방문객","사용 뒤":"타깃 → ACC"};
+
+/* ===== 그리기 ===== */
+const UNSURE = /미정|상상|제안|계획/;
+const mark = s => s.replace(/([^·,→]*?(미정|\(상상\)|제안|계획)[^·,→]*)/g, '<span class="tbd">$1</span>');
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function build(){
+  const lanes = document.getElementById("lanes");
+  [...new Set(STAGES.map(s=>s.lane))].forEach(l=>{
+    const d=document.createElement("div"); d.className="lane"; d.innerHTML=`${l}<span>${LANE_NOTE[l]||""}</span>`; lanes.appendChild(d);
+  });
+  const mr=document.getElementById("moneyRow"), br=document.getElementById("boxRow"), dr=document.getElementById("dataRow");
+  STAGES.forEach((s,i)=>{
+    const m=document.createElement("div"); m.className="chip money"+(UNSURE.test(s.money)?" dash":""); m.id="m"+i;
+    m.innerHTML=`<span class="k">${s.no} 돈</span>${mark(esc(s.money))}`; mr.appendChild(m);
+    const b=document.createElement("div"); b.id="b"+i;
+    b.className="box"+(UNSURE.test(s.who)&&!/·/.test(s.who)?" dash":"")+s.flags.map(f=>" f-"+f).join("");
+    b.innerHTML=`<div class="flags">${s.flags.map(f=>`<span class="flag ${f}">${f}</span>`).join("")}</div>
+      <div class="name">${s.no} ${esc(s.name)}</div>
+      <div class="row"><b>누가</b>${mark(esc(s.who))}</div>
+      <div class="row"><b>무엇을</b>${mark(esc(s.what))}</div>
+      <div class="state">상태: ${mark(esc(s.state))}</div>`;
+    br.appendChild(b);
+    const d=document.createElement("div"); d.className="chip data"+(UNSURE.test(s.data)?" dash":""); d.id="d"+i;
+    d.innerHTML=`<span class="k">${s.no} 표</span>${mark(esc(s.data))}`; dr.appendChild(d);
+  });
+  const t=document.getElementById("srcTable");
+  t.insertAdjacentHTML("beforeend","<tr><th>구간</th><th>단계</th><th>누가</th><th>무엇을</th><th>돈</th><th>데이터(표)</th><th>상태</th><th>표시</th></tr>"+
+    STAGES.map(s=>`<tr><td>${s.lane}</td><td>${s.no} ${esc(s.name)}</td><td>${esc(s.who)}</td><td>${esc(s.what)}</td><td>${esc(s.money)}</td><td>${esc(s.data)}</td><td>${esc(s.state)}</td><td>${s.flags.join(" · ")||"—"}</td></tr>`).join(""));
+}
+
+function draw(){
+  const svg=document.getElementById("lines"), root=document.getElementById("stage").getBoundingClientRect();
+  svg.setAttribute("width",root.width); svg.setAttribute("height",root.height);
+  const R=id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.left-root.left,y:r.top-root.top,w:r.width,h:r.height};};
+  const showM=!document.body.classList.contains("hide-money"), showD=!document.body.classList.contains("hide-data");
+  let h=`<defs>
+    <marker id="am" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1F2A44"/></marker>
+    <marker id="ad" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3B6FB6"/></marker></defs>`;
+  STAGES.forEach((s,i)=>{
+    const b=R("b"+i);
+    if(showM){const m=R("m"+i); const dash=UNSURE.test(s.money)?' stroke-dasharray="6 5"':'';
+      h+=`<line x1="${m.x+m.w/2}" y1="${m.y+m.h}" x2="${b.x+b.w/2}" y2="${b.y-2}" stroke="#1F2A44" stroke-width="2.2"${dash} marker-end="url(#am)"/>`;}
+    if(showD){const d=R("d"+i); const dash=UNSURE.test(s.data)?' stroke-dasharray="6 5"':'';
+      h+=`<line x1="${b.x+b.w/2}" y1="${b.y+b.h}" x2="${d.x+d.w/2}" y2="${d.y-2}" stroke="#3B6FB6" stroke-width="2.2"${dash} marker-end="url(#ad)"/>`;}
+  });
+  if(showD){
+    DATA_EDGES.forEach((e,k)=>{
+      const a=R("d"+e.from), c=R("d"+e.to);
+      const x1=a.x+a.w*0.62, x2=c.x+c.w*0.38, y=a.y+a.h;
+      const depth=26+Math.min(90,Math.abs(e.to-e.from)*11)+(k%2)*6;
+      const dash=e.dashed?' stroke-dasharray="6 5"':'';
+      h+=`<path d="M${x1},${y} C${x1},${y+depth} ${x2},${y+depth} ${x2},${c.y+c.h+2}" fill="none" stroke="#3B6FB6" stroke-width="1.8"${dash} marker-end="url(#ad)" opacity=".85"/>`;
+      if(e.to-e.from<=2||k===3) h+=`<text x="${(x1+x2)/2}" y="${y+depth*0.78+(k===1?16:0)}" font-size="10.5" fill="#3B6FB6" text-anchor="middle" font-weight="700">${e.label}</text>`;
+    });
+    const n=R("d8"); h+=`<text x="${n.x+n.w/2}" y="${n.y+n.h+112}" font-size="10.5" fill="#3B6FB6" text-anchor="middle" font-weight="700">④~⑧ 사용 기록 (표 미정)</text>`;
+  }
+  svg.innerHTML=h;
+}
+
+function toggle(btn,cls){btn.addEventListener("click",()=>{const on=btn.getAttribute("aria-pressed")==="true";btn.setAttribute("aria-pressed",String(!on));document.body.classList.toggle(cls,on);requestAnimationFrame(draw);});}
+build(); toggle(document.getElementById("tMoney"),"hide-money"); toggle(document.getElementById("tData"),"hide-data");
+window.addEventListener("load",draw); window.addEventListener("resize",draw); setTimeout(draw,300);
+</script>
+</body>
+</html>

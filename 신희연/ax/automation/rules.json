@@ -1,0 +1,122 @@
+{
+  "version": "candidate-2026-11-26-group-simulation",
+  "status": "문항·연결 태그·가중치 모두 검토용 제안 (상상). 팀 결정 아님.",
+  "max_walk": 20,
+  "primary_weight": 100,
+  "secondary_weight": 10,
+  "questions": [
+    {
+      "id": "category",
+      "label": "관람 후 무엇을 하고 싶어요?",
+      "options": [
+        "맛집",
+        "카페",
+        "식사 후 카페"
+      ]
+    },
+    {
+      "id": "food",
+      "label": "어떤 음식이 당겨요?",
+      "options": {
+        "soup": "따뜻한 국물",
+        "noodle": "면 요리",
+        "rice": "덮밥·한 그릇",
+        "western": "양식",
+        "taco": "타코·멕시칸",
+        "grill": "고기 구이",
+        "any": "상관없음"
+      }
+    },
+    {
+      "id": "cafe",
+      "label": "카페에서는 무엇이 가장 중요해요?",
+      "options": {
+        "coffee": "커피",
+        "dessert": "디저트",
+        "bakery": "빵·구움과자",
+        "concept": "공간 콘셉트",
+        "any": "상관없음"
+      }
+    },
+    {
+      "id": "secondary",
+      "label": "추가로 중요하게 보는 것은요?",
+      "options": {
+        "solo": "혼자 이용한 후기",
+        "value": "가성비",
+        "portion": "양·든든함",
+        "none": "없음"
+      }
+    },
+    {
+      "id": "wait",
+      "label": "웨이팅이 있어도 괜찮아요?",
+      "options": {
+        "show": "네, 괜찮아요",
+        "exclude": "아니요, 기다리기 어려워요"
+      }
+    }
+  ],
+  "title_patterns": {
+    "soup": "국밥|순대국|순댓국|찌개|감자탕|오리탕|샤브|훠궈",
+    "noodle": "라멘|라면|소바|쌀국수|칼국수|수제비|짬뽕",
+    "rice": "덮밥|카이센동|가츠동|부타동|솥밥|비빔밥|돈까스|돈카츠",
+    "western": "오믈렛|오므라이스|파스타|함박|피자|뇨끼|브런치|에그베네딕트|수제버거",
+    "taco": "멕시칸|멕시코|퀘사디아|치미창가|나초|화이타|타코(?!야끼|야키)",
+    "grill": "삼겹|갈비|고기집|고깃집|냉삼|고기구이",
+    "coffee": "로스터리|핸드드립|스페셜티|필터커피|바리스타|커피맛집|커피 맛집|커피에진심|커피에 진심|커피가 진짜 맛있",
+    "dessert": "디저트|케이크|케익|빙수|푸딩|파블로바|프레지에|모찌",
+    "bakery": "베이글|쿠키|휘낭시에|구움과자|소금빵|굴뚝빵|꽈배기|베이커리",
+    "concept": "한옥|빈티지|미국 아파트|일본 감성|영국감성|콘셉트|컨셉|감성",
+    "solo": "혼밥|혼카페|혼자",
+    "value": "가성비|만원 이하",
+    "portion": "양 많|푸짐|든든",
+    "wait": "웨이팅|오픈런|대기",
+    "couple": "데이트|커플",
+    "friend": "친구와|친구랑|친구들과",
+    "family": "가족",
+    "kids": "아이와|아이랑|아기랑|어린이 동반"
+  },
+  "place_type_tags": {
+    "샤브샤브": [
+      "soup"
+    ],
+    "베이커리": [
+      "bakery"
+    ]
+  },
+  "grill_ignore_pattern": "(?:갈비|삼겹(?:살)?|고기)(?:솥밥|덮밥|볶음밥)",
+  "group_algorithm": {
+    "status": "참고 문서 구조를 음식·카페에 적용한 검토용 가정 (상상)",
+    "reference": "박대식/ACC현재전시_그룹별추천_시뮬레이션.md §1-1~1-4",
+    "prior_strength": 30,
+    "representative_bonus": 50,
+    "supporting_bonus": 20,
+    "companion_weight": 20,
+    "secondary_weight": 10,
+    "companion_tags": {
+      "혼자": [
+        "solo"
+      ],
+      "연인": [
+        "couple"
+      ],
+      "커플·친구": [
+        "couple",
+        "friend"
+      ],
+      "친구": [
+        "friend"
+      ],
+      "가족": [
+        "family"
+      ],
+      "아이 동반": [
+        "kids"
+      ]
+    },
+    "max_interests": 2,
+    "minimum_match_count": 1,
+    "note": "소표본 보정은 표본 내 언급비율에 적용. 만족도·실제 적합 확률 아님. 동행 근거 없으면 가점 없음."
+  }
+}

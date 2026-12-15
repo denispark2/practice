@@ -1,0 +1,14 @@
+# 표 4개
+blog-output.csv 블로그 글 1개 일부 있음 (96건, 전시 요약 칸은 데이터 필요)
+place-output.csv 방문자 리뷰 1건 일부 있음 (15건 태그 포함, 전시 요약 칸은 데이터 필요)
+exhibition-list.csv 전시 1개 일부 있음 (5개, 빈 칸은 확인 필요)
+place-acc.csv ACC 공간 1곳 있음 (5곳, 소요·태그는 확인 필요)
+# 표마다 열
+blog-output.csv 번호,작성일,제목,공식 글 여부,링크,전시 제목,좋은점 한문장 요약,아쉬운점 한문장 요약,체감 난이도
+place-output.csv 번호,날짜,별점,본문 요약,태그 열,전시 제목,좋은점 한문장 요약,아쉬운점 한문장 요약,체감 난이도
+exhibition-list.csv 전시명,장소(관),기간,유료/무료,가격,체험형,관람 대상,예상 소요(분 추정),관심 태그
+place-acc.csv 이름,위치,소요(분),태그
+# 표가 이어지는 곳
+blog-output.전시 제목 → exhibition-list.전시명
+place-output.전시 제목 → exhibition-list.전시명
+exhibition-list.장소(관) → place-acc.이름

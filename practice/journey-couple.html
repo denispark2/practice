@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커플 고객 여정</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --bg:#f7f6fb; --card:#ffffff; --ink:#1d1b2a; --sub:#55526a; --muted:#9a97ab; --line:#e7e5ef;
+  --accent:#6b4fd8; --accent-soft:#ece8fb;
+  --her:#d9661f; --him:#1f3a8a;
+  --good:#1f8a4c; --good-bg:#e3f4ea; --mid:#5f6070; --mid-bg:#eeeef2; --bad:#c2372b; --bad-bg:#fde6e3;
+  --pain-bg:#fdf3f2; --gap:#f3d9d6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15141c; --card:#1f1e28; --ink:#eceaf5; --sub:#b4b1c6; --muted:#7d7a90; --line:#33313f;
+    --accent:#a593ff; --accent-soft:#2c2745;
+    --her:#f08a45; --him:#7d9bf0;
+    --good:#5fcf8c; --good-bg:#1c3326; --mid:#b9b9c6; --mid-bg:#2d2c37; --bad:#f07b70; --bad-bg:#3b2220;
+    --pain-bg:#2a1f22; --gap:#4a2a2a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15141c; --card:#1f1e28; --ink:#eceaf5; --sub:#b4b1c6; --muted:#7d7a90; --line:#33313f;
+  --accent:#a593ff; --accent-soft:#2c2745;
+  --her:#f08a45; --him:#7d9bf0;
+  --good:#5fcf8c; --good-bg:#1c3326; --mid:#b9b9c6; --mid-bg:#2d2c37; --bad:#f07b70; --bad-bg:#3b2220;
+  --pain-bg:#2a1f22; --gap:#4a2a2a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1900px;margin:0 auto;padding:32px 16px 48px}
+h1{margin:0;font-size:clamp(22px,3vw,36px);font-weight:800;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{background:var(--accent);color:#fff;font-size:.55em;padding:4px 12px;border-radius:8px;letter-spacing:.02em}
+.who{margin:10px 0 2px;color:var(--sub);font-size:15px}
+.who b{color:var(--ink)}
+.src{color:var(--muted);font-size:13px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 7px;font-size:11px;color:var(--muted);margin-left:4px;vertical-align:1px}
+.card{background:var(--card);border-radius:18px;border-top:6px solid var(--accent);margin-top:22px;padding:20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{margin:0 0 14px;font-size:20px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:Pretendard,"Malgun Gothic",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--sub);margin-top:6px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1500px;font-size:14px}
+th,td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--accent-soft);font-size:16px}
+thead th span{color:var(--accent);margin-right:4px}
+tbody th{color:var(--sub);font-weight:600;width:84px;white-space:nowrap}
+tr.pain th{color:var(--bad)}
+tr.pain td,tr.pain th{background:var(--pain-bg)}
+td ul{margin:0;padding-left:16px}
+td li{margin-bottom:4px}
+.p{display:block}
+.p .n{font-weight:700}
+.her{color:var(--her)} .him{color:var(--him)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:7px;margin:2px 0}
+.g{background:var(--good-bg);color:var(--good)} .m{background:var(--mid-bg);color:var(--mid)} .b{background:var(--bad-bg);color:var(--bad)}
+.none{color:var(--muted)}
+.ev{color:var(--accent);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box h3{margin:0 0 6px;font-size:15px}
+.box p{margin:0;color:var(--sub);font-size:14px}
+.box.red h3{color:var(--bad)}
+.box.grn h3{color:var(--good)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="badge">COUPLE</span>고객 여정 — 커플 페르소나 · OUR ACC JOURNEY</h1>
+  <p class="who"><b class="her">김서연 (27)</b> + <b class="him">이준호 (29)</b> — 서연이 예매한 콘서트에 준호가 따라옴 · 서울에서 KTX · 공연 전 2시간이 빔 · 추운 날 · 둘 다 ACC 처음 · 서연은 계획하는 사람, 준호는 전시에 관심 없는 동행</p>
+  <p class="src">근거: 메인(김서연)·서브(이준호) 여정을 합침 · 커플 설정과 기분은 <span class="tag">상상</span> · 리뷰 번호 N·B = 정선아/reviews/reviews.xlsx · 초안 2026-11-25</p>
+
+  <section class="card">
+    <svg viewBox="0 0 1900 330" role="img" aria-label="서연과 준호의 단계별 기분 곡선">
+      <!-- grid -->
+      <g font-size="15" fill="var(--muted)">
+        <text x="70" y="65">좋음</text><text x="70" y="145">보통</text><text x="70" y="225">나쁨</text>
+      </g>
+      <g stroke="var(--line)" stroke-width="1">
+        <line x1="130" y1="60" x2="1880" y2="60"/><line x1="130" y1="140" x2="1880" y2="140"/><line x1="130" y1="220" x2="1880" y2="220"/>
+      </g>
+
+      <!-- step 4 & 6 highlight -->
+      <rect x="1235" y="40" width="90" height="200" rx="10" fill="var(--gap)" opacity=".55"/>
+      <text x="1280" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bad)">간극 최대 — 낮은 쪽이 만족도를 정함</text>
+      <rect x="1415" y="40" width="90" height="200" rx="10" fill="var(--good-bg)" opacity=".8"/>
+      <text x="1460" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="var(--good)">처음으로 같이 올라감</text>
+
+      <!-- 서연 line -->
+      <polyline fill="none" stroke="var(--her)" stroke-width="4" stroke-linejoin="round"
+        points="194,140 374,140 554,220 734,60 914,140 1094,140 1274,60 1454,60"/>
+      <path d="M1454,60 C1560,60 1600,60 1700,60" fill="none" stroke="var(--good)" stroke-width="3" stroke-dasharray="7 6"/>
+      <line x1="1274" y1="66" x2="1274" y2="132" stroke="var(--her)" stroke-width="2" stroke-dasharray="4 4"/>
+      <polygon points="1268,128 1280,128 1274,140" fill="var(--her)"/>
+      <text x="1180" y="160" font-size="13" fill="var(--her)" text-anchor="end">붐빔 · 준호 눈치</text>
+
+      <!-- 준호 line -->
+      <polyline fill="none" stroke="var(--him)" stroke-width="4" stroke-linejoin="round"
+        points="206,60 386,140 566,140 746,140 926,140 1106,220 1286,220 1466,60"/>
+      <path d="M1466,60 C1560,60 1600,140 1700,140" fill="none" stroke="var(--mid)" stroke-width="3" stroke-dasharray="7 6"/>
+      <path d="M1466,60 C1560,60 1600,220 1700,220" fill="none" stroke="var(--bad)" stroke-width="3" stroke-dasharray="7 6"/>
+
+      <!-- dots: 서연 circle, 준호 square -->
+      <g fill="var(--her)">
+        <circle cx="194" cy="140" r="10"/><circle cx="374" cy="140" r="10"/><circle cx="554" cy="220" r="10"/><circle cx="734" cy="60" r="10"/>
+        <circle cx="914" cy="140" r="10"/><circle cx="1094" cy="140" r="10"/><circle cx="1274" cy="60" r="10"/><circle cx="1454" cy="60" r="10"/>
+      </g>
+      <g fill="var(--him)">
+        <rect x="197" y="51" width="18" height="18" rx="3"/><rect x="377" y="131" width="18" height="18" rx="3"/><rect x="557" y="131" width="18" height="18" rx="3"/><rect x="737" y="131" width="18" height="18" rx="3"/>
+        <rect x="917" y="131" width="18" height="18" rx="3"/><rect x="1097" y="211" width="18" height="18" rx="3"/><rect x="1277" y="211" width="18" height="18" rx="3"/><rect x="1457" y="51" width="18" height="18" rx="3"/>
+      </g>
+
+      <!-- end branches -->
+      <g font-size="15" font-weight="600">
+        <circle cx="1704" cy="60" r="7" fill="var(--good)"/><text x="1716" y="65" fill="var(--good)">서연: 인스타 공유</text>
+        <circle cx="1704" cy="140" r="7" fill="var(--mid)"/><text x="1716" y="145" fill="var(--mid)">준호: 앱 재사용 가능</text>
+        <circle cx="1704" cy="220" r="7" fill="var(--bad)"/><text x="1716" y="225" fill="var(--bad)">준호: ACC 재방문 애매</text>
+      </g>
+
+      <!-- step labels -->
+      <g font-size="16" font-weight="700" fill="var(--ink)" text-anchor="middle">
+        <text x="200" y="285">0 광주행 결정</text><text x="380" y="285">1 KTX 이동</text><text x="560" y="285">2 찾아봄·막힘</text>
+        <text x="740" y="285">3 서비스 발견</text><text x="920" y="285">4 사용 시작</text><text x="1100" y="285">5 이동·도착</text>
+        <text x="1280" y="285">6 관람</text><text x="1460" y="285">7 다음 갈 곳</text><text x="1700" y="285">8 사용 후</text>
+      </g>
+      <g font-size="13" font-weight="600" fill="var(--bad)" text-anchor="middle">
+        <text x="920" y="306">취향 입력이 1인용</text>
+        <text x="1100" y="306">입구 헤맴 · 추위</text>
+        <text x="1280" y="306">지루함 · 쉴 곳 없음 · 포토존 줄</text>
+      </g>
+    </svg>
+    <div class="legend">
+      <span><i style="background:var(--her)"></i>● 서연 (계획자·메인 페르소나)</span>
+      <span><i style="background:var(--him)"></i>■ 준호 (따라온 동행·서브 페르소나)</span>
+      <span style="color:var(--bad)">빨간 글씨 = 커플이라 커지는 불편</span>
+      <span>오른쪽 끝 = 사용 후 갈래 (상상)</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>여정 한눈에 보기</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr>
+        <th></th>
+        <th><span>0</span>광주행 결정</th><th><span>1</span>KTX 이동</th><th><span>2</span>찾아봄·막힘</th>
+        <th><span>3</span>서비스 발견</th><th><span>4</span>사용 시작</th><th><span>5</span>이동·도착</th>
+        <th><span>6</span>관람</th><th><span>7</span>다음 갈 곳</th><th><span>8</span>사용 후</th>
+      </tr></thead>
+      <tbody>
+        <tr><th>하는 일</th>
+          <td><span class="p"><span class="n her">서연</span> 콘서트·KTX 예매, 2시간이 빈다는 걸 앎</span><span class="p"><span class="n him">준호</span> 데이트 겸 따라가기로 함</span></td>
+          <td><span class="p"><span class="n her">서연</span> 빈 시간에 뭘 할지 찾기 시작</span><span class="p"><span class="n him">준호</span> 옆에서 잠</span></td>
+          <td><span class="p"><span class="n her">서연</span> 후기가 너무 많아 못 정함</span><span class="p"><span class="n him">준호</span> "그냥 밥 먹자"</span></td>
+          <td><span class="p"><span class="n her">서연</span> "돌아가는 기차가 몇 시예요?"를 보고 앱을 씀</span><span class="p"><span class="n him">준호</span> 화면을 같이 봄</span></td>
+          <td><span class="p"><span class="n her">서연</span> 2시간·연인·무료, 자기 취향 입력</span><span class="p"><span class="n him">준호</span> 넣을 칸이 없음</span></td>
+          <td><span class="p"><span class="n">둘</span> 문화전당역 → 하늘마당에서 입구를 헤맴</span><span class="p"><span class="n him">준호</span> 추위·배고픔이 쌓임</span></td>
+          <td><span class="p"><span class="n her">서연</span> 무료 전시 1개, 사진 찍음</span><span class="p"><span class="n him">준호</span> 의자 찾다 휴대폰만 봄</span></td>
+          <td><span class="p"><span class="n">둘</span> 동명동 카페·밥집 → 공연장</span></td>
+          <td><span class="p"><span class="n her">서연</span> 코스를 인스타 스토리에 공유</span><span class="p"><span class="n him">준호</span> "밥 찾을 때 또 쓸 듯"</span></td>
+        </tr>
+        <tr><th>만나는 곳</th>
+          <td>예매 앱 <span class="tag">상상</span></td><td>KTX</td><td>네이버 블로그 · 인스타그램</td>
+          <td>검색 · 카톡 링크 <span class="tag">상상</span></td><td>입력 화면 → 코스 결과</td><td>문화전당역 · 하늘마당 · 길 안내</td>
+          <td>전시장 · 포토존</td><td>동명동 카페 · 공연장</td><td>인스타 · 앱 리뷰 칸</td>
+        </tr>
+        <tr><th>기분</th>
+          <td><span class="chip m">서 보통</span> <span class="chip g">준 좋음</span></td>
+          <td><span class="chip m">서 보통</span> <span class="chip m">준 보통</span></td>
+          <td><span class="chip b">서 나쁨</span> <span class="chip m">준 보통</span></td>
+          <td><span class="chip g">서 좋음</span> <span class="chip m">준 보통</span></td>
+          <td><span class="chip m">서 보통</span> <span class="chip m">준 보통</span></td>
+          <td><span class="chip m">서 보통</span> <span class="chip b">준 나쁨</span></td>
+          <td><span class="chip g">서 좋음</span><span class="chip b">→나쁨</span> <span class="chip b">준 나쁨</span></td>
+          <td><span class="chip g">서 좋음</span> <span class="chip g">준 좋음</span></td>
+          <td>갈래별</td>
+        </tr>
+        <tr class="pain"><th>불편한 점</th>
+          <td class="none">확인 못 함</td>
+          <td class="none">확인 못 함</td>
+          <td><ul><li>후기 10,369개, 소요 시간 정보 없음</li><li>둘의 의견이 갈림 (전시 vs 밥)</li></ul></td>
+          <td class="none">확인 못 함 (출시 전)</td>
+          <td><ul><li><b>"누구와: 연인" 하나로 끝</b></li><li><b>같이 온 사람의 관심도를 못 넣음</b></li><li>밥·전시 순서를 못 고름</li></ul></td>
+          <td><ul><li>입구 찾기 어려움</li><li>추운 날 바깥 동선</li></ul></td>
+          <td><ul><li><b>관심 없는 동행이 쉴 곳 없음</b></li><li>포토존 줄을 둘이 같이 기다림</li><li>서연이 준호 눈치를 봄</li></ul></td>
+          <td><ul><li>공연장까지 이동 시간을 모름</li></ul></td>
+          <td><ul><li>서연 만족 ≠ 준호 만족</li><li>재방문은 낮은 쪽이 정함 <span class="tag">상상</span></li></ul></td>
+        </tr>
+        <tr><th>근거</th>
+          <td class="ev">메인·서브 0단계</td>
+          <td class="ev">메인 1단계</td>
+          <td class="ev">README (10,369개) · 메인 2단계</td>
+          <td class="ev">확인 못 함 (출시 전)</td>
+          <td class="ev">서브 5단계 "커플·친구가 한 선택지"</td>
+          <td class="ev">B45 · B49 · 서브 2단계(추위)</td>
+          <td class="ev">N22 · B37 (매표·포토존 줄) · 서브 6단계</td>
+          <td class="ev">메인 7단계 · B49</td>
+          <td class="ev">상상</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>커플로 보면 달라지는 것</h2>
+    <div class="grid">
+      <div class="box red"><h3>취향 입력이 1인용</h3><p>"누구와: 연인"을 고르면 끝이라, 한 사람 취향으로 코스가 나오고 다른 한 사람은 따라다니게 된다.</p></div>
+      <div class="box red"><h3>관심 없는 동행이 쉴 곳 없음</h3><p>준호에게 필요한 건 앉을 곳, 따뜻한 곳, 짧은 전시인데 추천 카드는 전시 정보 위주다.</p></div>
+      <div class="box red"><h3>곡선이 6단계에서 가장 벌어짐</h3><p>준호가 지루하면 서연도 제대로 못 본다. 커플 만족도는 둘 중 낮은 쪽이 정한다.</p></div>
+      <div class="box grn"><h3>→ 동행 관심도 한 번 더 묻기</h3><p>"같이 온 분은 전시에 관심 있나요? 많이 / 조금 / 거의 없음"</p></div>
+      <div class="box grn"><h3>→ 관심 낮으면 코스 규칙 바꾸기</h3><p>무료·30분 이하 전시 1개 + 포토존·미디어파사드처럼 보기만 해도 되는 것 + 맛집·카페 비중을 늘린다.</p></div>
+      <div class="box grn"><h3>→ 밥 먼저, 전시 나중</h3><p>둘 다 좋았던 건 7단계(맛집)뿐이다. 추운 날에는 밥 → 전시 순서가 커플에게 더 나을 수 있다.</p></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>주간 푸드 광고 동향 · 2026년 48주차</title>
+<style>
+  @font-face { font-family: "Pretendard"; font-weight: 300; src: url("file:///C:/Users/User/.claude/fonts/Pretendard-1.3.9%20(1)/web/static/woff2/Pretendard-Light.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 400; src: url("file:///C:/Users/User/.claude/fonts/Pretendard-1.3.9%20(1)/web/static/woff2/Pretendard-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 500; src: url("file:///C:/Users/User/.claude/fonts/Pretendard-1.3.9%20(1)/web/static/woff2/Pretendard-Medium.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 700; src: url("file:///C:/Users/User/.claude/fonts/Pretendard-1.3.9%20(1)/web/static/woff2/Pretendard-Bold.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 900; src: url("file:///C:/Users/User/.claude/fonts/Pretendard-1.3.9%20(1)/web/static/woff2/Pretendard-Black.woff2") format("woff2"); }
+
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --ink: #1B2140; --sub: #6B7280; --line: #E3E5EC; --bg: #FFFFFF;
+    --pink: #D6006E; --pink-t: #FCE8F2; --blue: #2F5BEA; --blue-t: #EAF0FE;
+    --u: 4mm; --r: 2mm;
+    --f-title: 19pt; --f-big: 22pt; --f-body: 8.6pt; --f-src: 6.8pt;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { font-family: "Pretendard", sans-serif; color: var(--ink); font-size: var(--f-body); font-weight: 400; line-height: 1.45; }
+  .page { width: 297mm; height: 210mm; padding: 10mm 12mm 8mm; display: flex; flex-direction: column; gap: var(--u); overflow: hidden; }
+
+  /* 1. 제목 줄 */
+  .series { font-size: var(--f-src); color: var(--sub); font-weight: 500; letter-spacing: .02em; }
+  h1 { font-size: var(--f-title); font-weight: 900; line-height: 1.25; margin-top: 1mm; }
+  .subtitle { color: var(--sub); margin-top: 1mm; }
+
+  /* 2. 결론 박스 */
+  .summary { border: 1px solid var(--line); border-radius: var(--r); padding: 3mm var(--u); }
+  .summary b { font-weight: 700; }
+  .summary .more { color: var(--sub); margin-top: .5mm; }
+
+  /* 3. 범례 */
+  .legend { display: flex; gap: var(--u); align-items: center; color: var(--sub); }
+  .legend span { display: inline-flex; align-items: center; gap: 1.5mm; }
+  .sw { width: 3mm; height: 3mm; border-radius: .6mm; display: inline-block; }
+  .sw.p { background: var(--pink); } .sw.b { background: var(--blue); }
+
+  /* 4. 본문 */
+  .body { flex: 1; display: grid; grid-template-columns: 1.05fr 0.7fr 1.35fr; gap: var(--u); min-height: 0; }
+  .card { border: 1px solid var(--line); border-radius: var(--r); padding: var(--u); display: flex; flex-direction: column; gap: 3mm; min-height: 0; }
+  .card h2 { font-size: var(--f-body); font-weight: 700; }
+  .card .note { color: var(--sub); }
+
+  .bars { display: flex; flex-direction: column; gap: 1.5mm; }
+  .bar-row { display: grid; grid-template-columns: 20mm 1fr; gap: 2mm; align-items: center; }
+  .bar-row .label { font-weight: 500; }
+  .bar-pair { display: flex; flex-direction: column; gap: .8mm; }
+  .bar { display: flex; align-items: center; gap: 1.5mm; height: 2.8mm; }
+  .bar i { display: block; height: 100%; border-radius: .6mm; }
+  .bar.p i { background: var(--pink); } .bar.b i { background: var(--blue); }
+  .bar em { font-style: normal; font-weight: 500; font-size: var(--f-src); color: var(--sub); }
+  .bar.zero em { color: #B0B4BF; }
+
+  .kpi { border-radius: var(--r); padding: 2.5mm 3mm; }
+  .kpi.p { background: var(--pink-t); } .kpi.b { background: var(--blue-t); } .kpi.n { background: #F4F5F8; }
+  .num { font-size: var(--f-big); font-weight: 900; line-height: 1.1; }
+  .num small { font-size: var(--f-body); font-weight: 500; margin-left: .5mm; }
+  .kpi .what { margin-top: .8mm; }
+  .kpi .why { color: var(--sub); font-size: var(--f-src); margin-top: .5mm; }
+
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  col.c1 { width: 15mm; } col.c2 { width: 35mm; } col.c4 { width: 19mm; }
+  td.adv, td.hook { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  th, td { text-align: left; padding: 1.6mm 1mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 500; color: var(--sub); font-size: var(--f-src); }
+  td.n { white-space: nowrap; font-weight: 700; text-align: right; }
+  .dot { display: inline-block; width: 2mm; height: 2mm; border-radius: 50%; margin-right: 1mm; vertical-align: middle; }
+  .dot.p { background: var(--pink); } .dot.b { background: var(--blue); }
+  .tag { display: inline-block; border: 1px solid var(--line); border-radius: 10mm; padding: 0 1.8mm; font-size: var(--f-src); color: var(--sub); white-space: nowrap; }
+  .tag.guess { border-style: dashed; }
+
+  /* 보조 자료 줄 */
+  .aux { display: grid; grid-template-columns: 2fr 1fr; gap: var(--u); }
+  .aux .card { padding: 3mm var(--u); gap: 1.5mm; }
+  .songs { display: flex; flex-wrap: wrap; column-gap: var(--u); row-gap: .5mm; }
+  .songs div b { font-weight: 700; }
+  .songs div span { color: var(--sub); margin-left: 1mm; }
+
+  /* 5. 출처 */
+  footer { font-size: var(--f-src); color: var(--sub); font-weight: 300; border-top: 1px solid var(--line); padding-top: 2mm; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="series">AX 아이디어 TOP 3 · ③ 주간 푸드 광고 동향 · 2026년 48주차</div>
+    <h1>밀키트 광고는 '얼마'로, 신메뉴 광고는 '새로 나왔다'로 첫 문장을 연다</h1>
+    <div class="subtitle">메타 광고 라이브러리 · 한국 · 지금 게재 중인 광고 · 검색어 '밀키트' '신메뉴' · 음식 광고 40개 (2026-11-26 수집)</div>
+  </header>
+
+  <section class="summary">
+    <div><b>밀키트 19개 중 9개가 가격·할인으로, 신메뉴 21개 중 16개가 가게·메뉴 소개나 출시 알림으로 시작했다.</b></div>
+    <div class="more">단, 밀키트 가격형 6개 중 5개는 한 광고주(극소수)의 광고다. 검색 결과는 인기순이 아니라 "검색어에 걸린 광고"이고, 지난주 데이터가 없어 이번 주가 기준선이다.</div>
+  </section>
+
+  <div class="legend">
+    <span><i class="sw p"></i>밀키트 검색 (19개)</span>
+    <span><i class="sw b"></i>신메뉴 검색 (21개)</span>
+    <span><i class="tag guess">추정</i> 근거 없이 업계에서 흔히 쓰는 짐작</span>
+  </div>
+
+  <main class="body">
+    <!-- 첫 문장 훅 -->
+    <section class="card">
+      <h2>첫 문장 훅 유형 (광고 수)</h2>
+      <div class="bars">
+        <div class="bar-row"><div class="label">소개형</div><div class="bar-pair">
+          <div class="bar p"><i style="width:15mm"></i><em>5</em></div>
+          <div class="bar b"><i style="width:24mm"></i><em>8</em></div></div></div>
+        <div class="bar-row"><div class="label">출시·알림형</div><div class="bar-pair">
+          <div class="bar p"><i style="width:3mm"></i><em>1</em></div>
+          <div class="bar b"><i style="width:24mm"></i><em>8</em></div></div></div>
+        <div class="bar-row"><div class="label">가격형</div><div class="bar-pair">
+          <div class="bar p"><i style="width:18mm"></i><em>6</em></div>
+          <div class="bar b"><i style="width:3mm"></i><em>1</em></div></div></div>
+        <div class="bar-row"><div class="label">질문형</div><div class="bar-pair">
+          <div class="bar p"><i style="width:3mm"></i><em>1</em></div>
+          <div class="bar b"><i style="width:12mm"></i><em>4</em></div></div></div>
+        <div class="bar-row"><div class="label">할인·혜택형</div><div class="bar-pair">
+          <div class="bar p"><i style="width:9mm"></i><em>3</em></div>
+          <div class="bar b zero"><i style="width:0"></i><em>0</em></div></div></div>
+        <div class="bar-row"><div class="label">후기·체험형</div><div class="bar-pair">
+          <div class="bar p"><i style="width:6mm"></i><em>2</em></div>
+          <div class="bar b zero"><i style="width:0"></i><em>0</em></div></div></div>
+        <div class="bar-row"><div class="label">감탄형</div><div class="bar-pair">
+          <div class="bar p"><i style="width:3mm"></i><em>1</em></div>
+          <div class="bar b zero"><i style="width:0"></i><em>0</em></div></div></div>
+      </div>
+      <div class="note">가격형 예: 극소수 "부대찌개 3,990원"<br>출시·알림형 예: 블루샥 커피 "NEW DESSERT"</div>
+    </section>
+
+    <!-- 핵심 숫자 -->
+    <section class="card">
+      <h2>형식</h2>
+      <div class="kpi n">
+        <div class="num">30<small>/ 40개</small></div>
+        <div class="what">영상 광고</div>
+        <div class="why">나머지 10개는 이미지·캐러셀 (둘은 구분 못 함)</div>
+      </div>
+      <div class="kpi n">
+        <div class="num">20<small>/ 30개</small></div>
+        <div class="what">30초 이하 영상</div>
+        <div class="why">중앙값 27.5초 · 60초 넘는 영상 2개</div>
+      </div>
+      <div class="kpi n">
+        <div class="num">25<small>/ 40개</small></div>
+        <div class="what">문구에 해시태그를 단 광고</div>
+        <div class="why">자막 스타일은 확인 못 함</div>
+      </div>
+    </section>
+
+    <!-- 오래 돌린 광고 -->
+    <section class="card">
+      <h2>오래 돌린 광고 TOP 5 <span class="tag guess">추정: 성과가 좋아서 오래 돌렸을 수 있음</span></h2>
+      <table>
+        <colgroup><col class="c1"><col class="c2"><col><col class="c4"></colgroup>
+        <thead><tr><th>게재 일수</th><th>광고주</th><th>첫 문장</th><th>훅</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1,684일</td><td class="adv"><i class="dot b"></i>달리181 여의도점</td><td>어서와 이런 비주얼은 처음이지</td><td class="hook">질문형</td></tr>
+          <tr><td class="n">1,208일</td><td class="adv"><i class="dot b"></i>달리181 광화문본점</td><td>어서와 이런 비주얼은 처음이지</td><td class="hook">질문형</td></tr>
+          <tr><td class="n">837일</td><td class="adv"><i class="dot b"></i>gn.gyungsungpocha</td><td>강릉 경성조개포차</td><td class="hook">소개형</td></tr>
+          <tr><td class="n">654일</td><td class="adv"><i class="dot p"></i>leegunheegukbap</td><td>맛, 건강, 가격 모두 다 갖춘 국밥이 떴습니다.</td><td class="hook">출시·알림형</td></tr>
+          <tr><td class="n">457일</td><td class="adv"><i class="dot b"></i>leegunheegukbap</td><td>상봉먹자골목에 야장이 펼쳐졌습니다.</td><td class="hook">출시·알림형</td></tr>
+        </tbody>
+      </table>
+      <div class="note">40개 중 28개가 90일 이상 게재 중이고, 30일 이하 새 광고는 8개다. 오래 돌린 상위 5개에는 가격형이 없다.</div>
+    </section>
+  </main>
+
+  <div class="aux">
+    <section class="card">
+      <h2>보조 ① 유튜브 쇼츠 인기 음원 TOP 5 (한국, 2026.11.13~19)</h2>
+      <div class="songs">
+        <div><b>1 체포하겠어</b><span>아일릿 · 4주째</span></div>
+        <div><b>2 꿈꾸던 어른이 되었나요?</b><span>머무르 · 6주째</span></div>
+        <div><b>3 With</b><span>리센느 · 3주째</span></div>
+        <div><b>4 blue</b><span>yung kai · 72주째</span></div>
+        <div><b>5 CHOP!</b><span>비더후드 · 3주째</span></div>
+      </div>
+      <div class="note">쇼츠 전체 기준이라 푸드 광고와 따로 봐야 한다. 새로 들어온 곡: 28위 November song(백예린), 43위 THANK U VERY MUCH(베스티)</div>
+    </section>
+    <section class="card">
+      <h2>보조 ② 네이버 데이터랩 · 지난주 비교</h2>
+      <div>데이터랩: 이번 주 확인 못 함 <span class="note">(자동 조회가 막혀 수집에서 뺌)</span></div>
+      <div>지난주 비교: 지난주 데이터 없음 <span class="note">(첫 주, 49주차부터 비교)</span></div>
+    </section>
+  </div>
+
+  <footer>
+    근거: 정선아/ax/ad-trend/data.csv (40행), raw/2026-w48.json · 자료: 메타 광고 라이브러리 2026-11-26 수집(검색어당 화면에 뜬 30개, 총 60개 중 사업자 대상·창업 모집·음식 아님 12개 제외, 같은 광고주·같은 문구 8개 합침), 유튜브 차트 'Shorts 인기곡' 주간 · 훅 분류 기준: ad-trend/guide.md · 정리일 2026-11-26
+  </footer>
+</div>
+</body>
+</html>

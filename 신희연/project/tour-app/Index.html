@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY · 관람 끝나고 어디 갈까?</title>
+<style>
+:root{--navy:#1F2A44;--cream:#F5F1E8;--orange:#E8792B;--muted:#6b7286;--line:#e4ded0;--warn:#a4501a;--warnbg:#fde9da}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--navy);font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--cream);padding-bottom:28px}
+.bar{background:var(--navy);color:var(--cream);padding:16px 18px 16px;position:sticky;top:0;z-index:5}
+.bar .brand{font-size:12px;letter-spacing:1.5px;opacity:.75;font-weight:700}
+.bar h1{font-size:20px;font-weight:800;margin-top:2px}
+.wrap{padding:14px 16px 0}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.time{display:flex;justify-content:space-between;align-items:center}
+.time .l{font-size:13px;color:var(--muted);line-height:1.45}
+.time .l b{display:block;color:var(--navy);font-size:15px}
+.time .n{font-size:38px;font-weight:800;color:var(--orange);letter-spacing:-1px;white-space:nowrap}
+.time .n small{font-size:16px}
+.q{font-size:14px;font-weight:800;margin-bottom:8px}
+.q span{font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--navy);border-radius:999px;padding:8px 13px;background:#fff;color:var(--navy);cursor:pointer}
+.chip.on{background:var(--navy);color:var(--cream)}
+.hide{display:none}
+.btn{display:block;width:100%;height:56px;border:0;border-radius:14px;background:var(--orange);color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn2{display:block;width:100%;height:48px;border:1.5px solid var(--navy);border-radius:14px;background:#fff;color:var(--navy);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.45;margin:4px 2px 12px}
+.consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--navy)}
+.sec{font-size:15px;font-weight:800;margin:18px 2px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sec span{font-size:12px;font-weight:600;color:var(--muted)}
+.place{background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:9px;border:1.5px solid transparent}
+.place.top{border-color:var(--orange)}
+.r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.nm{font-size:17px;font-weight:800}
+.nm .t{font-size:12px;font-weight:700;color:var(--muted);margin-left:6px}
+.walk{font-size:13px;font-weight:800;color:var(--orange);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tg{font-size:12px;font-weight:700;border-radius:7px;padding:3px 8px;background:var(--cream)}
+.tg.hit{background:var(--warnbg);color:var(--warn)}
+.meta{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.warn{font-size:12px;font-weight:800;color:var(--warn);margin-top:5px}
+.links{display:flex;gap:6px;margin-top:9px}
+.links a{flex:1;text-align:center;font-size:13px;font-weight:800;color:var(--navy);text-decoration:none;border:1.5px solid var(--line);border-radius:10px;padding:8px 0;background:#fff}
+.tbox{background:var(--navy);color:var(--cream);border-radius:16px;padding:13px 14px;margin-top:6px}
+.tbox b{font-size:16px}
+.tbox .p{font-size:13px;opacity:.85;margin-top:5px;line-height:1.5}
+.tbox .nt{font-size:11.5px;opacity:.7;margin-top:6px;line-height:1.45}
+.tbox.over b{color:#ffb98a}
+.empty{background:#fff;border-radius:16px;padding:16px;font-size:14px;line-height:1.55;color:var(--muted)}
+.scale{display:flex;gap:6px}
+.scale button{flex:1;height:44px;border:1.5px solid var(--navy);border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:800;color:var(--navy);cursor:pointer}
+.scale button.on{background:var(--navy);color:var(--cream)}
+.ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:5px}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-size:14px;margin-top:8px;resize:none}
+.foot{font-size:11.5px;color:var(--muted);line-height:1.6;padding:6px 4px 0}
+.done{font-size:14px;font-weight:700;text-align:center;padding:10px 0;color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar"><div class="brand">OUR ACC JOURNEY</div><h1>관람 끝나고 어디 갈까?</h1></div>
+  <div class="wrap" id="form">
+    <div class="card time">
+      <div class="l"><b>다음 일정까지 남은 시간</b><span id="timeHint">관람 코스를 뺀 시간이에요</span></div>
+      <div class="n" id="remainView">-</div>
+    </div>
+    <div class="card" id="remainAsk">
+      <div class="q">남은 시간이 얼마나 돼요?</div>
+      <div class="chips" data-key="remain" data-single>
+        <button class="chip" data-v="30">30분</button><button class="chip" data-v="60">1시간</button>
+        <button class="chip" data-v="90">1시간 30분</button><button class="chip" data-v="120">2시간 이상</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q">무엇을 하고 싶어요?</div>
+      <div class="chips" data-key="plan" data-single>
+        <button class="chip" data-v="맛집">밥 먹기</button><button class="chip" data-v="카페">카페 가기</button><button class="chip" data-v="식사 후 카페">밥 먹고 카페까지</button>
+      </div>
+    </div>
+    <div class="card hide" id="foodQ">
+      <div class="q">어떤 음식이 당겨요?<span>최대 2개</span></div>
+      <div class="chips" data-key="food" data-max="2">
+        <button class="chip" data-v="soup">따뜻한 국물</button><button class="chip" data-v="noodle">면 요리</button>
+        <button class="chip" data-v="rice">덮밥·한 그릇</button><button class="chip" data-v="western">양식</button>
+        <button class="chip" data-v="taco">타코·멕시칸</button><button class="chip" data-v="grill">고기 구이</button>
+        <button class="chip" data-v="any" data-clear>상관없어요</button>
+      </div>
+    </div>
+    <div class="card hide" id="cafeQ">
+      <div class="q">카페에서 무엇이 중요해요?<span>최대 2개</span></div>
+      <div class="chips" data-key="cafe" data-max="2">
+        <button class="chip" data-v="coffee">커피 맛</button><button class="chip" data-v="dessert">예쁜 디저트</button>
+        <button class="chip" data-v="bakery">빵·구움과자</button><button class="chip" data-v="concept">공간 콘셉트</button>
+        <button class="chip" data-v="any" data-clear>상관없어요</button>
+      </div>
+      <div class="q" style="margin-top:12px">카페에서는</div>
+      <div class="chips" data-key="cafeMode" data-single>
+        <button class="chip on" data-v="sit">앉아서 쉴래요</button><button class="chip" data-v="takeout">테이크아웃할래요</button>
+      </div>
+    </div>
+    <div class="card" id="withAsk">
+      <div class="q">누구와 왔어요?</div>
+      <div class="chips" data-key="companion" data-single>
+        <button class="chip" data-v="혼자">혼자</button><button class="chip" data-v="친구·커플">친구·커플</button><button class="chip" data-v="가족">가족</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q">더 중요하게 보는 게 있어요?</div>
+      <div class="chips" data-key="secondary" data-single>
+        <button class="chip" data-v="portion">양이 넉넉한 곳</button><button class="chip" data-v="value">가성비</button><button class="chip on" data-v="none">없어요</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q">웨이팅이 있어도 괜찮아요?</div>
+      <div class="chips" data-key="wait" data-single>
+        <button class="chip" data-v="show">괜찮아요</button><button class="chip on" data-v="exclude">기다리기 어려워요</button>
+      </div>
+      <div class="q" style="margin-top:12px">ACC에서 몇 분까지 걸을 수 있어요?</div>
+      <div class="chips" data-key="maxWalk" data-single>
+        <button class="chip" data-v="10">10분</button><button class="chip" data-v="15">15분</button><button class="chip on" data-v="20">20분</button>
+      </div>
+    </div>
+    <label class="consent"><input type="checkbox" id="consent"> 고른 값과 설문 답을 통계에 써도 괜찮아요. 이름과 연락처는 받지 않아요.</label>
+    <button class="btn" id="go" disabled>코스 추천 받기</button>
+  </div>
+
+  <div class="wrap hide" id="result"></div>
+</div>
+
+<script>
+var PARAMS = <?!= params ?>;
+var S = { remain: '', plan: '', food: [], cafe: [], cafeMode: 'sit', companion: '', secondary: 'none', wait: 'exclude', maxWalk: '20' };
+var LAST = { key: '' };
+var TAGNAME = { soup:'따뜻한 국물', noodle:'면 요리', rice:'덮밥·한 그릇', western:'양식', taco:'타코·멕시칸', grill:'고기 구이', coffee:'커피', dessert:'디저트', bakery:'빵·구움과자', concept:'공간 콘셉트' };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmtMin(m){ m = +m; if (!m) return '-'; var h = Math.floor(m/60), r = m % 60; return (h ? h + '<small>시간</small>' : '') + (r ? r + '<small>분</small>' : ''); }
+
+// 전시 추천 페이지에서 넘어온 값
+if (PARAMS.remain) { S.remain = String(PARAMS.remain); $('remainAsk').classList.add('hide'); }
+if (PARAMS.companion) { S.companion = PARAMS.companion; $('withAsk').classList.add('hide'); }
+function renderTime(){ $('remainView').innerHTML = fmtMin(S.remain); }
+renderTime();
+
+document.querySelectorAll('#form .chips').forEach(function (box) {
+  var key = box.dataset.key, single = box.hasAttribute('data-single'), max = +box.dataset.max || 9;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    var v = b.dataset.v;
+    if (single) {
+      box.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); S[key] = v;
+    } else {
+      if (b.hasAttribute('data-clear')) {
+        box.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); S[key] = [];
+      } else {
+        box.querySelector('[data-clear]').classList.remove('on');
+        var i = S[key].indexOf(v);
+        if (i >= 0) { S[key].splice(i, 1); b.classList.remove('on'); }
+        else if (S[key].length < max) { S[key].push(v); b.classList.add('on'); }
+      }
+    }
+    if (key === 'plan') { $('foodQ').classList.toggle('hide', v === '카페'); $('cafeQ').classList.toggle('hide', v === '맛집'); }
+    if (key === 'remain') renderTime();
+    check();
+  });
+});
+function check(){ $('go').disabled = !(S.plan && S.companion); }
+
+$('go').addEventListener('click', function () {
+  var a = JSON.parse(JSON.stringify(S)); a.consent = $('consent').checked;
+  $('go').disabled = true; $('go').textContent = '찾는 중이에요';
+  google.script.run.withSuccessHandler(function (res) {
+    showResult(a, res);
+    if (a.consent) google.script.run.withSuccessHandler(function (k) { LAST.key = k; }).logRecommendation(a, res);
+  }).withFailureHandler(function () {
+    $('go').disabled = false; $('go').textContent = '코스 추천 받기';
+    alert('잠시 후 다시 시도해 주세요.');
+  }).recommendTour(a);
+});
+
+function placeCard(p, top){
+  var mapQ = encodeURIComponent(p.name + ' ' + p.addr);
+  var tags = p.why.map(function (w) { return '<span class="tg hit">' + esc(w.label) + (w.strong ? ' 대표' : '') + (w.reviewCount ? ' 기존 근거 ' + w.reviewCount + '건' : '') + (w.classificationCount ? ' 분류 근거 ' + w.classificationCount + '건' : '') + '</span>'; }).join('');
+  tags += p.extra.map(function (x) { return '<span class="tg">' + esc(x) + '</span>'; }).join('');
+  return '<div class="place' + (top ? ' top' : '') + '">' +
+    '<div class="r1"><div class="nm">' + esc(p.name) + '<span class="t">' + esc(p.type || p.cat) + '</span></div><div class="walk">ACC에서 걸어서 ' + p.walk + '분</div></div>' +
+    (tags ? '<div class="tags">' + tags + '</div>' : '') +
+    '<div class="meta">블로그 후기 ' + p.n + '건 기준' + (p.ad ? ' · 협찬 표시 글 ' + p.ad + '건 포함' : '') + '</div>' +
+    (p.wait ? '<div class="warn">웨이팅 이야기가 있는 곳이에요</div>' : '') +
+    '<div class="links"><a href="https://map.naver.com/p/search/' + mapQ + '" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/link/search/' + mapQ + '" target="_blank" rel="noopener">카카오맵</a></div>' +
+    '</div>';
+}
+
+function block(title, r, sel){
+  if (!r) return '';
+  var h = '<div class="sec">' + title + '<span>' + (sel.length ? sel.map(function (t) { return TAGNAME[t]; }).join(' · ') : '취향 상관없음') + '</span></div>';
+  if (!r.results.length) return h + '<div class="empty">조건에 맞는 곳이 없어요. 걷는 시간을 늘리거나 취향을 바꿔 보세요.</div>';
+  return h + r.results.map(function (p, i) { return placeCard(p, i === 0); }).join('');
+}
+
+function showResult(a, res){
+  var t = res.time, h = '';
+  h += '<div class="tbox' + (t.status === 'over' ? ' over' : '') + '"><b>' + esc(t.text) + '</b>' +
+    (t.parts ? '<div class="p">' + esc(t.parts.join(' → ')) + '</div>' : '') +
+    (t.note ? '<div class="nt">' + esc(t.note) + '</div>' : '') + '</div>';
+  if (res.food) h += block(res.plan === '식사 후 카페' ? '1 먼저 밥 먹기' : '밥 먹기 좋은 곳', res.food, a.food);
+  if (res.cafe) h += block(res.plan === '식사 후 카페' ? '2 그다음 카페' : '카페', res.cafe, a.cafe);
+  h += survey();
+  h += '<button class="btn2" id="again" style="margin-top:12px">다시 고를래요</button>';
+  h += '<div class="foot">추천은 가게별 대표 취향 태그와 확인된 메뉴·공간 분류 근거를 사용해요. 분류 근거는 만족도 후기로 세지 않아요. 걷는 시간은 네이버 지도 기준이고 실제와 다를 수 있어요. 영업시간과 가격은 가기 전에 확인해 주세요.</div>';
+  $('result').innerHTML = h;
+  $('form').classList.add('hide'); $('result').classList.remove('hide'); window.scrollTo(0, 0);
+  bindSurvey(a.consent);
+  $('again').onclick = function () { $('result').classList.add('hide'); $('form').classList.remove('hide'); $('go').disabled = false; $('go').textContent = '코스 추천 받기'; window.scrollTo(0, 0); };
+}
+
+// 추천 직후 설문 3문항 (신희연/project/review-questions.md)
+var GOOD = ['내 취향에 맞는 곳이 나왔어요', '같이 온 사람과 가기 좋아 보여요', '추천 이유가 납득돼요', '걷는 시간을 미리 알 수 있어 좋아요', '고르는 시간이 줄었어요'];
+var BAD = ['내 취향과 다른 곳이 나왔어요', '같이 온 사람과 맞지 않아 보여요', '추천 이유가 잘 와닿지 않아요', '너무 멀어요', '정보가 부족해요 (영업시간, 가격 등)', '남은 시간에 맞지 않아요'];
+function scale(id){ var h = '<div class="scale" id="' + id + '">'; for (var i = 1; i <= 5; i++) h += '<button data-v="' + i + '">' + i + '</button>'; return h + '</div>'; }
+function survey(){
+  return '<div class="card" id="sv" style="margin-top:14px">' +
+    '<div class="q">추천 결과가 내 기대에 잘 맞았나요?</div>' + scale('q1') + '<div class="ends"><span>전혀 안 맞았어요</span><span>아주 잘 맞았어요</span></div>' +
+    '<div id="q2box" class="hide" style="margin-top:14px"><div class="q" id="q2title"></div><div class="chips" id="q2"></div><textarea id="q2etc" rows="2" maxlength="200" placeholder="기타 (선택)"></textarea></div>' +
+    '<div class="q" style="margin-top:14px">이 서비스를 친구에게 권할 생각이 있나요?</div>' + scale('q3') + '<div class="ends"><span>전혀 없어요</span><span>꼭 권할게요</span></div>' +
+    '<button class="btn" id="svgo" style="margin-top:14px" disabled>설문 보내기</button></div>';
+}
+function bindSurvey(consent){
+  var V = { q1: 0, q2: [], q3: 0 };
+  function pick(id, key){ $(id).onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); V[key] = +b.dataset.v;
+    if (key === 'q1') follow(); $('svgo').disabled = !(V.q1 && V.q3); }; }
+  function follow(){
+    var good = V.q1 >= 4, list = good ? GOOD : BAD; V.q2 = [];
+    $('q2title').textContent = good ? '어떤 점이 좋았나요?' : '어떤 점이 아쉬웠나요?';
+    $('q2').innerHTML = list.map(function (x) { return '<button class="chip" data-v="' + esc(x) + '">' + esc(x) + '</button>'; }).join('');
+    $('q2box').classList.remove('hide');
+  }
+  $('q2').onclick = function (e) { var b = e.target.closest('.chip'); if (!b) return; var v = b.dataset.v, i = V.q2.indexOf(v);
+    if (i >= 0) { V.q2.splice(i, 1); b.classList.remove('on'); } else { V.q2.push(v); b.classList.add('on'); } };
+  pick('q1', 'q1'); pick('q3', 'q3');
+  $('svgo').onclick = function () {
+    var v = { key: LAST.key, q1: V.q1, q2: V.q2, q2etc: $('q2etc').value, q3: V.q3, consent: consent };
+    var fin = function () { $('sv').innerHTML = '<div class="done">답해 주셔서 고마워요.</div>'; };
+    if (consent) google.script.run.withSuccessHandler(fin).withFailureHandler(fin).saveSurvey(v); else fin();
+  };
+}
+</script>
+</body>
+</html>

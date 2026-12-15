@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY 첫 화면 시안</title>
+<style>
+  :root { --navy:#1F2A44; --cream:#F5F1E8; --orange:#E8792B; }
+  body { margin:0; background:#ddd; font-family:"Malgun Gothic",sans-serif; }
+  .phone { width:390px; height:844px; margin:20px auto; background:var(--cream); color:var(--navy);
+           display:flex; flex-direction:column; padding:24px 20px 16px; box-sizing:border-box; }
+  @media (max-width: 430px) {
+    body { background:var(--cream); }
+    .phone { width:100%; height:auto; min-height:100vh; margin:0; }
+    .go { margin-top:16px; }
+  }
+  .ask { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .bubble { border:2px solid var(--navy); border-radius:16px; padding:8px 12px; font-size:20pt; font-weight:bold; }
+  .title { font-size:20pt; font-weight:bold; margin:10px 0 6px; }
+  .small { font-size:14px; opacity:.5; margin:8px 0 6px; }
+  .wheel { display:flex; justify-content:center; align-items:center; gap:8px; color:var(--orange);
+           font-size:40pt; font-weight:bold; border:2px solid var(--navy); border-radius:12px; padding:2px 0; line-height:1.1; }
+  .wheel .side { font-size:18px; opacity:.4; color:var(--navy); display:block; text-align:center; line-height:1.2; }
+  .row { display:grid; gap:8px; }
+  .r3 { grid-template-columns:repeat(3,1fr); }
+  .r4 { grid-template-columns:repeat(4,1fr); }
+  .btn { border:2px solid var(--navy); border-radius:10px; background:var(--cream); color:var(--navy);
+         font-size:16pt; height:44px; font-family:inherit; padding:0; }
+  .list { height:262px; overflow-y:auto; border:2px solid var(--navy); border-radius:12px; }
+  .ex { display:flex; gap:10px; align-items:flex-start; padding:7px 12px; border-bottom:1px solid rgba(31,42,68,.25); min-height:54px; box-sizing:border-box; cursor:pointer; }
+  .box { flex:none; width:20px; height:20px; border:2px solid var(--navy); border-radius:4px; margin-top:2px; box-sizing:border-box; }
+  .ex b { display:block; font-size:16pt; line-height:1.2; }
+  .ex span { display:block; font-size:10.5pt; opacity:.7; }
+  .note { font-size:12px; opacity:.5; margin:4px 0 0; text-align:right; }
+  .btn.on { border-color:var(--orange); background:var(--orange); color:var(--cream); }
+  .btn, .go { cursor:pointer; }
+  .go.ready { background:var(--orange); opacity:1; }
+  .hint { font-size:12px; color:var(--orange); text-align:center; margin:4px 0 0; }
+  .go { margin-top:auto; height:56px; border:0; border-radius:12px; background:var(--navy); opacity:.5;
+        color:var(--cream); font-size:18pt; font-weight:bold; font-family:inherit; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <!-- 1. 역무원 첫 질문 -->
+  <div class="ask">
+    <svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="#1F2A44" stroke-width="2.5">
+      <path d="M6 20 Q20 2 34 20 Z"/><path d="M2 22 H38"/>
+    </svg>
+    <div class="bubble">돌아가는 기차가 몇 시예요?</div>
+  </div>
+
+  <!-- 2. 남은 시간 입력 -->
+  <div class="wheel">
+    <div><span class="side">3</span>4<span class="side">5</span></div>:
+    <div><span class="side">50</span>00<span class="side">10</span></div>
+  </div>
+  <p class="small">기차가 아니면</p>
+  <div class="row r3">
+    <button class="btn">1시간</button><button class="btn">2시간</button><button class="btn">반나절</button>
+  </div>
+
+  <!-- 3. 인원수 -->
+  <p class="title">몇 명이 왔어요?</p>
+  <div class="row r4">
+    <button class="btn">1명</button><button class="btn">2명</button><button class="btn">3~4명</button><button class="btn">5명 이상</button>
+  </div>
+
+  <!-- 4. 전시 고르기 (ACC 누리집 2026-11-19 기준) -->
+  <p class="title">볼 전시를 골라요</p>
+  <div class="list">
+    <div class="ex" data-ex="impress"><i class="box"></i><div><b>인상파, 찬란한 순간들</b><span>10:00–18:00 · 수·토 20:00까지 · 입장 마감 1시간 전</span></div></div>
+    <div class="ex" data-ex="listen"><i class="box"></i><div><b>미래의 청취자들에게: 이동하는 소리</b><span>10:00–18:00 · 수·토 20:00까지</span></div></div>
+    <div class="ex" data-ex="mithila"><i class="box"></i><div><b>미틸라 회화, 마음과 삶을 잇는 그림</b><span>10:00–18:00 · 수·토 20:00까지</span></div></div>
+    <div class="ex" data-ex="nomad"><i class="box"></i><div><b>길 위의 노마드</b><span>10:00–18:00 · 수·토 20:00까지</span></div></div>
+    <div class="ex" data-ex="monsoon"><i class="box"></i><div><b>몬순으로 열린 세계</b><span>10:00–18:00 · 수·토 20:00까지</span></div></div>
+    <div class="ex" data-ex="light"><i class="box"></i><div><b>빛의 숲</b><span>10:00–18:00 · 수·토 20:00까지</span></div></div>
+    <div class="ex" data-ex="sikgaek"><i class="box"></i><div><b>식객: 맛의 뒤편</b><span>10:00–18:00 · 입장 마감 17:30</span></div></div>
+    <div class="ex" data-ex="facade"><i class="box"></i><div><b>ACT 페스티벌 2026 미디어파사드</b><span>16:00–17:00</span></div></div>
+  </div>
+  <p class="note">ACC 누리집 2026-11-19 기준</p>
+
+  <!-- 5. 코스 받기 -->
+  <button class="go" id="go">코스 받기</button>
+  <p class="hint" id="hint" hidden>남은 시간을 먼저 골라요</p>
+</div>
+<script src="../../../조민식/개인/acc-exhibitions.js"></script>
+<script>
+  // 전시 목록: 데이터 파일(개인/acc-exhibitions.js)이 있으면 그걸로 다시 그림. 끝난 전시는 자동으로 빠짐
+  if (window.ACC_EXHIBITIONS) {
+    const d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const live = ACC_EXHIBITIONS.filter(e => today >= e.start && (!e.end || today <= e.end));
+    document.querySelector('.list').innerHTML = live.map(e => `<div class="ex" data-ex="${e.key}"><i class="box"></i><div><b>${e.name}</b><span>${e.time}</span></div></div>`).join('');
+    document.querySelector('.note').textContent = window.ACC_EXHIBITIONS_SOURCE || '';
+  }
+  // 시간·인원 버튼: 한 줄에서 하나만 고름 (시안 동작)
+  document.querySelectorAll('.row').forEach(r => r.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => {
+    const was = b.classList.contains('on');
+    r.querySelectorAll('.btn').forEach(x => x.classList.remove('on'));
+    if (!was) b.classList.add('on');
+    update();
+  })));
+  const timeRow = document.querySelector('.r3');
+  function update() { document.getElementById('go').classList.toggle('ready', !!timeRow.querySelector('.btn.on')); }
+  // 코스 받기 → 내부 약도로 고른 전시를 넘김
+  document.getElementById('go').addEventListener('click', () => {
+    const t = timeRow.querySelector('.btn.on');
+    if (!t) { document.getElementById('hint').hidden = false; return; }
+    const ex = [...document.querySelectorAll('.ex')].filter(e => e.querySelector('.box').dataset.on === '1').map(e => e.dataset.ex);
+    location.href = '../../../조민식/개인/acc-inside.html?ex=' + ex.join(',') + '&t=' + encodeURIComponent(t.textContent);
+  });
+  document.querySelectorAll('.ex').forEach(e => e.addEventListener('click', () => {
+    const b = e.querySelector('.box'); const on = b.dataset.on === '1';
+    b.dataset.on = on ? '0' : '1';
+    b.style.background = on ? '' : '#E8792B'; b.style.borderColor = on ? '' : '#E8792B';
+  }));
+</script>
+</body>
+</html>

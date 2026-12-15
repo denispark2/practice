@@ -1,0 +1,65 @@
+{
+  "interval_seconds": 60,
+  "runs": [
+    {
+      "run": 1,
+      "requested_at": "2026-11-30T15:17:03.394120+09:00",
+      "endpoint": "https://api.thecatapi.com/v1/images/search",
+      "status": "success",
+      "image_id": "q7izjTTa4",
+      "source_url": "https://cdn2.thecatapi.com/images/q7izjTTa4.jpg",
+      "response_file": "20261130T151703_01.json",
+      "image_file": "20261130T151703_01.jpg",
+      "bytes": 92934,
+      "sha256": "617384f875ffa709f8841bd5c7e22af48067f45a2a9be331660966b51550e4ea"
+    },
+    {
+      "run": 2,
+      "requested_at": "2026-11-30T15:18:03.406456+09:00",
+      "endpoint": "https://api.thecatapi.com/v1/images/search",
+      "status": "success",
+      "image_id": "l8",
+      "source_url": "https://cdn2.thecatapi.com/images/l8.jpg",
+      "response_file": "20261130T151703_02.json",
+      "image_file": "20261130T151703_02.jpg",
+      "bytes": 157758,
+      "sha256": "6ddaaadf0711ba6d3db6e44d0f34e927b7c3dbf90e3bcbc6fe2ac384dd61e186"
+    },
+    {
+      "run": 3,
+      "requested_at": "2026-11-30T15:19:03.399912+09:00",
+      "endpoint": "https://api.thecatapi.com/v1/images/search",
+      "status": "success",
+      "image_id": "MTgxODExMQ",
+      "source_url": "https://cdn2.thecatapi.com/images/MTgxODExMQ.jpg",
+      "response_file": "20261130T151703_03.json",
+      "image_file": "20261130T151703_03.jpg",
+      "bytes": 273357,
+      "sha256": "6f395a9732278a26605cae2f91ed0705585bee803785fdc46029de84fd57f6eb"
+    },
+    {
+      "run": 4,
+      "requested_at": "2026-11-30T15:20:03.396821+09:00",
+      "endpoint": "https://api.thecatapi.com/v1/images/search",
+      "status": "success",
+      "image_id": "cfp",
+      "source_url": "https://cdn2.thecatapi.com/images/cfp.jpg",
+      "response_file": "20261130T151703_04.json",
+      "image_file": "20261130T151703_04.jpg",
+      "bytes": 157701,
+      "sha256": "5f44cd11f1926efc9b844d7ff24af231174ace1345aa48fac646ead5b2fdc901"
+    },
+    {
+      "run": 5,
+      "requested_at": "2026-11-30T15:21:03.400649+09:00",
+      "endpoint": "https://api.thecatapi.com/v1/images/search",
+      "status": "success",
+      "image_id": "6sj",
+      "source_url": "https://cdn2.thecatapi.com/images/6sj.jpg",
+      "response_file": "20261130T151703_05.json",
+      "image_file": "20261130T151703_05.jpg",
+      "bytes": 51927,
+      "sha256": "85acce1e013689fcb531aa1206267bd4649d3c1ced9e2f64e3338e74db77b9c6"
+    }
+  ]
+}

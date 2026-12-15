@@ -1,0 +1,12 @@
+{
+  "interval_seconds": 60,
+  "runs": [
+    {
+      "run": 1,
+      "requested_at": "2026-11-30T15:16:42.348044+09:00",
+      "endpoint": "https://api.thecatapi.com/v1/images/search",
+      "status": "error",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
+}

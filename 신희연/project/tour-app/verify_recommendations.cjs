@@ -1,0 +1,17 @@
+// Compare the actual production Code.gs/Data.gs, with no Google or NCP calls.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../../..'),relative='신희연/project/tour-app/',baseline=process.argv[2];
+if(!baseline)throw Error('Usage: node verify_recommendations.cjs <baseline-git-ref> [output.json]');
+function context(code,data){let c=vm.createContext({});vm.runInContext(code+'\n'+data,c);return c;}
+const old=context(cp.execFileSync('git',['show',baseline+':'+relative+'Code.gs'],{cwd:root,encoding:'utf8'}),cp.execFileSync('git',['show',baseline+':'+relative+'Data.gs'],{cwd:root,encoding:'utf8'}));
+const code=fs.readFileSync(path.join(__dirname,'Code.gs'),'utf8'),data=fs.readFileSync(path.join(__dirname,'Data.gs'),'utf8'),now=context(code,data),noClassification=context(code,data);
+noClassification.PLACES.forEach(p=>{p.cls={};});
+for(const p of now.PLACES){const b=old.PLACES.find(x=>x.id===p.id);assert.ok(b);for(const k of ['n','sig','tags','cls'])assert.deepEqual(JSON.parse(JSON.stringify(p[k])),JSON.parse(JSON.stringify(b[k])),p.id+' '+k+' changed');assert.ok(p.primaryTags.length<=2);}
+const cases=[{name:'유진 (상상)',companion:'혼자',food:['noodle'],cafe:['coffee'],wait:'exclude'},{name:'하린 (상상)',companion:'친구·커플',food:['western'],cafe:['dessert'],wait:'show'},{name:'지우 (상상)',companion:'가족',food:['soup'],cafe:['bakery'],wait:'exclude'}];
+const records=[];let clsVisible=0,changes=0,clsChanges=0;
+for(const p of cases){const input={...p,plan:'식사 후 카페',secondary:'none',maxWalk:20,remain:'',cafeMode:'sit'};const before=old.recommendTour(input),after=now.recommendTour(input),without=noClassification.recommendTour(input);const rows={};
+ for(const category of ['food','cafe']){const serialize=r=>r[category].results.map(x=>({id:x.id,name:x.name,score:x.score,n:x.n,why:x.why}));const b=serialize(before),a=serialize(after),c=serialize(without);const changed=a.map(x=>x.id).join()!=b.map(x=>x.id).join(),clsChanged=a.map(x=>x.id).join()!=c.map(x=>x.id).join();changes+=changed;clsChanges+=clsChanged;clsVisible+=a.filter(x=>x.why.some(w=>w.classificationCount>0)).length;rows[category]={before:b,after:a,changed,changes_when_cls_removed:clsChanged};}
+ records.push({persona:p.name,input,results:rows});}
+assert.ok(clsVisible>0,'No actual displayed classification evidence');assert.ok(clsChanges>0,'Classification evidence has no effect on tested ranking');
+const report={date:'2026-12-01',baseline,execution:'Actual Code.gs recommendTour + generated Data.gs in Node VM; Google deployment not performed',counts:{places:now.PLACES.length,classification_places:now.PLACES.filter(p=>Object.keys(p.cls).length).length,classification_source_ids:new Set(now.PLACES.flatMap(p=>Object.values(p.cls).flat())).size,maximum_primary_tags:Math.max(...now.PLACES.map(p=>p.primaryTags.length)),changed_top3_lists:changes,lists_changed_when_cls_removed:clsChanges,displayed_results_with_classification_evidence:clsVisible},review_denominators_and_signals_preserved:true,personas:records};
+if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report.counts));for(const r of records)for(const[k,v]of Object.entries(r.results))console.log(r.persona,k,v.before.map(x=>x.name).join(' → '),' => ',v.after.map(x=>x.name).join(' → '));

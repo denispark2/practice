@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACC 포지셔닝 맵</title>
+<style>
+:root {
+  --bg: #f5f6f4;
+  --surface: #ffffff;
+  --ink: #1c2320;
+  --muted: #5e6a65;
+  --line: #dde2df;
+  --grid: #eceeed;
+  --direct: #3a5ba8;
+  --indirect: #7a7f2a;
+  --subst: #8a8f8c;
+  --us: #e0592a;
+  --us-soft: #fbe4da;
+  --hl: #fff4c2;
+  --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131715; --surface: #1b201e; --ink: #e5eae7; --muted: #9ba7a2; --line: #2d3532; --grid: #232a27;
+    --direct: #7f9ce0; --indirect: #c2c86a; --subst: #8d9692; --us: #ff8a5c; --us-soft: #3a241b; --hl: #3a3420;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131715; --surface: #1b201e; --ink: #e5eae7; --muted: #9ba7a2; --line: #2d3532; --grid: #232a27;
+  --direct: #7f9ce0; --indirect: #c2c86a; --subst: #8d9692; --us: #ff8a5c; --us-soft: #3a241b; --hl: #3a3420;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 40px 0 12px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.axes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.axes .card { padding: 14px 16px; }
+.axes b { display: block; margin-bottom: 2px; }
+.axes p { margin: 0; color: var(--muted); font-size: .92rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; margin: 0 0 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font); }
+.lbl { font-size: 13px; fill: var(--ink); }
+.lbl.us { font-weight: 700; fill: var(--us); font-size: 14px; }
+.num { font-size: 10px; font-weight: 700; fill: #fff; pointer-events: none; }
+.axis-t { font-size: 13px; fill: var(--muted); }
+.axis-b { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.dot { cursor: pointer; transition: r .15s; }
+.dot.on { stroke: var(--ink); stroke-width: 2.5; }
+@media (max-width: 560px) {
+  .axes { grid-template-columns: 1fr; }
+  .lbl { display: none; }
+  .lbl.us { display: block; font-size: 20px; }
+  .num { font-size: 12px; }
+}
+.note { font-size: .9rem; color: var(--muted); margin: 12px 0 0; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+tr { cursor: pointer; }
+tr.on td { background: var(--hl); }
+tr.us-row td { background: var(--us-soft); }
+td.n { width: 34px; font-weight: 700; }
+td.sc { white-space: nowrap; }
+.tag { font-size: .78rem; padding: 1px 7px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.jd { color: var(--muted); font-size: .82rem; }
+.tbl-wrap { overflow-x: auto; }
+@media (max-width: 560px) {
+  table, thead, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  td { border: 0; padding: 2px 4px; }
+  td.n { display: inline-block; width: auto; }
+  td.nm { display: inline-block; font-weight: 600; }
+}
+ul.team { margin: 0; padding-left: 20px; }
+ul.team li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ACC 포지셔닝 맵</h1>
+  <p class="sub">조민식 · 경쟁 · 대체재 표(my-competitors.md)의 이름 16개 + 우리 서비스를 두 축 위에 놓았습니다.</p>
+
+  <div class="axes">
+    <div class="card">
+      <b>가로축 · 찾는 데 드는 수고</b>
+      <p>왼쪽: 여러 곳을 뒤져야 함 → 오른쪽: 한 곳에서 끝남 (전시 + 관람 후 식사까지)</p>
+    </div>
+    <div class="card">
+      <b>세로축 · 결과가 내 상황에 맞나</b>
+      <p>아래: 누구에게나 같은 정보 → 위: 내 시간·취향에 맞춘 추천</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="legend">
+      <span><i class="sw" style="background:var(--us)"></i>우리 서비스</span>
+      <span><i class="sw" style="background:var(--direct)"></i>직접 경쟁</span>
+      <span><i class="sw" style="background:var(--indirect)"></i>간접 경쟁</span>
+      <span><i class="sw" style="background:var(--subst)"></i>대체재</span>
+    </div>
+    <svg id="map" viewBox="0 0 660 660" role="img" aria-label="ACC 포지셔닝 맵"></svg>
+    <p class="note">점을 누르면 아래 표에서 위치를 정한 이유를 볼 수 있어요. 점수는 0~10이고, 숫자 근거가 없는 것은 모두 (판단)입니다.</p>
+  </div>
+
+  <h2>점마다 위치를 정한 이유</h2>
+  <div class="card tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>이름</th><th>구분</th><th>가로 · 세로</th><th>이유</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <h2>읽는 법</h2>
+  <div class="card">
+    <ul class="team">
+      <li><b>왼쪽 아래</b>(블로그, 유튜브, 인스타그램, 아트맵)는 여러 곳을 뒤져야 하고, 찾은 정보도 내 상황과 상관없습니다.</li>
+      <li><b>아래쪽</b>(ACC 공식 홈페이지, 네이버 전시·공연, 리플렛)은 정보는 정확하지만 누구에게나 같은 내용이고, 맛집은 따로 찾아야 합니다.</li>
+      <li><b>왼쪽 위</b>(지인)는 나에게 맞춰 알려주지만, 물어보고 답을 기다려야 합니다.</li>
+      <li><b>오른쪽 위에서 가장 가까운 경쟁자는 AI 챗봇</b>입니다. 한 번에 내 상황에 맞춰 답하지만 지금 하는 전시나 영업 정보가 틀릴 수 있어, 우리는 ACC 현장의 정확한 정보로 이겨야 합니다.</li>
+    </ul>
+  </div>
+
+  <h2>팀 활동</h2>
+  <div class="card">
+    <ul class="team">
+      <li>제 축은 <b>찾는 데 드는 수고 × 결과가 내 상황에 맞나</b>입니다. 팀원은 다른 축으로 그려 주세요.</li>
+      <li>다른 축 예시: ACC 전시 안내 × 관람 후 식사 해결 / 현장에서 바로 쓰나 × 지금 정보인가 / 공식 정보인가 × 실제 방문객 경험인가 / 처음 온 사람도 쉬운가 × 시간이 적게 드나</li>
+      <li>그림을 나란히 열고, 우리 서비스가 <b>가장 혼자 떨어져 보이는 한 장</b>을 고릅니다.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+// type: us | direct | indirect | subst ; x,y: 0~10 ; lx,ly: label offset ; a: text-anchor
+const P = [
+  { n: 1, name: "우리 서비스 (ACC 전시 앱 + 맛집)", short: "우리 서비스", type: "us", x: 9, y: 9, a: "end", lx: -18, ly: -14,
+    why: "앱 하나에서 전시 소개와 관람 후 맛집까지 끝나고, 취향·남은 시간 문항으로 1~2곳을 골라 추천하는 것이 목표 (판단, 팀 스펙 기준)" },
+  { n: 2, name: "ACC 공식 홈페이지", short: "ACC 공식 홈페이지", type: "direct", x: 4, y: 1, a: "end", lx: -12, ly: 4,
+    why: "전시 정보는 한곳에 있지만 맛집은 따로 찾아야 하고, 모든 방문객에게 같은 내용 (판단)" },
+  { n: 3, name: "큐피커 (Qpicker)", short: "큐피커", type: "direct", x: 3.5, y: 2, a: "start", lx: 12, ly: 4,
+    why: "해설을 듣고 싶은 작품을 고를 수는 있지만, ACC 전용이 아니고 식사는 따로 찾아야 함 (판단)" },
+  { n: 4, name: "아트맵 (Artmap)", short: "아트맵", type: "direct", x: 2.5, y: 2.5, a: "end", lx: -12, ly: 4,
+    why: "관심 전시를 저장할 수 있지만 ACC 현장 정보와 식사는 다른 곳에서 찾아야 함 (판단)" },
+  { n: 5, name: "네이버 전시·공연 정보", short: "네이버 전시·공연", type: "direct", x: 5, y: 1.5, a: "start", lx: 12, ly: 4,
+    why: "검색 한 번으로 기간·장소·예약이 보이고 지도로 바로 넘어갈 수 있지만, 누구에게나 같은 결과 (판단)" },
+  { n: 6, name: "네이버 블로그 후기", short: "블로그 후기", type: "indirect", x: 2, y: 3.5, a: "end", lx: -12, ly: 4,
+    why: "여러 글을 열어 비교해야 함. 나와 비슷한 상황의 글을 고르면 조금은 맞출 수 있음 (판단)" },
+  { n: 7, name: "인스타그램", short: "인스타그램", type: "indirect", x: 3.5, y: 3.5, a: "start", lx: 12, ly: 4,
+    why: "해시태그로 여러 게시물을 넘겨봐야 함. 피드가 내 관심사 위주로 조금 맞춰짐 (판단)" },
+  { n: 8, name: "유튜브", short: "유튜브", type: "indirect", x: 1.5, y: 2, a: "end", lx: -12, ly: 4,
+    why: "영상을 끝까지 봐야 정보를 얻고, 내용은 만든 사람의 일정 기준 (판단)" },
+  { n: 9, name: "네이버 지도 · 카카오맵", short: "네이버·카카오 지도", type: "indirect", x: 5.5, y: 4, a: "start", lx: 12, ly: 4,
+    why: "내 위치 기준으로 맛집을 한 번에 찾고 필터도 있지만, 전시 정보는 따로 찾아야 함 (판단)" },
+  { n: 10, name: "여행 앱 (트리플, 마이리얼트립 등)", short: "여행 앱", type: "indirect", x: 6, y: 5, a: "start", lx: 12, ly: 4,
+    why: "광주 코스에 ACC와 맛집을 함께 보여주고 일정에 맞춰 짤 수 있지만, 전시 내용은 짧음 (판단)" },
+  { n: 11, name: "AI 챗봇 (ChatGPT 등)", short: "AI 챗봇", type: "indirect", x: 7, y: 7, a: "start", lx: 12, ly: 4,
+    why: "내 상황을 말하면 전시와 맛집을 한 번에 맞춰 답해줌. 다만 지금 전시·영업 정보가 틀릴 수 있음 (판단)" },
+  { n: 12, name: "현장 안내데스크", short: "현장 안내데스크", type: "subst", x: 5, y: 6, a: "end", lx: -12, ly: 4,
+    why: "내 시간을 말하면 맞춰서 볼 전시를 알려줌. 줄을 서야 하고 맛집은 따로 찾아야 함 (판단)" },
+  { n: 13, name: "종이 리플렛 · 안내 책자", short: "종이 리플렛", type: "subst", x: 5.5, y: 0.5, a: "start", lx: 12, ly: 4,
+    why: "입구에서 바로 받지만 모두에게 같은 내용이고 식사 정보 없음 (판단)" },
+  { n: 14, name: "현장 안내판 · 포스터", short: "안내판·포스터", type: "subst", x: 3.5, y: 0.3, a: "end", lx: -12, ly: 4,
+    why: "넓은 건물 안에서 여러 안내판을 찾아다녀야 하고, 모두에게 같은 내용 (판단)" },
+  { n: 15, name: "지인에게 물어보기", short: "지인에게 묻기", type: "subst", x: 3, y: 7, a: "start", lx: 12, ly: 4,
+    why: "나를 아는 사람이라 취향에 맞게 알려주지만, 연락하고 답을 기다려야 함 (판단)" },
+  { n: 16, name: "그냥 둘러보기", short: "그냥 둘러보기", type: "subst", x: 1, y: 0.5, a: "middle", lx: 0, ly: -16,
+    why: "정보 없이 넓은 내부를 헤매야 하고, 나에게 맞는 전시를 고를 방법도 없음 (판단)" },
+  { n: 17, name: "근처 아무 식당 들어가기", short: "아무 식당", type: "subst", x: 7, y: 1, a: "start", lx: 12, ly: 4,
+    why: "찾는 수고는 거의 없지만, 내 취향이나 맛집인지는 알 수 없음 (판단)" },
+];
+const TYPE = { us: ["우리 서비스", "var(--us)"], direct: ["직접 경쟁", "var(--direct)"], indirect: ["간접 경쟁", "var(--indirect)"], subst: ["대체재", "var(--subst)"] };
+
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const L = 70, R = 630, T = 30, B = 590, W = R - L, H = B - T;
+const sx = v => L + v / 10 * W, sy = v => B - v / 10 * H;
+const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+// grid & quadrants
+for (let i = 0; i <= 10; i += 2.5) {
+  el("line", { x1: sx(i), x2: sx(i), y1: T, y2: B, stroke: "var(--grid)" });
+  el("line", { x1: L, x2: R, y1: sy(i), y2: sy(i), stroke: "var(--grid)" });
+}
+el("rect", { x: L, y: T, width: W, height: H, fill: "none", stroke: "var(--line)" });
+el("line", { x1: sx(5), x2: sx(5), y1: T, y2: B, stroke: "var(--line)", "stroke-dasharray": "4 4" });
+el("line", { x1: L, x2: R, y1: sy(5), y2: sy(5), stroke: "var(--line)", "stroke-dasharray": "4 4" });
+
+// axis labels
+const t = (txt, attrs) => { const e = el("text", attrs); e.textContent = txt; return e; };
+t("찾는 데 드는 수고 →", { x: (L + R) / 2, y: 625, "text-anchor": "middle", class: "axis-b" });
+t("여러 곳 뒤짐", { x: L, y: 610, "text-anchor": "start", class: "axis-t" });
+t("한 곳에서 끝", { x: R, y: 610, "text-anchor": "end", class: "axis-t" });
+t("결과가 내 상황에 맞나 →", { x: 0, y: 0, "text-anchor": "middle", class: "axis-b", transform: `translate(26 ${(T + B) / 2}) rotate(-90)` });
+t("누구나 같음", { x: 0, y: 0, "text-anchor": "start", class: "axis-t", transform: `translate(48 ${B}) rotate(-90)` });
+t("나에게 맞춤", { x: 0, y: 0, "text-anchor": "end", class: "axis-t", transform: `translate(48 ${T}) rotate(-90)` });
+
+// points (us last so it's on top)
+const dots = {};
+[...P].sort((a, b) => (a.type === "us") - (b.type === "us")).forEach(p => {
+  const g = el("g", {});
+  const cx = sx(p.x), cy = sy(p.y), r = p.type === "us" ? 14 : 10;
+  if (p.type === "us") el("circle", { cx, cy, r: 22, fill: "var(--us)", opacity: .18 }, g);
+  const c = el("circle", { cx, cy, r, fill: TYPE[p.type][1], class: "dot" }, g);
+  const num = el("text", { x: cx, y: cy + 3.5, "text-anchor": "middle", class: "num" }, g); num.textContent = p.n;
+  const lb = el("text", { x: cx + p.lx, y: cy + p.ly, "text-anchor": p.a, class: "lbl" + (p.type === "us" ? " us" : "") }, g); lb.textContent = p.short;
+  const tt = el("title", {}, g); tt.textContent = `${p.n}. ${p.name} — ${p.why}`;
+  c.addEventListener("click", () => select(p.n, true));
+  dots[p.n] = c;
+});
+
+// table
+const tb = document.getElementById("rows");
+const rows = {};
+P.forEach(p => {
+  const tr = document.createElement("tr");
+  if (p.type === "us") tr.className = "us-row";
+  const [label, color] = TYPE[p.type];
+  const why = p.why.replace("(판단", '<span class="jd">(판단').replace(/\)$/, ")</span>");
+  tr.innerHTML = `<td class="n">${p.n}</td><td class="nm">${p.name}</td><td><span class="tag" style="color:${color}">${label}</span></td><td class="sc">${p.x} · ${p.y}</td><td>${why}</td>`;
+  tr.addEventListener("click", () => select(p.n, false));
+  tb.appendChild(tr); rows[p.n] = tr;
+});
+
+let cur = null;
+function select(n, scroll) {
+  if (cur) { dots[cur].classList.remove("on"); rows[cur].classList.remove("on"); }
+  if (cur === n) { cur = null; return; }
+  cur = n; dots[n].classList.add("on"); rows[n].classList.add("on");
+  if (scroll) rows[n].scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

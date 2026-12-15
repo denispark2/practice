@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACC 밸류체인 지도</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f7f7f5; --paper:#ffffff; --ink:#1d1d1f; --sub:#5f6368; --line:#d9d9d4; --faint:#ecece8;
+  --money:#7c3aed; --money-bg:#f3edff;
+  --data:#1d6fd8;  --data-bg:#e9f1fd;
+  --bottle:#d93025; --bottle-bg:#fde8e6;
+  --cost:#c26400;  --cost-bg:#fff1dc;
+  --opp:#188038;   --opp-bg:#e4f4e8;
+  --sec1:#eef3fb; --sec2:#f1f7ee; --sec3:#fbf1ec;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151517; --paper:#1f1f22; --ink:#ececec; --sub:#a4a4aa; --line:#3a3a40; --faint:#2a2a2f;
+    --money:#b18cff; --money-bg:#2b2340;
+    --data:#6aa8ff;  --data-bg:#1c2a40;
+    --bottle:#ff7b70; --bottle-bg:#3d201e;
+    --cost:#ffae4d;  --cost-bg:#3a2a16;
+    --opp:#5fd17f;   --opp-bg:#1b3323;
+    --sec1:#1d2430; --sec2:#1e2a20; --sec3:#2e231e;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:1640px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+.lead{color:var(--sub);margin:0 0 18px;font-size:14px}
+.summary{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ink);
+  border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:15px}
+.summary b{font-weight:700}
+
+/* 범례 */
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:13px;margin:0 0 16px;
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend .grp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.legend .t{font-weight:700;color:var(--sub);margin-right:2px}
+.sw{display:inline-block;width:34px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.sw.dash{border-top-style:dashed}
+
+/* 지도 */
+.scroller{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.map{display:grid;grid-template-columns:92px repeat(9,minmax(130px,1fr));column-gap:12px;row-gap:12px;min-width:1365px}
+.rowlab{font-weight:800;font-size:14px;align-self:center;line-height:1.25}
+.rowlab small{display:block;font-weight:500;font-size:11.5px;color:var(--sub);margin-top:3px}
+.rowlab.money{color:var(--money)} .rowlab.data{color:var(--data)}
+.sec{border-radius:8px;padding:7px 10px;font-weight:800;font-size:14px;text-align:center;letter-spacing:.02em}
+.sec.s1{background:var(--sec1)} .sec.s2{background:var(--sec2)} .sec.s3{background:var(--sec3)}
+
+/* 돈 줄 */
+.mcell{border-top:3px solid var(--money);padding-top:8px;display:flex;flex-direction:column;gap:5px}
+.mcell.empty{border-top-style:dashed}
+.chip{font-size:12.5px;border-radius:6px;padding:4px 7px;border:1.5px solid;line-height:1.35}
+.chip.money{border-color:var(--money);background:var(--money-bg)}
+.chip .arr{color:var(--money);font-weight:900;margin:0 3px}
+.dash{border-style:dashed !important}
+.chip.dash{background:transparent}
+
+/* 단계 상자 */
+.box{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:10px 11px 11px;
+  display:flex;flex-direction:column;gap:7px}
+.box.core{border-width:3.5px}
+.box.dash{border-color:var(--sub)}
+.box:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:0;height:0;
+  border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:9px solid var(--sub);transform:translateY(-50%)}
+.box .name{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.box .num{display:inline-block;margin-right:2px}
+.star{display:inline-block;font-size:11px;font-weight:800;background:var(--ink);color:var(--paper);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:2px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;min-height:0}
+.tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;border:1.5px solid}
+.tag.병목{color:var(--bottle);background:var(--bottle-bg);border-color:var(--bottle)}
+.tag.비용{color:var(--cost);background:var(--cost-bg);border-color:var(--cost)}
+.tag.기회{color:var(--opp);background:var(--opp-bg);border-color:var(--opp)}
+.tag.dash{background:transparent}
+.f{font-size:12.5px}
+.f .k{font-size:11px;font-weight:800;color:var(--sub);display:block;margin-bottom:2px}
+.pills{display:flex;flex-wrap:wrap;gap:3px}
+.pill{border:1.3px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--faint)}
+.pill.dash{border-color:var(--sub);background:transparent;color:var(--sub)}
+.pill.d{border-color:var(--data);background:var(--data-bg)}
+.pill.d.dash{background:transparent;color:var(--sub);border-color:var(--data)}
+.status{margin-top:auto;font-size:11.5px;color:var(--sub);border-top:1px solid var(--faint);padding-top:6px}
+.status b{color:var(--ink);font-weight:700}
+
+/* 데이터 줄 */
+.dlane{grid-column:2 / -1;position:relative}
+.dlane svg{display:block;width:100%;overflow:visible}
+.dlane text{font-size:12px;font-weight:700;fill:var(--data);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+
+/* 표 */
+h2{font-size:19px;margin:36px 0 8px}
+.note{font-size:13.5px;color:var(--sub);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;background:var(--paper);font-size:13px;margin:0 0 14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--faint)}
+.tablewrap{overflow-x:auto}
+.how{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px}
+.how ol{margin:6px 0 0;padding-left:20px}
+code{font-size:12.5px;background:var(--faint);padding:1px 5px;border-radius:4px}
+.src{font-size:12.5px;color:var(--sub);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>OUR ACC JOURNEY 밸류체인 지도</h1>
+  <p class="lead">9단계 · 돈 줄 · 데이터 줄 · 병목·비용·기회 표시를 한 장에 모았다. 왼쪽에서 오른쪽으로 읽는다.</p>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="legend">
+    <div class="grp"><span class="t">줄</span>
+      <span><span class="sw" style="border-color:var(--money)"></span>돈 줄</span>
+      <span><span class="sw" style="border-color:var(--data)"></span>데이터 줄</span></div>
+    <div class="grp"><span class="t">표시</span>
+      <span class="tag 병목">병목</span><span class="tag 비용">비용</span><span class="tag 기회">기회</span></div>
+    <div class="grp"><span class="t">선</span>
+      <span><span class="sw" style="border-color:var(--ink)"></span>정해짐 · 있음</span>
+      <span><span class="sw dash" style="border-color:var(--sub)"></span>미정 · (제안) · (해석) · (상상)</span></div>
+    <div class="grp"><span class="star" style="margin:0">★ 핵심</span><span>핵심 단계(굵은 테두리)</span></div>
+  </div>
+
+  <div class="scroller"><div class="map" id="map"></div></div>
+
+  <h2>이 지도를 그린 표</h2>
+  <p class="note">지도는 아래 표 3개만 읽어서 그린다. 표에 없는 내용은 지도에 나오지 않는다.</p>
+  <div class="tablewrap" id="tables"></div>
+
+  <div class="how">
+    <b>고치는 법: 표를 고치고 다시 그린다</b>
+    <ol>
+      <li>원본 <code>valuechain/to-check.md</code>의 표를 먼저 고친다 (팀 공용 파일, 정리 담당: 신희연).</li>
+      <li>이 파일(<code>map.html</code>)을 메모장으로 열고, 아래쪽 <code>id="t-stages"</code> 표를 똑같이 고친다. 표시·데이터 줄은 <code>t-marks</code>, <code>t-links</code> 표에서 고친다.</li>
+      <li>저장한 뒤 브라우저에서 새로고침하면 지도가 다시 그려진다. 지도 그림을 직접 고치지 않는다.</li>
+    </ol>
+  </div>
+
+  <p class="src">출처: 팀 저장소 <code>valuechain/to-check.md</code> 1장 표·2장 인사이트·한 줄 요약 (예전 이름 <code>team-chain.md</code>, 신희연 정리, 2026-11-24 작성 · origin/main 468dfbd 기준, 2026-11-24 확인). 병목·비용·기회 표시는 그 파일의 표와 인사이트 문장에서만 가져왔고, 근거를 <code>t-marks</code> 표에 적었다.</p>
+</div>
+
+<!-- ======================= 표 1: 단계 (to-check.md 1장 표를 그대로 옮김) ======================= -->
+<script type="text/markdown" id="t-stages">
+| 구간 | 단계 | 누가 | 돈 | 데이터(표) | 상태 |
+|---|---|---|---|---|---|
+| 만들기 | ① 데이터 모으기 | 정선아 · 신희연 · 박대식 | 수집 비용 미정 | blog-input · place-input · exhibition-list · place-acc | 파일에 있음 |
+| | ② 리뷰 정리·태그 | AI · 신희연(검수) · 등록자 미정 | AI 비용 미정 | blog-output · place-output · 리뷰_태그(미정) | 일부 미정 |
+| | ③ 코스 엔진 (핵심) | 우리 서비스 · 개발 담당 미정 | 서버·지도 API 미정 | 4표 연결 · 소요(분) 추정치 | 시간 데이터 필요 |
+| 만나기·쓰기 | ④ 알리기·유입 | 미정 | 미정 | 유입 경로(미정) | 계획만 있음 |
+| | ⑤ 코스 받기 | 타깃 | 타깃 → 우리 0원 (제안) | 입력값(미정) | 파일에 있음 |
+| | ⑥ ACC 관람 | 타깃 · ACC · ACC재단 | 타깃 → ACC·재단 관람료 | 관람 완료·관람시간(미정) | 파일에 있음 |
+| | ⑦ 다음 갈 곳 | 타깃 → 지역 가게 | 타깃 → 가게 · 제휴 미정 | 가게 리뷰 · 근방 이동(미정) | 파일에 있음 |
+| 사용 뒤 | ⑧ 관람 후 2문항·공유 | 타깃 | 미정 | 공유 기록(미정) | 계획 |
+| | ⑨ 운영자 화면·리뷰 대시보드 (핵심) | 4팀 → ACC | ACC → 4팀 미정 | output 집계 + 사용 기록 | 과금 근거 없음 |
+</script>
+
+<!-- ======================= 표 2: 병목·비용·기회 표시 (근거는 to-check.md 안의 문장) ======================= -->
+<script type="text/markdown" id="t-marks">
+| 단계 | 종류 | 짧은 말 | 근거 (to-check.md) |
+|---|---|---|---|
+| ③ | 병목 | 시간 데이터 | 1장 표 상태 "시간 데이터 필요" · 인사이트 2 "가장 약한 고리는 시간 데이터" |
+| ⑥ | 병목 | 관람시간 미정 | 1장 표 데이터 "관람 완료·관람시간(미정)" · 인사이트 2 |
+| ④ | 병목 | 채널·담당 미정 | 1장 표 누가·돈 "미정" · 인사이트 6 · 한 줄 요약 "알리기 채널" |
+| ⑨ | 병목 | 과금 근거 없음 | 1장 표 상태 · 인사이트 1 "들어오는 돈은 아직 0곳" |
+| ① | 비용 | 수집 비용 미정 | 1장 표 돈 |
+| ② | 비용 | AI 비용 미정 | 1장 표 돈 |
+| ③ | 비용 | 서버·지도 API 미정 | 1장 표 돈 |
+| ⑧ | 기회 | 실제 걸린 시간 측정 | 인사이트 2 "관람 후 2문항이 첫 측정 방법으로 가장 구체적" |
+| ⑨ | 기회 | 완주율·체류·다음 갈 곳으로 가치 증명 | 인사이트 1 |
+| ⑦ | 기회 | 지역 상권도 과금 후보 (해석) | 인사이트 7 (원문에 '해석'으로 표시) |
+</script>
+
+<!-- ======================= 표 3: 데이터 줄 (어느 단계의 표가 어디로 가는지) ======================= -->
+<script type="text/markdown" id="t-links">
+| 출발 | 도착 | 말 | 근거 (to-check.md) |
+|---|---|---|---|
+| ① | ② | input → output | 1장 표 데이터: ① blog·place-input, ② blog·place-output |
+| ① | ③ | 4표 연결 | 1장 표 데이터 ③ |
+| ② | ⑨ | output 집계 | 1장 표 데이터 ⑨ |
+| ④⑤⑥⑦⑧ | ⑨ | 사용 기록 → 이용 기록 표 하나로 (제안) | 1장 표 데이터 ⑨ "사용 기록" · 인사이트 3 |
+</script>
+
+<script>
+(function(){
+  const NUM = /[①-⑳]/g;
+  const unsure = s => /미정|\(제안\)|\(상상\)|\(해석\)/.test(s);
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function parseMd(id){
+    const lines = document.getElementById(id).textContent.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('|'));
+    const rows = lines.filter(l=>!/^[\s|:\-]+$/.test(l)).map(l=>l.replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim()));
+    const head = rows.shift();
+    return {head, rows: rows.map(r => Object.fromEntries(head.map((h,i)=>[h, r[i]||''])))};
+  }
+
+  const T1 = parseMd('t-stages'), T2 = parseMd('t-marks'), T3 = parseMd('t-links');
+
+  // 단계 정리
+  let sec = '';
+  const stages = T1.rows.map(r => {
+    if (r['구간']) sec = r['구간'];
+    const num = (r['단계'].match(NUM)||['?'])[0];
+    const core = /\(핵심\)/.test(r['단계']);
+    const name = r['단계'].replace(num,'').replace('(핵심)','').trim();
+    return {sec, num, core, name, who:r['누가'], money:r['돈'], data:r['데이터(표)'], status:r['상태']};
+  });
+  const colOf = {}; stages.forEach((s,i)=>colOf[s.num]=i);
+
+  const map = document.getElementById('map');
+  const put = (html, row, col, span, cls) => {
+    const d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.innerHTML = html;
+    d.style.gridRow = row;
+    d.style.gridColumn = span ? `${col} / span ${span}` : col;
+    map.appendChild(d); return d;
+  };
+  const split = s => s.split(' · ').map(x=>x.trim()).filter(Boolean);
+
+  // 줄 이름 (왼쪽)
+  put('구간', 1, 1, 0, 'rowlab');
+  put('돈 줄<small>누가 누구에게 돈을 내나</small>', 2, 1, 0, 'rowlab money');
+  put('단계<small>이름 · 누가 · 무엇을</small>', 3, 1, 0, 'rowlab');
+  put('데이터 줄<small>표가 어디로 가나</small>', 4, 1, 0, 'rowlab data');
+
+  // 1행: 구간 띠
+  const secs = []; stages.forEach((s,i)=>{ const last = secs[secs.length-1]; if (last && last.name===s.sec) last.n++; else secs.push({name:s.sec, start:i, n:1}); });
+  secs.forEach((g,k)=> put(esc(g.name), 1, g.start+2, g.n, 'sec s'+(k%3+1)));
+
+  // 2행: 돈 줄
+  stages.forEach((s,i)=>{
+    const chips = split(s.money).map(m=>{
+      const body = m.includes('→') ? m.split('→').map(esc).join('<span class="arr">→</span>') : esc(m);
+      return `<div class="chip money ${unsure(m)?'dash':''}">${body}</div>`;
+    }).join('');
+    put(chips, 2, i+2, 0, 'mcell' + (unsure(s.money) && !s.money.includes('→') ? ' empty':''));
+  });
+
+  // 3행: 단계 상자
+  stages.forEach((s,i)=>{
+    const marks = T2.rows.filter(m=>m['단계'].trim()===s.num)
+      .map(m=>`<span class="tag ${esc(m['종류'])} ${unsure(m['짧은 말'])?'dash':''}" title="근거: ${esc(m['근거 (to-check.md)'])}">${esc(m['종류'])} · ${esc(m['짧은 말'])}</span>`).join('');
+    const who = split(s.who).map(w=>`<span class="pill ${unsure(w)?'dash':''}">${esc(w)}</span>`).join('');
+    const what = split(s.data).map(w=>`<span class="pill d ${unsure(w)?'dash':''}">${esc(w)}</span>`).join('');
+    const allUnsure = split(s.who).every(unsure);
+    const html = `
+      ${marks ? `<div class="tags">${marks}</div>` : ''}
+      <div class="name"><span class="num">${s.num}</span> ${esc(s.name)}${s.core?'<span class="star">★ 핵심</span>':''}</div>
+      <div class="f"><span class="k">누가</span><div class="pills">${who}</div></div>
+      <div class="f"><span class="k">무엇을 (데이터·표)</span><div class="pills">${what}</div></div>
+      <div class="status">상태 <b>${esc(s.status)}</b></div>`;
+    const d = put(html, 3, i+2, 0, 'box' + (s.core?' core':'') + (allUnsure?' dash':''));
+    d.dataset.num = s.num;
+  });
+
+  // 4행: 데이터 줄 (SVG)
+  const lane = put('', 4, 2, 9, 'dlane');
+  const NS = 'http://www.w3.org/2000/svg';
+  const links = T3.rows.map(r=>({src:(r['출발'].match(NUM)||[]), dst:(r['도착'].match(NUM)||[])[0], label:r['말']}));
+
+  function draw(){
+    lane.innerHTML = '';
+    const L = lane.getBoundingClientRect();
+    const cx = {};
+    map.querySelectorAll('.box').forEach(b=>{ const r=b.getBoundingClientRect(); cx[b.dataset.num] = r.left + r.width/2 - L.left; });
+
+    // 겹치지 않게 줄(트랙) 배정: 짧은 것부터
+    const E = links.map((e,i)=>{ const cols=[...e.src,e.dst].map(n=>colOf[n]); return {...e, i, lo:Math.min(...cols), hi:Math.max(...cols)}; });
+    const tracks = [];
+    [...E].sort((a,b)=>(a.hi-a.lo)-(b.hi-b.lo)).forEach(e=>{
+      let t = tracks.findIndex(list=>list.every(o=>e.hi<=o.lo || e.lo>=o.hi));
+      if (t<0){ tracks.push([]); t=tracks.length-1; }
+      tracks[t].push(e); e.t=t;
+    });
+    // 같은 단계에 붙는 선끼리 좌우로 벌리기
+    const ends = {};
+    E.forEach(e=>[...e.src.map(n=>[n,'s']),[e.dst,'d']].forEach(([n,k])=>{(ends[n]=ends[n]||[]).push({e,k});}));
+    const off = {};
+    Object.entries(ends).forEach(([n,list])=>{ list.sort((a,b)=>a.e.t-b.e.t); list.forEach((x,j)=>{ off[n+'|'+x.e.i+'|'+x.k] = (j-(list.length-1)/2)*14; }); });
+
+    const TOP=4, GAP=40, Y0=26;
+    const H = Y0 + tracks.length*GAP;
+    const svg = document.createElementNS(NS,'svg');
+    svg.setAttribute('height', H);
+    svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--data)"/></marker></defs>`;
+    const verts = [];
+    const add = (tag, attrs) => { const el=document.createElementNS(NS,tag); for (const k in attrs) el.setAttribute(k, attrs[k]); svg.appendChild(el); return el; };
+
+    E.forEach(e=>{
+      const y = Y0 + e.t*GAP;
+      const dash = unsure(e.label) ? '6 5' : '';
+      const style = {stroke:'var(--data)','stroke-width':2.4,fill:'none','stroke-dasharray':dash};
+      const xs = [];
+      e.src.forEach(n=>{ const x=cx[n]+off[n+'|'+e.i+'|s']; xs.push(x);
+        add('line',{x1:x,y1:TOP,x2:x,y2:y,...style}); add('circle',{cx:x,cy:TOP+2,r:3.5,fill:'var(--data)'}); verts.push({x,y2:y}); });
+      const xd = cx[e.dst]+off[e.dst+'|'+e.i+'|d']; xs.push(xd);
+      add('line',{x1:xd,y1:y,x2:xd,y2:TOP+3,...style,'marker-end':'url(#ah)'}); verts.push({x:xd,y2:y});
+      const x1=Math.min(...xs), x2=Math.max(...xs);
+      add('line',{x1,y1:y,x2,y2:y,...style});
+      e.y=y; e.x1=x1; e.x2=x2;
+    });
+    // 글자는 세로선이 지나가지 않는 가장 넓은 틈에
+    E.forEach(e=>{
+      const ly = e.y + 15;
+      const cuts = verts.filter(v=>v.y2>ly && v.x>e.x1 && v.x<e.x2).map(v=>v.x);
+      const pts = [e.x1, ...cuts.sort((a,b)=>a-b), e.x2];
+      let best=[e.x1,e.x2], w=-1;
+      for (let k=0;k<pts.length-1;k++) if (pts[k+1]-pts[k]>w){ w=pts[k+1]-pts[k]; best=[pts[k],pts[k+1]]; }
+      const t = add('text',{x:(best[0]+best[1])/2, y:ly, 'text-anchor':'middle'});
+      t.textContent = e.label;
+    });
+    lane.appendChild(svg);
+  }
+  draw();
+  addEventListener('resize', draw);
+  if (document.fonts) document.fonts.ready.then(draw);
+
+  // 한 줄 요약 (to-check.md 원문)
+  document.getElementById('summary').innerHTML =
+    '<b>한 줄 요약</b> · 만들기(①~③)는 사람과 표가 대부분 정해졌다. 비어 있는 곳은 <b style="color:var(--bottle)">시간 데이터 · 알리기 채널 · 돈</b> 세 가지다. 우리에게 들어오는 돈은 아직 <b>0곳</b>이다. <span style="color:var(--sub);font-size:13px">(to-check.md 한 줄 요약 · 인사이트 1)</span>';
+
+  // 아래 표 3개 다시 보여 주기
+  const tbl = (title, T) => `<p class="note"><b>${title}</b></p><table><thead><tr>${T.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${
+    T.rows.map(r=>`<tr>${T.head.map(h=>`<td>${esc(r[h])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  document.getElementById('tables').innerHTML =
+    tbl('표 1 · 단계 (t-stages) — to-check.md 1장 표 그대로', T1) +
+    tbl('표 2 · 병목·비용·기회 표시 (t-marks)', T2) +
+    tbl('표 3 · 데이터 줄 (t-links)', T3);
+})();
+</script>
+</body>
+</html>

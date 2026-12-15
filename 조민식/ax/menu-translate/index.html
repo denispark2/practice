@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6f5c">
+  <meta name="description" content="외국어 메뉴판 사진을 우리말로 옮겨 주는 앱">
+  <title>메뉴판 번역</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>메뉴판 번역</h1>
+      <p>외국어 메뉴판 사진 → 우리말 메뉴판</p>
+    </div>
+    <button id="openSettings" class="icon-btn" type="button" aria-label="설정 열기">⚙</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2><span class="step">1</span>메뉴판 사진</h2>
+      <label class="photo-btn">
+        <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+        📷 사진 찍기 / 고르기
+      </label>
+      <img id="preview" class="preview" alt="고른 메뉴판 사진" hidden>
+      <div class="actions">
+        <button id="analyze" class="primary" type="button" disabled>번역하기</button>
+        <button id="demo" class="ghost" type="button">예시로 보기</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="nokey">
+      <h2><span class="step">2</span>키 없이 쓰기</h2>
+      <p class="hint">API 키가 없으면 ChatGPT나 Claude 앱(무료 계정도 가능)으로 번역하고, 답만 여기에 붙여넣어요.</p>
+      <ol class="steps">
+        <li>
+          <button id="copyImage" class="ghost" type="button">🖼 사진 복사</button>
+          <span id="imageState" class="copy-state" aria-live="polite"></span>
+          <br>ChatGPT·Claude 입력창에 <b>붙여넣기</b>(Ctrl+V · 길게 눌러 붙여넣기) 해요. 안 되면 사진을 직접 첨부해요.
+        </li>
+        <li>
+          <button id="copyPrompt" class="ghost" type="button">📋 프롬프트 복사</button>
+          <span id="copyState" class="copy-state" aria-live="polite"></span>
+          <br>사진 옆에 이어서 붙여넣고 보내요.
+        </li>
+        <li>나온 답을 통째로 복사해서 아래 칸에 붙여넣어요.</li>
+      </ol>
+      <details class="prompt-view">
+        <summary>프롬프트 직접 보기</summary>
+        <textarea id="promptText" readonly rows="8" aria-label="복사할 프롬프트"></textarea>
+      </details>
+      <label class="field">
+        <span>답 붙여넣기</span>
+        <textarea id="pasteBox" rows="5" placeholder="ChatGPT·Claude의 답을 여기에 붙여넣어 주세요"></textarea>
+      </label>
+      <div class="actions">
+        <button id="showPasted" class="primary" type="button">번역 보기</button>
+      </div>
+      <p id="pasteStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite"></section>
+
+    <p class="warn">AI 번역이라 틀릴 수 있어요. 중요한 내용은 직원에게 확인하세요.</p>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings-form">
+      <h2>설정</h2>
+      <label class="field">
+        <span>Claude API 키</span>
+        <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+      </label>
+      <p class="hint">
+        키는 <b>이 기기의 브라우저에만</b> 저장되고, 사진은 Anthropic(Claude)으로만 보내요.
+        여러 사람이 같이 쓰는 기기에서는 저장하지 마세요. 시연용 방식이에요.
+      </p>
+      <div class="actions">
+        <button class="primary" type="submit" value="save">저장</button>
+        <button id="deleteKey" class="ghost" type="button">키 지우기</button>
+        <button class="ghost" type="submit" value="cancel">닫기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="show" class="show" hidden role="dialog" aria-modal="true" aria-label="직원에게 보여 주기">
+    <p class="show-label">직원에게 이 화면을 보여 주세요</p>
+    <p id="showLocal" class="show-local"></p>
+    <p id="showKo" class="show-ko"></p>
+    <button id="closeShow" class="primary" type="button">닫기</button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

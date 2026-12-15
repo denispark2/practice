@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="430" viewBox="0 0 680 430" role="img" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<title>OUR ACC JOURNEY 시장 규모 (TAM · SAM · SOM)</title>
+<desc>넓이가 인원에 비례하는 겹친 원. TAM ACC 전시 관람객 2,072,463명, 그 안의 SAM 외지인 당일 방문 약 336,568명, 그 안의 SOM 1년 안에 우리 서비스에 들어오는 사람 약 6,731명.</desc>
+<rect width="680" height="430" rx="12" fill="#FFFFFF"/>
+<text x="340" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#2C2C2A">OUR ACC JOURNEY 시장 규모</text>
+<circle cx="220" cy="220" r="150" fill="#F1EFE8" stroke="#888780" stroke-width="0.8"/>
+<circle cx="220" cy="310" r="60" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<circle cx="220" cy="361" r="9" fill="#D85A30" stroke="#993C1D" stroke-width="1"/>
+<g stroke="#888780" stroke-width="0.7" stroke-dasharray="3 3">
+<line x1="326" y1="114" x2="398" y2="114"/>
+<line x1="270" y1="277" x2="398" y2="240"/>
+<line x1="229" y1="361" x2="398" y2="361"/>
+</g>
+<g fill="#5F5E5A"><circle cx="326" cy="114" r="2"/><circle cx="270" cy="277" r="2"/><circle cx="229" cy="361" r="2"/></g>
+<g font-size="14" font-weight="600" fill="#2C2C2A">
+<text x="404" y="110">TAM · ACC 전시 관람객</text>
+<text x="404" y="236">SAM · 외지인 당일 방문</text>
+<text x="404" y="354">SOM · 1년 안에 들어오는 사람</text>
+</g>
+<g font-size="12" fill="#5F5E5A">
+<text x="404" y="130">2,072,463명 (연인원, 2025)</text>
+<text x="404" y="148">문화창조원 + 문화정보원</text>
+<text x="404" y="256">약 336,568명</text>
+<text x="404" y="274">TAM × 외지인 20.3% × 당일 80%</text>
+<text x="404" y="374">약 6,731명 (월 약 560명)</text>
+<text x="404" y="392">SAM × 도달률 약 2%</text>
+<text x="220" y="414" text-anchor="middle">원 넓이 = 인원 비례</text>
+</g>
+</svg>

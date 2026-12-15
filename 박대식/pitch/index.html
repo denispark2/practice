@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY — ACC 협력 제안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<!--
+  OUR ACC JOURNEY 발표자료 (6장). 기준: 운영 중인 설문 링크 웹앱 버전 20 (2026-12-03)
+  조작: ← → / 스페이스 / 화면 클릭, 인쇄하면 한 장에 한 쪽
+-->
+<style>
+:root{--blue:#1A5CFA;--navy:#093076;--sky:#B5CDFB;--bg:#F3F5F9;--ink:#14213D;--sub:#5B6478;--line:#DDE3EE;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B1530;font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+.stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:64px 80px 56px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+.slide.dark{background:var(--navy);color:#fff}
+.kick{font-size:15px;font-weight:700;color:var(--blue);letter-spacing:.08em;margin-bottom:12px}
+.dark .kick{color:var(--sky)}
+h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:44px;line-height:1.3;letter-spacing:-.01em}
+h2{font-family:"Noto Serif KR",serif;font-weight:900;font-size:36px;line-height:1.35;margin-bottom:28px}
+p,li{font-size:19px;line-height:1.6}
+.sub{color:var(--sub)}
+.dark .sub{color:#C9D6F5}
+.src{position:absolute;left:80px;right:180px;bottom:22px;font-size:12px;color:#8A93A6;line-height:1.5}
+.dark .src{color:#8FA3D6}
+.pg{position:absolute;right:80px;bottom:22px;font-size:13px;color:#8A93A6;font-weight:700}
+.row{display:flex;gap:24px}
+.col{flex:1}
+.card{background:var(--card);border-radius:24px;padding:28px 30px;box-shadow:0 2px 10px rgba(9,48,118,.06)}
+.dark .card{background:rgba(255,255,255,.08);box-shadow:none}
+.big{font-size:64px;font-weight:900;color:var(--blue);line-height:1.1;letter-spacing:-.02em}
+.dark .big{color:#fff}
+.mid{font-size:34px;font-weight:900;color:var(--navy);line-height:1.2}
+.lab{font-size:16px;font-weight:700;color:var(--sub);margin-top:8px}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;background:#E6EEFF;color:var(--blue);font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.dark .pill{background:rgba(255,255,255,.14);color:#fff}
+ul.ck{list-style:none}
+ul.ck li{position:relative;padding-left:28px;margin-bottom:10px}
+ul.ck li:before{content:"";position:absolute;left:4px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.dark ul.ck li:before{background:var(--sky)}
+.tag{font-size:13px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.note{font-size:14px;color:var(--sub);margin-top:10px}
+/* 표지 */
+.cover{justify-content:center;align-items:flex-start;background:linear-gradient(135deg,#fff 0%,#EAF0FF 100%)}
+.cover svg{width:340px;height:187px;margin-bottom:36px}
+.cover h1{font-size:46px;max-width:900px}
+.cover .meta{margin-top:36px;font-size:17px;color:var(--sub);line-height:1.8}
+.cover .posters{position:absolute;right:70px;top:120px;display:flex;gap:14px;transform:rotate(-4deg)}
+.cover .posters img{width:150px;height:212px;object-fit:cover;border-radius:16px;box-shadow:0 12px 30px rgba(9,48,118,.25)}
+.cover .posters img:nth-child(2){margin-top:60px}
+/* 폰 목업 */
+.phone{width:310px;height:556px;margin-top:-24px;border-radius:44px;background:#111;padding:12px;box-shadow:0 18px 40px rgba(9,48,118,.3);flex:none}
+.screen{width:100%;height:100%;border-radius:34px;background:var(--bg);overflow:hidden;padding:16px 14px;display:flex;flex-direction:column}
+.screen .hd{font-size:12px;font-weight:700;color:var(--navy);margin:2px 4px 10px}
+.rc{border-radius:24px;overflow:hidden;position:relative;flex:1;background:#222 center/cover no-repeat;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.rc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,48,118,0) 18%,rgba(9,48,118,.92) 62%)}
+.rc>*{position:relative;z-index:1}
+.rc .badge{position:absolute;top:12px;left:12px;background:#fff;color:var(--navy);font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;z-index:2}
+.rc .acc{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.2);font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;z-index:2}
+.rc .body{padding:0 16px 16px}
+.rc .t{font-family:"Noto Serif KR",serif;font-weight:900;font-size:21px;line-height:1.25}
+.rc .tg{font-size:11px;opacity:.9;margin:6px 0}
+.rc .pl{font-size:11px;opacity:.85;margin-bottom:8px}
+.rc .why{border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:9px 11px;margin-bottom:8px}
+.rc .why b{display:block;font-size:14px}
+.rc .why span{display:block;font-size:11px;opacity:.95;margin-top:3px}
+.rc .why i{display:block;font-size:9.5px;opacity:.7;font-style:normal;margin-top:3px}
+.rc .tip{background:rgba(181,205,251,.22);border-radius:12px;padding:8px 11px;font-size:11px}
+.rc .tip b{color:#D7E4FF;font-size:10.5px;display:block;margin-bottom:2px}
+.cta{margin-top:10px;background:var(--blue);color:#fff;border-radius:999px;text-align:center;font-size:13px;font-weight:700;padding:11px}
+/* 흐름 */
+.flow{display:flex;align-items:stretch;gap:14px}
+.flow .st{flex:1;background:#fff;border-radius:20px;padding:18px 18px}
+.flow .st b{display:block;color:var(--blue);font-size:14px;margin-bottom:6px}
+.flow .st div{font-size:17px;font-weight:700;line-height:1.45}
+.flow .st small{display:block;font-size:13px;color:var(--sub);font-weight:400;margin-top:4px}
+.ar{align-self:center;color:var(--blue);font-weight:900;font-size:22px}
+/* 포스터 그리드 */
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.grid7 figure{background:#fff;border-radius:16px;overflow:hidden}
+.grid7 img{width:100%;height:210px;object-fit:cover;display:block}
+.grid7 figcaption{padding:10px 10px 12px;font-size:13px;line-height:1.45}
+.grid7 figcaption b{display:block;font-size:14px;margin-bottom:2px}
+.grid7 .end{color:#D64545;font-weight:700}
+/* 표 */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+th{font-size:14px;color:var(--sub);font-weight:700}
+.dark th,.dark td{border-color:rgba(255,255,255,.15)}
+/* 시장 원 */
+.mk{position:relative;width:430px;height:430px;flex:none}
+.mk div{position:absolute;border-radius:50%;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:flex-start;justify-content:center;text-align:center;font-weight:700}
+.mk .t{width:430px;height:430px;background:#DCE6FF;color:var(--navy);padding-top:44px;font-size:17px}
+.mk .s{width:250px;height:250px;background:#8FB0FF;color:var(--navy);padding-top:40px;font-size:16px}
+.mk .o{width:110px;height:110px;background:var(--blue);color:#fff;padding-top:30px;font-size:14px}
+/* 포지션 맵 */
+.map{position:relative;width:560px;height:440px;flex:none;background:#fff;border-radius:24px}
+.map .ax{position:absolute;background:var(--line)}
+.map .q{position:absolute;font-size:14px;line-height:1.45;width:230px}
+.map .q b{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+.map .me{background:var(--blue);color:#fff;border-radius:16px;padding:12px 14px;font-weight:700}
+.map .me b{color:#D7E4FF}
+.map .al{position:absolute;font-size:12px;font-weight:700;color:var(--sub)}
+.step{display:flex;gap:18px;align-items:stretch}
+.step .card{flex:1;position:relative}
+.step .no{font-size:14px;font-weight:900;color:var(--blue);margin-bottom:6px}
+.qr{width:190px;height:190px;background:#fff;border-radius:18px;padding:12px}
+.qr img{width:100%;height:100%}
+.nav{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;z-index:9}
+.nav button{border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;width:40px;height:40px;border-radius:50%;cursor:pointer}
+.nav button:hover{background:rgba(255,255,255,.28)}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#fff}
+  .stage{position:static;transform:none!important;width:1280px;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page}
+  .nav{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="oaj" viewBox="190 80 1400 770">
+  <path fill="#093076" d="M789.4 306.7A295 295 0 1 0 604.1 670.6Z"/>
+  <path fill="#1A5CFA" d="M927 97H1245L948 684H628Z"/>
+  <path fill="#B5CDFB" d="M1357 97H1555V430A245 257 0 0 1 1310 687A222 212 0 0 1 1088 475L1100 449H1270A87 94 0 0 0 1357 355Z"/>
+  <text x="207" y="818" textLength="1360" lengthAdjust="spacing" fill="#093076" font-family="Noto Sans KR,system-ui,sans-serif" font-weight="700" font-size="98">OUR ACC JOURNEY</text>
+</symbol></svg>
+
+<div class="stage" id="stage">
+
+<!-- 1. 표지 + 문제 -->
+<section class="slide cover" style="justify-content:flex-start;padding-top:36px">
+  <div class="row" style="align-items:center;gap:24px;margin-bottom:14px">
+    <svg viewBox="0 0 1400 770" role="img" aria-label="OUR ACC JOURNEY" style="width:150px;height:83px;margin:0"><use href="#oaj" width="1400" height="770"/></svg>
+    <div class="sub" style="font-size:16px;line-height:1.7">ACC 협력 제안<br>LLM Academy 광주 2기 · AI 데이터 서비스 4팀 · 2026-12-03<br>기준: 지금 운영 중인 설문 링크 (웹앱 버전 20)</div>
+  </div>
+  <h1 style="font-size:32px;margin-bottom:18px">광주에 와도 ACC는 지나칩니다.<br>처음 온 사람은 후기 1만 개 앞에서 고르지 못합니다</h1>
+  <div class="row">
+    <div class="card col" style="padding:18px 24px"><div class="big" style="font-size:36px;white-space:nowrap">약 20%</div><div class="lab" style="margin-top:4px">ACC 방문자 중 타지인 (광주 64.7% · 전남 15%)</div></div>
+    <div class="card col" style="padding:18px 24px"><div class="big" style="font-size:36px;white-space:nowrap">10명 중 8명</div><div class="lab" style="margin-top:4px">광주를 찾은 외지인 중 당일 방문</div></div>
+    <div class="card col" style="padding:18px 24px"><div class="big" style="font-size:36px;white-space:nowrap">10,369개</div><div class="lab" style="margin-top:4px">ACC 블로그 리뷰. 전시는 10개, 4개 건물에 흩어짐</div></div>
+  </div>
+  <div class="card" style="margin-top:16px;padding:18px 24px">
+    <div style="font-size:18px;font-weight:900;color:var(--navy);margin-bottom:8px">관람 후기에서 가장 흔한 불만은 '기대와 달랐다' (51문장)</div>
+    <table style="font-size:15px">
+      <tr><td style="width:27%;padding:5px 8px"><b>어렵다·난해하다 (29)</b></td><td style="padding:5px 8px">현대미술·미디어 전시에서 "도슨트 없이 보면 어렵다", "난해하다"</td></tr>
+      <tr><td style="padding:5px 8px"><b>생각보다 작다·내용이 다르다 (13)</b></td><td style="padding:5px 8px">인상파: "작품 수가 적어 금방 끝난다", "고흐 대표작을 기대하면 실망" · 식객: "만화 구간이 많다", "관람 시간이 짧다"</td></tr>
+      <tr><td style="padding:5px 8px"><b>아이 나이에 안 맞는다 (8)</b></td><td style="padding:5px 8px">어린이 체험 전시가 두 돌 전후 아이에게는 어렵고, 초등 고학년에게는 지루하다</td></tr>
+    </table>
+  </div>
+  <p style="margin-top:12px;font-size:16px"><b>타깃:</b> 야구·공연·여행 등 다른 일로 광주에 당일치기로 온 타지인, ACC 첫 방문 (예: 콘서트 전 2시간이 빈 27세 서울 직장인)</p>
+  <div class="src">출처: 한국관광 데이터랩 (ACC 방문자 거주지 2025.7~2026.6 · 광주 외지인 당일·숙박) · 네이버 플레이스 국립아시아문화전당 리뷰 · ACC 공식 누리집 전시 목록 · 네이버 블로그 ACC 전시 관람 후기 (2025-11-23~2026-11-23)</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 2. 솔루션 -->
+<section class="slide">
+  <div class="kick">솔루션 · 지금 운영 중인 설문 링크</div>
+  <div class="row" style="flex:1;align-items:center;gap:48px">
+    <div class="col">
+      <h2 style="margin-bottom:22px">질문 4개에 답하면,<br>나에게 맞는 전시가 카드로 나옵니다</h2>
+      <div class="flow" style="flex-direction:column;gap:10px">
+        <div class="st"><b>① 입력 (앱 설치·로그인 없음, QR로 열림)</b><div>누구와 · 관람 시간 · 관심 주제 · 유료 전시 여부 <small>+ 방문 날짜 (기본 오늘). 관심 주제: 명화·그림 / 체험 / 미디어·사운드 / 역사·문화 / 포토존·인증 중 최대 2개</small></div></div>
+        <div class="st"><b>② 결과</b><div>1시간이면 1개, 2시간이면 최대 3개 <small>그날 열린 전시만, 건물 사이 이동 시간 포함 · 입장 마감 · 관람 Tip · ACC 공식 안내로 연결</small></div></div>
+        <div class="st"><b>③ 추천 이유 3줄</b><div>왜 이 전시인지 + 후기 숫자 + 출처 <small>예: "관람 후기 180개 중 63개가 친구·커플과 다녀왔어요 (35%)"</small></div></div>
+      </div>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="hd">추천 전시 2개 · 12/4 (금) · 이동 포함 약 115분</div>
+      <div class="rc" style="background-image:url('impressionism_card.jpg')">
+        <span class="badge">입장 마감 17:00</span><span class="acc">ACC 안내 ↗</span>
+        <div class="body">
+          <div class="t">인상파, 찬란한 순간들</div>
+          <div class="tg">#명화·원화 #사진·포토존 #굿즈·쇼핑</div>
+          <div class="pl">문화창조원 복합전시 6·7관 · 60분 · 성인 13,000원</div>
+          <div class="why"><b>둘이 보기 좋은 전시예요</b><span>관람 후기 180개 중 63개가 친구·커플과 다녀왔어요 (35%)</span><i>네이버 블로그 전시 관람 후기 180개 기준</i></div>
+          <div class="tip"><b>💡 관람 Tip</b>통합관람권 15,000원 (인상파+식객, 따로 사면 23,000원)</div>
+        </div>
+      </div>
+      <div class="cta">설문하고 마치기</div>
+    </div></div>
+  </div>
+  <div class="src">화면 예: 커플·친구 · 2시간 · 포토존·인증 · 유료 괜찮음 → 인상파 → 식객 (방문일 2026-12-04) · 출처: 관람료·통합관람권 ACC 공식 누리집 전시 안내 · 후기 수 네이버 블로그 전시 관람 후기</div>
+  <div class="pg"></div>
+</section>
+
+
+<!-- 3. 추천 근거 + 대상 전시 -->
+<section class="slide">
+  <div class="kick">추천 방식 · 지금 추천하는 전시 (2026-12-03)</div>
+  <h2 style="margin-bottom:20px">다녀간 사람들의 후기로, 실제 응답자에게 맞춘 추천 공식</h2>
+  <div class="flow" style="margin-bottom:20px">
+    <div class="st"><b>모음</b><div>ACC 전시 블로그 글 1,936개 <small>끝난 전시 포함, 약 1년치</small></div></div>
+    <div class="ar">→</div>
+    <div class="st"><b>분석</b><div>동행·관심 주제별로 다녀간 사람들의 반응</div></div>
+    <div class="ar">→</div>
+    <div class="st"><b>추천 공식</b><div>실제 응답자에 맞춰 최적화한 자체 공식</div></div>
+    <div class="ar">→</div>
+    <div class="st"><b>결과</b><div>그날 열린 전시로 시간 안에 1~3개</div></div>
+  </div>
+  <div class="grid7">
+    <figure><img src="impressionism_card.jpg" alt="인상파, 찬란한 순간들 포스터" style="height:190px"><figcaption><b>인상파</b>문화창조원 · 유료</figcaption></figure>
+    <figure><img src="nomad_card.jpg" alt="길 위의 노마드 포스터" style="height:190px"><figcaption><b>길 위의 노마드</b>아시아문화박물관 · 무료</figcaption></figure>
+    <figure><img src="sikgaek_card.jpg" alt="식객: 맛의 뒤편 포스터" style="height:190px"><figcaption><b>식객</b>어린이문화원 · 유료<br><span class="end">12/13 종료</span></figcaption></figure>
+    <figure><img src="monsoon_card.jpg" alt="몬순으로 열린 세계 포스터" style="height:190px"><figcaption><b>몬순</b>아시아문화박물관 · 무료<br><span class="end">12/31 종료</span></figcaption></figure>
+    <figure><img src="kimyoungeun_card.jpg" alt="김영은 이동하는 소리 포스터" style="height:190px"><figcaption><b>김영은</b>문화창조원 · 무료</figcaption></figure>
+    <figure><img src="mithila_card.jpg" alt="미틸라 회화 포스터" style="height:190px"><figcaption><b>미틸라 회화</b>아시아문화박물관 · 무료</figcaption></figure>
+    <figure><img src="shahnameh_card.jpg" alt="샤나메의 길 포스터" style="height:190px"><figcaption><b>샤나메의 길</b>아시아문화박물관 · 무료 · 12/1 개막</figcaption></figure>
+  </div>
+  <div class="src">광고·수수료는 추천에 반영하지 않음. 매주 월요일 ACC 공식 전시 일정을 확인해 반영 · 출처: 네이버 블로그 ACC 전시 글 (작성 2025-11-23~2026-11-30, 2026-11-30 수집) · 전시 정보·포스터 ACC 공식 누리집</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 4. 지금까지 + 시장 -->
+<section class="slide">
+  <div class="kick">지금까지 · 시장</div>
+  <h2>이미 돌아가고 있고, 첫해 목표는 약 6,700명입니다</h2>
+  <div class="row" style="flex:1">
+    <div class="col card">
+      <ul class="ck">
+        <li><b>11/27 첫 배포 → 버전 20</b>, 주소·QR은 그대로</li>
+        <li>결과를 보면 조건·추천·유입 경로가 <b>바로 저장</b></li>
+        <li>사후 설문: 기대에 맞았나 · 좋았던/아쉬운 점 · 친구 추천</li>
+        <li>입력 조합 <b>99가지 결과 검증 완료</b></li>
+        <li>블로그 유입 응답 <b>13건</b> (12/3, 테스트 제외, 분석 전)</li>
+        <li>만족 목표: 4~5점 70% 이상 · 1~2점 15% 이하</li>
+      </ul>
+    </div>
+    <div class="col card">
+      <table>
+        <tr><td style="width:26%"><b>TAM</b><br><span class="sub" style="font-size:13px;font-weight:400">전체 시장</span></td><td><b>2,072,463</b><br><span class="sub" style="font-size:14px">ACC 전시 관람객 (2025, 1년)</span></td></tr>
+        <tr><td><b>SAM</b><br><span class="sub" style="font-size:13px;font-weight:400">우리 타깃 시장</span></td><td><b>약 336,568</b><br><span class="sub" style="font-size:14px">× 타지인 20.3% × 당일 80%</span></td></tr>
+        <tr><td><b>SOM</b><br><span class="sub" style="font-size:13px;font-weight:400">첫해 목표</span></td><td><b>약 6,731 (월 약 560)</b><br><span class="sub" style="font-size:14px">× 도달률 약 2% (박물관 앱 285개 평균)</span></td></tr>
+      </table>
+      <p class="note">도서관 이용자를 빼면 약 4,400명. 도달률은 베타 QR 실측으로 바꿉니다.</p>
+    </div>
+  </div>
+  <div class="src">출처: TAM 공공데이터포털 「문화체육관광부 국립아시아문화전당_방문객 현황」 2025 (문화창조원·문화정보원) · SAM 한국관광 데이터랩 · SOM Nubart 박물관 오디오 가이드 앱 175개 평균 2.47% · nuseum.ai 「Museum App Statistics 2025」 110개 평균 1.3% · 응답 수: OUR ACC JOURNEY 설문 응답 시트</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 5. ACC가 얻는 것 + 수익 -->
+<section class="slide">
+  <div class="kick">ACC가 얻는 것 · 수익 모델</div>
+  <h2 style="margin-bottom:20px">이용자는 무료, ACC는 만족한 타지인 방문과 데이터를 얻습니다</h2>
+  <div class="row" style="margin-bottom:20px">
+    <div class="card col" style="padding:20px 22px"><b>기대와 다른 관람 줄이기</b><p class="sub" style="font-size:15px;margin-top:6px">동행·취향에 맞는 전시로 안내</p></div>
+    <div class="card col" style="padding:20px 22px"><b>방문객 데이터 대시보드</b><p class="sub" style="font-size:15px;margin-top:6px">선택 비율 · 추천 전시 · 유입 경로 · 만족</p></div>
+    <div class="card col" style="padding:20px 22px"><b>유료 전시 연결</b><p class="sub" style="font-size:15px;margin-top:6px">인상파·식객, 통합관람권 안내</p></div>
+    <div class="card col" style="padding:20px 22px"><b>공식 채널과 역할 분담</b><p class="sub" style="font-size:15px;margin-top:6px">정보·예매·길 안내는 ACC 공식</p></div>
+  </div>
+  <div class="step" style="flex:1">
+    <div class="card"><div class="no">1단계 · 먼저</div><div class="mid" style="font-size:24px">공공 지원사업</div><p style="margin-top:8px;font-size:17px">예비관광벤처 <b>3,000만~7,000만 원</b> (제17회)</p></div>
+    <div class="card"><div class="no">2단계 · 다음</div><div class="mid" style="font-size:24px">ACC 대시보드 구독</div><p style="margin-top:8px;font-size:17px">참고: Smartify 기관 구독 <b>연 316만~1,670만 원</b></p></div>
+    <div class="card"><div class="no">3단계 · 나중</div><div class="mid" style="font-size:24px">주변 상권 연계</div><p style="margin-top:8px;font-size:17px">서비스 구체화 중</p></div>
+  </div>
+  <div class="src">출처: 예비관광벤처 지원금 eopla 「제17회 관광벤처사업 공모」 기사 · Smartify 공식 요금표 smartify.org/partners/pricing (연 £1,800~£9,500, 원화 환산)</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 6. 제안 -->
+<section class="slide dark">
+  <div class="kick">ACC에 드리는 제안</div>
+  <div class="row" style="flex:1;gap:40px">
+    <div class="col" style="flex:2">
+      <h2>현장 파일럿을 함께 해 주세요</h2>
+      <div class="step">
+        <div class="card"><div class="no" style="color:var(--sky)">요청 1</div><div class="mid" style="color:#fff;font-size:22px">현장 QR 설치</div><p style="margin-top:8px;font-size:16px">전시실 입구 · 안내데스크 · 예술극장 로비 (현장용 링크·QR 준비됨)</p></div>
+        <div class="card"><div class="no" style="color:var(--sky)">요청 2</div><div class="mid" style="color:#fff;font-size:22px">데이터 협력</div><p style="margin-top:8px;font-size:16px">전시실 면적·동선, 요일·시간대 관람객</p></div>
+        <div class="card"><div class="no" style="color:var(--sky)">요청 3</div><div class="mid" style="color:#fff;font-size:22px">파일럿 운영 지원</div><p style="margin-top:8px;font-size:16px">방문객 데이터 대시보드 시범 도입</p></div>
+      </div>
+      <p style="margin-top:22px;font-size:17px"><b>파일럿에서 잴 것:</b> 도달률(QR 스캔 ÷ 방문자, 계획 약 2%) · 만족(4~5점 70% 이상) · 타지인 당일 방문 비율</p>
+    </div>
+    <div style="text-align:center;align-self:center">
+      <div class="qr" style="margin:0 auto"><img src="survey_qr.png" alt="설문 링크 QR 코드"></div>
+      <p style="font-size:15px;margin-top:12px">지금 바로 해 보기</p>
+      <p class="sub" style="font-size:13px;margin-top:18px">AI 데이터 서비스 4팀<br>신희연 · 정선아 · 조민식 · 박대식</p>
+    </div>
+  </div>
+  <div class="src">출처: 도달률 약 2% — Nubart 박물관 오디오 가이드 앱 175개 평균 2.47% · nuseum.ai 「Museum App Statistics 2025」 박물관 앱 110개 평균 1.3% (앱 수 가중평균) · 타지인·당일 비율 한국관광 데이터랩</div>
+  <div class="pg"></div>
+</section>
+
+</div>
+
+<div class="nav"><button id="prev" aria-label="이전 장">‹</button><button id="next" aria-label="다음 장">›</button></div>
+
+<script>
+(function () {
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var stage = document.getElementById('stage');
+  var n = slides.length, cur = 0;
+  slides.forEach(function (s, i) { var p = s.querySelector('.pg'); if (p) p.textContent = (i + 1) + ' / ' + n; });
+  function fit() {
+    var k = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
+  }
+  function go(i) {
+    cur = Math.max(0, Math.min(n - 1, i));
+    slides.forEach(function (s, j) { s.classList.toggle('on', j === cur); });
+    if (location.hash !== '#' + (cur + 1)) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  addEventListener('resize', fit);
+  addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(n - 1);
+  });
+  stage.addEventListener('click', function (e) { if (e.clientX < innerWidth / 3) go(cur - 1); else go(cur + 1); });
+  document.getElementById('prev').onclick = function () { go(cur - 1); };
+  document.getElementById('next').onclick = function () { go(cur + 1); };
+  var h = parseInt(location.hash.slice(1), 10);
+  fit(); go(isFinite(h) ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>

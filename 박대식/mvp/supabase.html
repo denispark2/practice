@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY — 전시 목록 (Supabase)</title>
+<!-- 2026-12-14 박대식 (Claude 보조)
+     전시 목록을 list.csv 대신 Supabase exhibitions 표에서 불러온다.
+     표에서 한 줄을 고치면, 이 파일은 그대로 두고 새로고침만 해도 화면이 바뀐다.
+     아래 키는 공개용 키(publishable)다. 비밀 키(secret)는 절대 넣지 않는다.
+     공개용 키로는 exhibitions 읽기만 된다 (RLS 규칙 + grant, 박대식/db/my-setup.sql). -->
+<style>
+  body { margin: 0; font-family: "Pretendard", "Noto Sans KR", sans-serif; background: #f6f4ef; color: #222; }
+  header { padding: 20px 16px 8px; max-width: 760px; margin: auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  #state { font-size: 13px; color: #666; }
+  main { max-width: 760px; margin: auto; padding: 8px 16px 40px; display: grid; gap: 12px; }
+  .card { display: flex; gap: 12px; background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card img { width: 88px; height: 124px; object-fit: cover; border-radius: 8px; background: #ddd; flex: none; }
+  .card h2 { font-size: 17px; margin: 0 0 4px; }
+  .tags { font-size: 12px; color: #2f6f4f; margin-bottom: 6px; }
+  .meta, .tip, .end { font-size: 13px; line-height: 1.5; }
+  .tip { color: #555; }
+  .end { color: #b3261e; font-weight: 600; }
+  a { color: #2f6f4f; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>지금 ACC 전시</h1>
+  <div id="state">Supabase에서 불러오는 중…</div>
+</header>
+<main id="list"></main>
+<script>
+var SUPABASE_URL = "https://ertiywnkfvxcmhplcjdg.supabase.co";
+var PUBLIC_KEY = "sb_publishable_6YjUGoGhRPVmPfnsIFDQKQ_YXnnorYe";   // 공개용 키
+var POSTER_BASE = "https://raw.githubusercontent.com/denispark2/daesik/main/acc_posters/";
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function hm(t) { return t ? String(t).slice(0, 5) : ""; }
+function today() { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()); }
+
+function card(x, day) {
+  var ended = x["종료일"] && x["종료일"] < day;
+  var tags = (x["태그"] || "").split(" ").filter(Boolean).map(function (t) { return "#" + t; }).join(" ");
+  var rest = x["휴실 시작일"] && x["휴실 시작일"] <= day && day <= x["휴실 종료일"];
+  return '<article class="card">' +
+    (x["포스터 이미지"] ? '<img src="' + POSTER_BASE + esc(x["포스터 이미지"]) + '" alt="">' : "") +
+    "<div><h2>" + esc(x["화면 제목"]) + "</h2>" +
+    '<div class="tags">' + esc(tags) + "</div>" +
+    '<div class="meta">' + esc(x["장소"]) + " · " + esc(x["관람 시간(분)"]) + "분 · " + esc(x["관람료"]) + "</div>" +
+    '<div class="meta">' + esc(x["시작일"]) + " ~ " + esc(x["종료일"] || "") + " · " + esc(x["마감 종류"]) +
+      " 화·목·금·일 " + hm(x["마감(화·목·금·일)"]) + ", 수·토 " + hm(x["마감(수·토)"]) + " (월 휴관)</div>" +
+    (x["통합관람권"] ? '<div class="tip">통합관람권 ' + esc(x["통합관람권"]) + "</div>" : "") +
+    (x["관람 팁"] ? '<div class="tip">' + esc(x["관람 팁"]) + "</div>" : "") +
+    (ended ? '<div class="end">끝난 전시</div>' : rest ? '<div class="end">휴실 중</div>' : "") +
+    (x["ACC 안내"] ? '<a href="' + esc(x["ACC 안내"]) + '" target="_blank" rel="noopener">ACC 안내</a>' : "") +
+    "</div></article>";
+}
+
+fetch(SUPABASE_URL + "/rest/v1/exhibitions?select=*&order=" + encodeURIComponent('"시작일".desc'), {
+  headers: { apikey: PUBLIC_KEY }
+}).then(function (r) {
+  if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + " " + t); });
+  return r.json();
+}).then(function (rows) {
+  var day = today();
+  document.getElementById("state").textContent = "Supabase exhibitions 표 · " + rows.length + "개 · " + day + " 기준";
+  document.getElementById("list").innerHTML = rows.map(function (x) { return card(x, day); }).join("");
+}).catch(function (e) {
+  document.getElementById("state").textContent = "불러오기 실패: " + e.message;
+});
+</script>
+</body>
+</html>

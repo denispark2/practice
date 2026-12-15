@@ -1,0 +1,325 @@
+diff --git a/css/style.css b/css/style.css
+index 8e1ff61..ccf9082 100644
+--- a/css/style.css
++++ b/css/style.css
+@@ -383,3 +383,46 @@ button:disabled { cursor: default; }
+ .cards.car.peek .ex-group { animation: car-peek 1s ease-in-out; }
+ @keyframes car-peek { 0%, 100% { transform: translateX(0); } 45% { transform: translateX(-64px); } }
+ @media (prefers-reduced-motion: reduce) { .car-hint, .cards.car.peek .ex-group { animation: none; } }
++
++/* ---------- 사후 설문 B안 (2026-12-10): 결과 화면 아래 점수 바 → 바텀 시트 ---------- */
++/* .peek는 카드 넘기기 애니메이션(.cards.car.peek)이 쓰고 있어서 이름을 score-bar로 */
++.score-bar {
++  position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 15; width: calc(100% - 20px); max-width: 460px;
++  background: #fff; border-radius: 22px; padding: 12px 14px 14px; border: 1.5px solid var(--light);
++  box-shadow: 0 6px 20px rgba(9, 48, 118, .12);
++  transform: translate(-50%, 140%); visibility: hidden;
++  transition: transform .35s cubic-bezier(.2, .8, .2, 1), visibility 0s .35s;
++}
++.score-bar.on { transform: translate(-50%, 0); visibility: visible; transition: transform .35s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
++.score-bar-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
++.score-bar-top .q-title { margin: 0; }
++.score-bar-hint { font-size: 12px; font-weight: 500; color: var(--sub); white-space: nowrap; margin-left: 8px; }
++body.score-mode .result-bottom { padding-bottom: 104px; }
++.sheet-dim { position: fixed; inset: 0; background: rgba(9, 48, 118, .38); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 20; }
++.sheet-dim.on { opacity: 1; pointer-events: auto; }
++.sheet {
++  position: fixed; left: 50%; bottom: 0; z-index: 21; width: 100%; max-width: 480px;
++  max-height: 88dvh; display: flex; flex-direction: column;
++  background: var(--bg); border-radius: 24px 24px 0 0;
++  transform: translate(-50%, 105%); visibility: hidden;
++  transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s .3s;
++}
++.sheet.on { transform: translate(-50%, 0); visibility: visible; transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
++.sheet.dragging { transition: none; }
++.sheet-grab { padding: 10px 0 4px; display: flex; justify-content: center; cursor: grab; touch-action: none; }
++.sheet-grab::before { content: ""; width: 40px; height: 4px; border-radius: 2px; background: #C7CEDB; }
++.sheet-form { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
++.sheet-form[hidden] { display: none; }
++.sheet-head { display: flex; align-items: flex-start; gap: 8px; padding: 2px var(--side) 8px; }
++.sheet-head .form-head { flex: 1; }
++.sheet-close { width: 36px; height: 36px; border: 0; border-radius: 999px; background: #fff; color: var(--navy); font: inherit; font-size: 18px; font-weight: 700; flex: none; cursor: pointer; }
++.sheet-body { overflow-y: auto; min-height: 0; flex: 1 1 auto; padding: 0 var(--side); display: flex; flex-direction: column; gap: 8px; overscroll-behavior: contain; }
++.sheet-foot { padding: 12px var(--side) calc(16px + env(safe-area-inset-bottom)); background: var(--bg); }
++.sheet-done { padding: 28px var(--side) calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 12px; }
++.sheet-done[hidden] { display: none; }
++body.sheet-open { overflow: hidden; }
++/* 좋았던·아쉬웠던 점 보기: 한 줄에 하나씩 */
++.opts.lines { display: grid; grid-template-columns: 1fr; gap: 6px; }
++.lines .opt { height: auto; min-height: 40px; padding: 9px 16px; font-size: 13px; line-height: 1.35; white-space: normal; text-align: left; }
++@media (max-height: 760px) { .lines .opt { min-height: 36px; padding: 8px 14px; } }
++@media (prefers-reduced-motion: reduce) { .score-bar, .sheet, .sheet-dim { transition: none; } }
+diff --git a/index.html b/index.html
+index 1e58ffd..3aef1b8 100644
+--- a/index.html
++++ b/index.html
+@@ -7,7 +7,7 @@
+   <meta name="format-detection" content="telephone=no">
+   <title>OUR ACC JOURNEY</title>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+-  <link rel="stylesheet" href="css/style.css?v=35">
++  <link rel="stylesheet" href="css/style.css?v=36">
+ </head>
+ <body>
+ <main class="app">
+@@ -125,41 +125,50 @@
+ 
+     <div class="bottom result-bottom">
+       <button class="btn-secondary" id="btn-redo" type="button">다시 고를래요</button>
+-      <button class="btn-primary btn-2line btn-pill" id="btn-survey" type="button">설문하고 마치기 →<small>질문 3개 · 약 20초</small></button>
+     </div>
+   </section>
+ 
+-  <!-- 사후 설문 (팀 설문 화면과 같은 질문 · Code.gs submitResponse) -->
+-  <section class="screen screen-form" id="screen-post" hidden>
+-    <button class="text-link" type="button" data-back="result">← 추천 결과 다시 보기</button>
+-    <div class="form-head">
+-      <h1 class="result-title">추천 결과 평가</h1>
+-      <p class="summary">질문 3개만 답하면 끝나요. 더 좋은 추천을 만드는 데 써요.</p>
+-    </div>
+-    <div class="card q">
+-      <h2 class="q-title">추천 결과가 기대에 잘 맞았나요?</h2>
+-      <div class="opts cols-5" data-group="expect">
+-        <button class="opt" type="button" data-value="1">1</button><button class="opt" type="button" data-value="2">2</button><button class="opt" type="button" data-value="3">3</button><button class="opt" type="button" data-value="4">4</button><button class="opt" type="button" data-value="5">5</button>
++  <!-- 사후 설문 (2026-12-10 B안): 결과 화면 아래 점수 바가 떠 있고, 점수를 누르면 설문이 바텀 시트로 올라온다.
++       '설문하고 마치기' 버튼은 없앰. 질문 2개 (친구 추천 문항 삭제). 저장은 그대로 Code.gs submitResponse -->
++  <div class="score-bar" id="score-bar" role="region" aria-label="추천 결과 평가">
++    <div class="score-bar-top"><h2 class="q-title">추천 결과가 기대에 잘 맞았나요?</h2><span class="score-bar-hint">질문 2개 · 약 15초</span></div>
++    <div class="opts cols-5" id="score-bar-opts">
++      <button class="opt" type="button" data-value="1">1</button><button class="opt" type="button" data-value="2">2</button><button class="opt" type="button" data-value="3">3</button><button class="opt" type="button" data-value="4">4</button><button class="opt" type="button" data-value="5">5</button>
++    </div>
++  </div>
++  <div class="sheet-dim" id="sheet-dim"></div>
++  <div class="sheet" id="sheet-post" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
++    <div class="sheet-grab" id="sheet-grab" aria-hidden="true"></div>
++    <div class="sheet-form" id="sheet-form">
++      <div class="sheet-head">
++        <div class="form-head">
++          <h1 class="result-title" id="sheet-title">추천 결과 평가</h1>
++          <p class="summary">질문 2개만 답하면 끝나요. 더 좋은 추천을 만드는 데 써요.</p>
++        </div>
++        <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기">×</button>
+       </div>
+-      <div class="ends"><span>전혀 안 맞아요</span><span>아주 잘 맞아요</span></div>
+-    </div>
+-    <div class="card q" id="why-card" hidden>
+-      <h2 class="q-title" id="why-q"></h2>
+-      <div class="opts chips" id="why-opts"></div>
+-      <input class="etc-input" id="why-etc" type="text" maxlength="200" hidden aria-label="기타 직접 입력" placeholder="직접 적어 주세요 (개인 정보는 적지 말아 주세요)">
+-    </div>
+-    <div class="card q">
+-      <h2 class="q-title">친구에게 이 추천을 권할 생각이 있나요?</h2>
+-      <div class="opts cols-5" data-group="friend">
+-        <button class="opt" type="button" data-value="1">1</button><button class="opt" type="button" data-value="2">2</button><button class="opt" type="button" data-value="3">3</button><button class="opt" type="button" data-value="4">4</button><button class="opt" type="button" data-value="5">5</button>
++      <div class="sheet-body">
++        <div class="card q">
++          <h2 class="q-title">추천 결과가 기대에 잘 맞았나요?</h2>
++          <div class="opts cols-5" data-group="expect">
++            <button class="opt" type="button" data-value="1">1</button><button class="opt" type="button" data-value="2">2</button><button class="opt" type="button" data-value="3">3</button><button class="opt" type="button" data-value="4">4</button><button class="opt" type="button" data-value="5">5</button>
++          </div>
++          <div class="ends"><span>전혀 안 맞아요</span><span>아주 잘 맞아요</span></div>
++        </div>
++        <div class="card q" id="why-card" hidden>
++          <h2 class="q-title" id="why-q"></h2>
++          <div class="opts lines" id="why-opts"></div>
++          <input class="etc-input" id="why-etc" type="text" maxlength="200" hidden aria-label="기타 직접 입력" placeholder="직접 적어 주세요 (개인 정보는 적지 말아 주세요)">
++        </div>
++        <p class="msg" id="post-msg" role="alert"></p>
+       </div>
+-      <div class="ends"><span>전혀 없어요</span><span>꼭 권할래요</span></div>
++      <div class="sheet-foot"><button class="btn-primary" id="btn-post-send" type="button">제출하고 마치기</button></div>
+     </div>
+-    <p class="msg" id="post-msg" role="alert"></p>
+-    <div class="bottom">
+-      <button class="btn-primary" id="btn-post-send" type="button">제출하고 마치기</button>
++    <div class="sheet-done" id="sheet-done" hidden>
++      <p class="msg-text">응답 고마워요!</p>
++      <button class="btn-secondary" id="sheet-done-close" type="button">추천 결과 다시 보기</button>
+     </div>
+-  </section>
++  </div>
+ 
+   <!-- 다시 고를래요: 아쉬운 점 (팀 설문 화면과 같은 보기 · Code.gs submitRetry) -->
+   <section class="screen screen-form" id="screen-retry" hidden>
+@@ -177,13 +186,6 @@
+   </section>
+ 
+   <!-- 설문 끝 -->
+-  <section class="screen screen-center" id="screen-done" hidden>
+-    <div class="card msg-card">
+-      <p class="msg-text">응답 고마워요!</p>
+-      <button class="text-link center" type="button" data-back="result">추천 결과 다시 보기</button>
+-    </div>
+-  </section>
+-
+   <!-- 오류·빈 결과 -->
+   <section class="screen screen-center" id="screen-error" hidden>
+     <div class="card msg-card">
+@@ -199,6 +201,6 @@
+ <script src="js/config.js?v=35"></script>
+ <script src="js/api.js?v=35"></script>
+ <script src="js/reasons.js?v=33"></script>
+-<script src="js/app.js?v=35"></script>
++<script src="js/app.js?v=36"></script>
+ </body>
+ </html>
+diff --git a/js/app.js b/js/app.js
+index 13765ad..0da6021 100644
+--- a/js/app.js
++++ b/js/app.js
+@@ -13,7 +13,7 @@
+     inputAt: 0,
+     result: null,
+     resultAt: 0,
+-    expect: "", friend: "",
++    expect: "",
+     why: [], rwhy: [],
+     surveyDone: false,
+   };
+@@ -30,6 +30,8 @@
+     document.querySelectorAll(".screen").forEach((s) => { s.hidden = s.id !== "screen-" + name; });
+     window.scrollTo(0, 0);
+     if (name === "start") Slider.start(); else Slider.stop();
++    if (name !== "result") closeSheet(true);
++    scoreBar(name === "result");
+   }
+ 
+   function el(tag, cls, text) {
+@@ -203,7 +205,7 @@
+         } else {
+           state[name] = v;
+           setPressed(name, [v]);
+-          if (name === "expect") { state.why.length = 0; renderWhy(); }
++          if (name === "expect") setExpect(v);
+         }
+         renderSubmit();
+       });
+@@ -241,6 +243,7 @@
+     state.result = res;
+     state.resultAt = Date.now();
+     state.surveyDone = false;
++    resetPost();
+     renderResult();
+     show("result");
+   }
+@@ -610,15 +613,69 @@
+     checkList($("why-opts"), good ? ch.good : ch.bad, state.why, $("why-etc"));
+   }
+ 
+-  function openPost() {
+-    if (state.surveyDone) return show("done");
+-    Api.event("survey_open");
+-    state.expect = ""; state.friend = ""; state.why = [];
+-    setPressed("expect", []); setPressed("friend", []);
++  // ---------- 사후 설문 B안 (2026-12-10): 결과 화면 아래 점수 바 → 바텀 시트 ----------
++  // 점수 바의 점수를 누르면 그 점수가 들어간 채 시트가 열린다. 다 내기 전에 닫으면 점수 바가 다시 떠서 이어서 답할 수 있다
++  let sheetOn = false, sheetOpened = false, lastExpect = "";
++  function scorePressed() {
++    document.querySelectorAll("#score-bar-opts .opt").forEach((b) => b.setAttribute("aria-pressed", b.dataset.value === state.expect ? "true" : "false"));
++  }
++  // 점수 바: 결과 화면이고, 이번 결과의 설문을 아직 안 냈고, 시트가 닫혀 있을 때만
++  function scoreBar(onResult) {
++    const on = onResult && !state.surveyDone;
++    $("score-bar").classList.toggle("on", on && !sheetOn);
++    document.body.classList.toggle("score-mode", on);
++  }
++  function resetPost() {
++    state.expect = ""; state.why = []; sheetOpened = false; lastExpect = "";
++    setPressed("expect", []); scorePressed();
+     $("why-etc").value = ""; $("post-msg").textContent = "";
+     $("btn-post-send").disabled = false; $("btn-post-send").textContent = "제출하고 마치기";
++    $("sheet-form").hidden = false; $("sheet-done").hidden = true;
+     renderWhy();
+-    show("post");
++  }
++  // 좋았던 점 ↔ 아쉬웠던 점이 바뀔 때만 고른 보기를 비운다 (bindOptions가 state.expect를 먼저 바꾸므로 직전 점수는 따로 기억)
++  function setExpect(v) {
++    if (lastExpect && (Number(lastExpect) >= 4) !== (Number(v) >= 4)) state.why.length = 0;
++    lastExpect = v; state.expect = v;
++    setPressed("expect", [v]); scorePressed(); renderWhy();
++  }
++  function openSheet() {
++    if (!sheetOpened) { sheetOpened = true; Api.event("survey_open"); }
++    sheetOn = true;
++    $("score-bar").classList.remove("on");
++    $("sheet-form").hidden = state.surveyDone; $("sheet-done").hidden = !state.surveyDone;
++    const sh = $("sheet-post");
++    sh.style.transform = ""; sh.setAttribute("aria-hidden", "false");
++    $("sheet-dim").classList.add("on"); sh.classList.add("on");
++    document.body.classList.add("sheet-open");
++  }
++  function closeSheet(silent) {
++    if (!sheetOn) return;
++    sheetOn = false;
++    const sh = $("sheet-post");
++    $("sheet-dim").classList.remove("on"); sh.classList.remove("on");
++    sh.style.transform = ""; sh.setAttribute("aria-hidden", "true");
++    document.body.classList.remove("sheet-open");
++    if (!silent) setTimeout(() => { if (!sheetOn) scoreBar(!$("screen-result").hidden); }, 250);
++  }
++  function bindSheet() {
++    $("score-bar-opts").addEventListener("click", (e) => {
++      const b = e.target.closest(".opt");
++      if (!b || state.surveyDone) return;
++      setExpect(b.dataset.value);
++      openSheet();
++    });
++    $("sheet-close").addEventListener("click", () => closeSheet());
++    $("sheet-dim").addEventListener("click", () => closeSheet());
++    $("sheet-done-close").addEventListener("click", () => closeSheet());
++    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheetOn) closeSheet(); });
++    // 위쪽 손잡이를 아래로 90px 넘게 끌면 닫힘
++    const sh = $("sheet-post"), grab = $("sheet-grab");
++    let y0 = null, dy = 0;
++    grab.addEventListener("pointerdown", (e) => { y0 = e.clientY; dy = 0; sh.classList.add("dragging"); grab.setPointerCapture(e.pointerId); });
++    grab.addEventListener("pointermove", (e) => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = "translate(-50%, " + dy + "px)"; });
++    const up = () => { if (y0 === null) return; sh.classList.remove("dragging"); y0 = null; if (dy > 90) closeSheet(); else sh.style.transform = ""; };
++    grab.addEventListener("pointerup", up); grab.addEventListener("pointercancel", up);
+   }
+ 
+   function answers() {
+@@ -631,20 +688,20 @@
+     if (!state.expect) return (msg.textContent = "1번(기대에 잘 맞았나요?)에 답해 주세요");
+     if (!state.why.length) return (msg.textContent = "2번에서 하나 이상 골라 주세요");
+     if (state.why.includes(ETC) && !etc) return (msg.textContent = "'기타'를 골랐다면 내용을 적어 주세요");
+-    if (!state.friend) return (msg.textContent = "3번(친구에게 권할 생각)에 답해 주세요");
+     msg.textContent = "";
+     const btn = $("btn-post-send");
+     btn.disabled = true; btn.textContent = "보내는 중…";
+     const payload = Object.assign(answers(), {
+       type: "survey", expect: Number(state.expect), why: state.why.slice(), whyEtc: state.why.includes(ETC) ? etc : "",
+-      friend: Number(state.friend), seconds: state.lastPayload.seconds,
++      seconds: state.lastPayload.seconds,
+       seconds2: state.inputAt ? Math.round((Date.now() - state.inputAt) / 1000) : "",
+     });
+     try {
+       const res = await Api.post(payload);
+       if (res && res.error) throw new Error(res.message || "저장하지 못했어요");
+       state.surveyDone = true;
+-      show("done");
++      $("sheet-form").hidden = true; $("sheet-done").hidden = false;
++      scoreBar(!$("screen-result").hidden);
+     } catch (err) {
+       msg.textContent = "보내지 못했어요: " + err.message;
+       btn.disabled = false; btn.textContent = "다시 보내기";
+@@ -732,7 +789,7 @@
+     $("btn-start").addEventListener("click", () => { state.inputAt = Date.now(); Api.event("start"); show("input"); });
+     $("btn-recommend").addEventListener("click", () => { if (canSubmit()) { Api.event("submit"); sendRecommend(buildPayload()); } });
+     $("btn-redo").addEventListener("click", openRetry);
+-    $("btn-survey").addEventListener("click", openPost);
++    bindSheet();
+     $("btn-post-send").addEventListener("click", sendPost);
+     $("btn-retry-send").addEventListener("click", sendRetry);
+     $("btn-retry-skip").addEventListener("click", () => backToInput(false));
+diff --git a/mock/mock-api.js b/mock/mock-api.js
+index 6d17ead..a21113b 100644
+--- a/mock/mock-api.js
++++ b/mock/mock-api.js
+@@ -81,7 +81,6 @@
+       }
+       if (p.type === "survey") {
+         if (!(p.expect >= 1 && p.expect <= 5)) return { rid: p.rid, error: "invalid", message: "1번(기대에 잘 맞았나요?)에 답해 주세요" };
+-        if (!(p.friend >= 1 && p.friend <= 5)) return { rid: p.rid, error: "invalid", message: "3번(친구에게 권할 생각)에 답해 주세요" };
+         if (!Array.isArray(p.why) || !p.why.length) return { rid: p.rid, error: "invalid", message: "2번에서 하나 이상 골라 주세요" };
+         Object.assign(sheet[p.rid] || (sheet[p.rid] = {}), { survey: p });
+         console.log("[mock] 같은 줄에 사후 설문 저장", sheet[p.rid]);

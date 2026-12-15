@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY 첫 화면 (자유 시안)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#1B1530; --ink2:rgba(27,21,48,.55); --glass:rgba(255,255,255,.62); --stroke:rgba(255,255,255,.75);
+    --sun:#FF7A45; --rose:#FF5E8A; --violet:#6C4BFF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#E9E4F5;font-family:Pretendard,"Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+  .stage{width:390px;height:844px;transform:scale(var(--s,.94));transform-origin:top center;margin:0 auto}
+
+  /* 계절 색 (기본: 가을) */
+  .phone{--g1:#FFD3B8;--g2:#E2D4FF;--top:#FFF1E8;--mid:#F6EEFF;--bot:#EFF3FF;--c1:#FFB08A;--c2:#C9B5FF;--c3:#FFC2D6;--perf:#F4EEFC}
+  .phone[data-season="spring"]{--g1:#FFD6E7;--g2:#E4F7D9;--top:#FFF4F8;--mid:#F7FBEF;--bot:#FDF3F7;--c1:#FFB3CF;--c2:#C8EFB4;--c3:#FFD9E8;
+    --sun:#FF7FAF;--rose:#F25C9A;--violet:#8BC34A;--perf:#FBF3F3}
+  .phone[data-season="summer"]{--g1:#BFF0FF;--g2:#D2FFE9;--top:#EFFBFF;--mid:#F2FFF8;--bot:#E9F6FF;--c1:#8EDCFF;--c2:#9EF2CC;--c3:#FFE58A;
+    --sun:#00B4D8;--rose:#0096C7;--violet:#2EC4B6;--perf:#EEF9FD}
+  .phone[data-season="autumn"]{--g1:#FFC9A3;--g2:#FFE2B8;--top:#FFF3E6;--mid:#FFF4EA;--bot:#FBEFE7;--c1:#FF9A5A;--c2:#F7C873;--c3:#E9826B;
+    --sun:#F28C28;--rose:#D9480F;--violet:#A63D40;--perf:#FCF1E8}
+  .phone[data-season="winter"]{--g1:#DCE6FF;--g2:#EDE7FF;--top:#F4F7FF;--mid:#F3F1FF;--bot:#EEF4FB;--c1:#B8CCFF;--c2:#D8CCFF;--c3:#CFE8FF;
+    --sun:#5B7CFA;--rose:#7B61FF;--violet:#3A86FF;--perf:#F1F3FD}
+  .phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;color:var(--ink);
+    background:
+      radial-gradient(120% 60% at 85% 0%, var(--g1) 0%, transparent 60%),
+      radial-gradient(90% 55% at 0% 30%, var(--g2) 0%, transparent 65%),
+      linear-gradient(180deg,var(--top) 0%,var(--mid) 55%,var(--bot) 100%);
+    box-shadow:0 30px 80px rgba(60,40,120,.25);transition:background .8s}
+  /* 시안 보기용 계절 버튼 (화면 밖) */
+  .seasons{display:flex;justify-content:center;gap:6px;padding:8px 0 6px}
+  .seasons button{border:0;border-radius:999px;padding:6px 14px;font:600 13px Pretendard,sans-serif;background:#fff;color:#1B1530;cursor:pointer}
+  .seasons button.on{background:#1B1530;color:#fff}
+  /* 떨어지는 계절 그림 */
+  .fall{position:absolute;top:-30px;left:0;animation:fall linear infinite;opacity:.85}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx,40px),900px) rotate(var(--rot,360deg))}}
+  .rise{position:absolute;bottom:-20px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 0 10px rgba(255,255,255,.9);animation:rise linear infinite}
+  @keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-880px);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.fall,.rise{animation:none;display:none}}
+  /* 상태바 */
+  .status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:15px;font-weight:600}
+  .status .dots{display:flex;gap:5px}
+  .status .dots i{width:16px;height:10px;border-radius:3px;background:var(--ink);opacity:.85}
+  .wrap{padding:6px 22px 0}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:800;font-size:15px;letter-spacing:.18em}
+  .logo b{background:linear-gradient(90deg,var(--sun),var(--rose),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .avatar{width:38px;height:38px;border-radius:50%;background:var(--glass);border:1px solid var(--stroke);display:grid;place-items:center;backdrop-filter:blur(10px)}
+  h1{font-size:30px;line-height:1.25;letter-spacing:-.035em;font-weight:800;margin:26px 0 6px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--sun),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:15px;color:var(--ink2);margin:0 0 18px;letter-spacing:-.02em}
+
+  /* 기차표 카드 */
+  .ticket{position:relative;border-radius:26px;background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(18px);
+    box-shadow:0 12px 30px rgba(108,75,255,.12);padding:16px 18px 14px}
+  .ticket .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.08em}
+  .ticket .row .route{display:flex;align-items:center;gap:8px;color:var(--ink);letter-spacing:-.01em;font-size:14px}
+  .ticket .row .route i{width:34px;height:1.5px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px);display:inline-block}
+  .time{display:flex;justify-content:center;align-items:center;gap:10px;margin:8px 0 2px}
+  .col{display:flex;flex-direction:column;align-items:center}
+  .col span{font-size:18px;font-weight:600;color:rgba(27,21,48,.25);line-height:1.5}
+  .col strong{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;
+    background:linear-gradient(180deg,var(--sun),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .colon{font-size:52px;font-weight:800;color:var(--rose);margin-top:-6px}
+  .perf{position:relative;height:1px;margin:12px -18px 10px;background:repeating-linear-gradient(90deg,rgba(27,21,48,.22) 0 6px,transparent 6px 11px)}
+  .perf::before,.perf::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--perf)}
+  .perf::before{left:-11px}.perf::after{right:-11px}
+  .alt{display:flex;align-items:center;gap:8px}
+  .alt small{font-size:13px;color:var(--ink2);white-space:nowrap;margin-right:2px}
+  .pill{flex:1;height:38px;border-radius:999px;border:1px solid rgba(27,21,48,.12);background:rgba(255,255,255,.7);display:grid;place-items:center;font-size:14px;font-weight:600}
+
+  .label{font-size:17px;font-weight:700;margin:22px 0 10px;letter-spacing:-.02em}
+  .who{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .who div{height:84px;border-radius:20px;background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(12px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600}
+  .who div.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 10px 22px rgba(27,21,48,.25)}
+  .who svg{width:26px;height:26px}
+
+  /* 움직이는 배경: 떠다니는 빛 덩어리 + 반짝이 + 지나가는 기차 */
+  .bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.75}
+  .b1{width:260px;height:260px;background:var(--c1);top:-70px;right:-60px;animation:float1 14s ease-in-out infinite}
+  .b2{width:240px;height:240px;background:var(--c2);top:220px;left:-110px;animation:float2 18s ease-in-out infinite}
+  .b3{width:220px;height:220px;background:var(--c3);bottom:40px;right:-80px;animation:float3 16s ease-in-out infinite}
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,60px) scale(1.15)}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-40px) scale(.9)}}
+  @keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,-70px) scale(1.1)}}
+  .spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.9);animation:twinkle 3.2s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:1;transform:translateY(-10px) scale(1)}}
+  .rail{position:absolute;left:0;right:0;top:88px;height:22px;opacity:.45;border-bottom:1px dashed rgba(27,21,48,.15)}
+  .rail svg{position:absolute;left:-60px;animation:train 11s linear infinite}
+  @keyframes train{from{transform:translateX(0)}to{transform:translateX(520px)}}
+  .phone>*:not(.bg){position:relative;z-index:1}
+  .phone>.cta,.phone>.home{position:absolute}
+  .route-card .stop i.hl{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(255,94,138,.25)}50%{box-shadow:0 0 0 10px rgba(255,94,138,0)}}
+  .cta{background-size:200% 100% !important;animation:shine 6s ease-in-out infinite}
+  @keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+  @media (prefers-reduced-motion:reduce){.blob,.spark,.rail svg,.route-card .stop i.hl,.cta{animation:none}}
+  .route-card{display:flex;align-items:center;gap:6px;padding:16px 14px;border-radius:20px;background:rgba(255,255,255,.45);border:1px dashed rgba(27,21,48,.18)}
+  .stop{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+  .stop i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}
+  .stop i.hl{border-color:var(--rose);background:var(--rose);box-shadow:0 0 0 5px rgba(255,94,138,.18)}
+  .dash{flex:1;height:2px;margin-bottom:20px;background:repeating-linear-gradient(90deg,rgba(27,21,48,.3) 0 4px,transparent 4px 8px)}
+  .cta{position:absolute;left:22px;right:22px;bottom:34px;height:60px;border-radius:999px;border:0;
+    background:linear-gradient(90deg,var(--sun),var(--rose) 55%,var(--violet));color:#fff;font-family:inherit;font-size:17px;font-weight:700;
+    display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 26px;box-shadow:0 14px 30px rgba(255,94,138,.35)}
+  .cta b{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}
+  .home{position:absolute;bottom:10px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);opacity:.85}
+</style>
+</head>
+<body>
+<div class="seasons" id="seasons"><button data-s="spring">봄</button><button data-s="summer">여름</button><button data-s="autumn">가을</button><button data-s="winter">겨울</button></div>
+<div class="stage"><div class="phone" id="phone">
+  <div class="bg">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <i class="spark" style="top:96px;left:300px;animation-delay:0s"></i>
+    <i class="spark" style="top:190px;left:40px;animation-delay:1.1s"></i>
+    <i class="spark" style="top:520px;left:340px;animation-delay:2s"></i>
+    <i class="spark" style="top:640px;left:70px;animation-delay:.6s"></i>
+    <i class="spark" style="top:300px;left:360px;animation-delay:1.6s"></i>
+    <div id="particles"></div>
+    <div class="rail">
+      <svg width="58" height="20" viewBox="0 0 58 20" fill="none" stroke="#1B1530" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="38" height="11" rx="5"/><path d="M40 6h8a6 6 0 0 1 6 6v2H40"/><path d="M8 7h6M18 7h6M28 7h6"/><circle cx="12" cy="17" r="1.6"/><circle cx="32" cy="17" r="1.6"/><circle cx="48" cy="17" r="1.6"/>
+      </svg>
+    </div>
+  </div>
+  <div class="status"><span>2:00</span><span class="dots"><i></i></span></div>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><b>OUR ACC</b> JOURNEY</div>
+      <div class="avatar">
+        <svg width="22" height="18" viewBox="0 0 40 32" fill="none" stroke="#1B1530" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20 Q20 2 34 20 Z"/><path d="M2 22 H38"/></svg>
+      </div>
+    </div>
+
+    <h1>돌아가는 기차가<br><em>몇 시예요?</em></h1>
+    <p class="lead">남은 시간만 알려 주세요. 그 안에 볼 것을 골라 드려요.</p>
+
+    <div class="ticket">
+      <div class="row"><span>DEPARTURE</span><span class="route">ACC <i></i> 광주송정역</span></div>
+      <div class="time">
+        <div class="col"><span>4</span><strong>5</strong><span>6</span></div>
+        <div class="colon">:</div>
+        <div class="col"><span>50</span><strong>00</strong><span>10</span></div>
+      </div>
+      <div class="perf"></div>
+      <div class="alt"><small>기차가 아니면</small><div class="pill">1시간</div><div class="pill">2시간</div><div class="pill">반나절</div></div>
+    </div>
+
+    <div class="label">누구와 왔어요?</div>
+    <div class="who">
+      <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>혼자</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="8.5" r="3"/><path d="M2.5 20c.9-3 3.1-4.6 6-4.6M21.5 20c-.9-3-3.1-4.6-6-4.6M8.5 15.4c1.2-.5 2.3-.7 3.5-.7s2.4.2 3.5.7"/></svg>친구·연인</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="12" r="2.2"/><path d="M3.5 20c.9-3.4 2.9-5.2 5.5-5.2s4.1 1.3 4.8 3.3M14 20c.5-2 1.6-3.1 3-3.1s2.5 1.1 3 3.1"/></svg>아이와</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.2"/><path d="M5 20c1.1-3.7 3.7-5.6 7-5.6s5.9 1.9 7 5.6"/><path d="M15.5 4.2c1 .5 1.7 1.2 2 2.2"/></svg>부모님과</div>
+    </div>
+    <div class="label">이렇게 짜 드려요</div>
+    <div class="route-card">
+      <div class="stop"><i></i><span>광주송정역</span></div>
+      <div class="dash"></div>
+      <div class="stop"><i class="hl"></i><span>ACC 전시</span></div>
+      <div class="dash"></div>
+      <div class="stop"><i></i><span>다음 갈 곳</span></div>
+      <div class="dash"></div>
+      <div class="stop"><i></i><span>광주송정역</span></div>
+    </div>
+  </div>
+
+  <button class="cta">코스 받기 <b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
+  <div class="home"></div>
+</div></div>
+<script>
+  // 계절 그림 (SVG)
+  const SHAPES = {
+    spring: c => `<svg width="${c.s}" height="${c.s}" viewBox="0 0 20 20"><path d="M10 2c3 3 4 6 0 9-4-3-3-6 0-9z" fill="#F48FB1" stroke="#fff" stroke-width=".8"/><path d="M10 11c3-1 6 0 8 3-3 2-6 1-8-3z" fill="#F06292" stroke="#fff" stroke-width=".8"/></svg>`,
+    autumn: c => `<svg width="${c.s}" height="${c.s}" viewBox="0 0 24 24"><path d="M12 2l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z" fill="${c.color}"/><path d="M12 12v10" stroke="#8A4B2A" stroke-width="1.2"/></svg>`,
+    winter: c => `<svg width="${c.s}" height="${c.s}" viewBox="0 0 24 24" fill="none" stroke="#9DB2F2" stroke-width="1.8" style="filter:drop-shadow(0 0 2px #fff)" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>`
+  };
+  const LEAF = ['#E76F51','#F4A261','#D62828','#E9C46A'];
+  const box = document.getElementById('particles');
+  const rnd = (a,b) => a + Math.random()*(b-a);
+
+  function paint(season){
+    document.getElementById('phone').dataset.season = season;
+    document.querySelectorAll('#seasons button').forEach(b => b.classList.toggle('on', b.dataset.s === season));
+    box.innerHTML = '';
+    if (season === 'summer') {             // 여름: 위로 떠오르는 빛 방울
+      for (let i = 0; i < 16; i++) {
+        const d = document.createElement('i'); const s = rnd(4,10);
+        d.className = 'rise';
+        d.style.cssText = `left:${rnd(0,380)}px;width:${s}px;height:${s}px;animation-duration:${rnd(9,16)}s;animation-delay:${-rnd(0,16)}s`;
+        box.appendChild(d);
+      }
+      return;
+    }
+    const n = season === 'winter' ? 26 : 16;   // 봄: 꽃잎, 가을: 낙엽, 겨울: 눈
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement('div'); const s = season === 'winter' ? rnd(8,16) : rnd(14,22);
+      d.className = 'fall';
+      d.innerHTML = SHAPES[season]({ s, color: LEAF[i % LEAF.length] });
+      d.style.cssText = `left:${rnd(-20,380)}px;--dx:${rnd(-80,80)}px;--rot:${rnd(-540,540)}deg;animation-duration:${rnd(9,17)}s;animation-delay:${-rnd(0,17)}s;opacity:${season==='winter'?rnd(.6,1):rnd(.65,.95)}`;
+      box.appendChild(d);
+    }
+  }
+
+  // 오늘 날짜로 계절 정하기 (3~5월 봄, 6~8월 여름, 9~11월 가을, 12~2월 겨울). 주소 뒤 ?season=winter 로 바꿔 볼 수 있음
+  const m = new Date().getMonth() + 1;
+  const auto = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
+  const q = new URLSearchParams(location.search).get('season');
+  paint(SHAPES[q] || q === 'summer' ? q : auto);
+  document.querySelectorAll('#seasons button').forEach(b => b.addEventListener('click', () => paint(b.dataset.s)));
+</script>
+</body>
+</html>

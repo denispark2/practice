@@ -1,0 +1,14 @@
+{
+  "name": "OUR ACC JOURNEY",
+  "short_name": "ACC 여정",
+  "description": "광주에 들른 방문객을 위한 ACC 코스·내부 약도 안내 (팀 프로젝트 시안)",
+  "lang": "ko",
+  "start_url": "app.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#FFF4E8",
+  "theme_color": "#2B2340",
+  "icons": [
+    { "src": "app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

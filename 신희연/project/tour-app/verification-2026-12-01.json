@@ -1,0 +1,785 @@
+{
+  "date": "2026-12-01",
+  "baseline": "09507eb",
+  "execution": "Actual Code.gs recommendTour + generated Data.gs in Node VM; Google deployment not performed",
+  "counts": {
+    "places": 108,
+    "classification_places": 53,
+    "classification_source_ids": 100,
+    "maximum_primary_tags": 2,
+    "changed_top3_lists": 3,
+    "lists_changed_when_cls_removed": 3,
+    "displayed_results_with_classification_evidence": 11
+  },
+  "review_denominators_and_signals_preserved": true,
+  "personas": [
+    {
+      "persona": "유진 (상상)",
+      "input": {
+        "name": "유진 (상상)",
+        "companion": "혼자",
+        "food": [
+          "noodle"
+        ],
+        "cafe": [
+          "coffee"
+        ],
+        "wait": "exclude",
+        "plan": "식사 후 카페",
+        "secondary": "none",
+        "maxWalk": 20,
+        "remain": "",
+        "cafeMode": "sit"
+      },
+      "results": {
+        "food": {
+          "before": [
+            {
+              "id": "1672212224",
+              "name": "쿠로시로",
+              "score": 22.65,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "noodle",
+                  "label": "면 요리",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "2034096858",
+              "name": "무아",
+              "score": 22.65,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "noodle",
+                  "label": "면 요리",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "2005678353",
+              "name": "면식당 광주충장로점",
+              "score": 20,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "noodle",
+                  "label": "면 요리",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": "1672212224",
+              "name": "쿠로시로",
+              "score": 22.647386,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "noodle",
+                  "label": "면 요리",
+                  "strong": false,
+                  "count": 3,
+                  "reviewCount": 1,
+                  "classificationCount": 2,
+                  "sourceIds": [
+                    "R1130-058",
+                    "R1130-059",
+                    "S270"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2034096858",
+              "name": "무아",
+              "score": 22.647386,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "noodle",
+                  "label": "면 요리",
+                  "strong": false,
+                  "count": 3,
+                  "reviewCount": 1,
+                  "classificationCount": 2,
+                  "sourceIds": [
+                    "R1130-070",
+                    "R1130-071",
+                    "S216"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1509347197",
+              "name": "바쇼",
+              "score": 22.647386,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "noodle",
+                  "label": "면 요리",
+                  "strong": false,
+                  "count": 1,
+                  "reviewCount": 0,
+                  "classificationCount": 1,
+                  "sourceIds": [
+                    "R1130-030"
+                  ]
+                }
+              ]
+            }
+          ],
+          "changed": true,
+          "changes_when_cls_removed": true
+        },
+        "cafe": {
+          "before": [
+            {
+              "id": "1280763244",
+              "name": "코다",
+              "score": 22.23,
+              "n": 20,
+              "why": [
+                {
+                  "tag": "coffee",
+                  "label": "커피",
+                  "strong": false,
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "id": "2083855302",
+              "name": "블루드",
+              "score": 20,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "coffee",
+                  "label": "커피",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "1476425869",
+              "name": "물고기 커피 로스터스",
+              "score": 20,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "coffee",
+                  "label": "커피",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": "2002524911",
+              "name": "테사노 테라스",
+              "score": 23.590463,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "coffee",
+                  "label": "커피",
+                  "strong": false,
+                  "count": 4,
+                  "reviewCount": 0,
+                  "classificationCount": 4,
+                  "sourceIds": [
+                    "R1130-019",
+                    "R1130-040",
+                    "R1130-044",
+                    "R1130-069"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2013112686",
+              "name": "사운드 동명 카페",
+              "score": 23.590463,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "coffee",
+                  "label": "커피",
+                  "strong": false,
+                  "count": 1,
+                  "reviewCount": 0,
+                  "classificationCount": 1,
+                  "sourceIds": [
+                    "R1130-035"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1280763244",
+              "name": "코다",
+              "score": 22.226087,
+              "n": 20,
+              "why": [
+                {
+                  "tag": "coffee",
+                  "label": "커피",
+                  "strong": false,
+                  "count": 5,
+                  "reviewCount": 5,
+                  "classificationCount": 0,
+                  "sourceIds": [
+                    "S003",
+                    "S010",
+                    "S022",
+                    "S161",
+                    "S162"
+                  ]
+                }
+              ]
+            }
+          ],
+          "changed": true,
+          "changes_when_cls_removed": true
+        }
+      }
+    },
+    {
+      "persona": "하린 (상상)",
+      "input": {
+        "name": "하린 (상상)",
+        "companion": "친구·커플",
+        "food": [
+          "western"
+        ],
+        "cafe": [
+          "dessert"
+        ],
+        "wait": "show",
+        "plan": "식사 후 카페",
+        "secondary": "none",
+        "maxWalk": 20,
+        "remain": "",
+        "cafeMode": "sit"
+      },
+      "results": {
+        "food": {
+          "before": [
+            {
+              "id": "1969195325",
+              "name": "목하식당",
+              "score": 29.95,
+              "n": 33,
+              "why": [
+                {
+                  "tag": "western",
+                  "label": "양식",
+                  "strong": false,
+                  "count": 28
+                }
+              ]
+            },
+            {
+              "id": "1048225251",
+              "name": "펑키청크피자샵",
+              "score": 27.32,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "western",
+                  "label": "양식",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "1430148418",
+              "name": "훗스테이크 광주동명점",
+              "score": 27.32,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "western",
+                  "label": "양식",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": "1969195325",
+              "name": "목하식당",
+              "score": 29.950739,
+              "n": 33,
+              "why": [
+                {
+                  "tag": "western",
+                  "label": "양식",
+                  "strong": false,
+                  "count": 30,
+                  "reviewCount": 28,
+                  "classificationCount": 2,
+                  "sourceIds": [
+                    "B1130-020",
+                    "R1130-018",
+                    "S011",
+                    "S012",
+                    "S013",
+                    "S014",
+                    "S016",
+                    "S017",
+                    "S103",
+                    "S104",
+                    "S105",
+                    "S109",
+                    "S111",
+                    "S113",
+                    "S114",
+                    "S115",
+                    "S116",
+                    "S117",
+                    "S118",
+                    "S149",
+                    "S150",
+                    "S152",
+                    "S155",
+                    "S156",
+                    "S157",
+                    "S158",
+                    "S164",
+                    "S167",
+                    "S186",
+                    "S190"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1048225251",
+              "name": "펑키청크피자샵",
+              "score": 27.319244,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "western",
+                  "label": "양식",
+                  "strong": false,
+                  "count": 1,
+                  "reviewCount": 1,
+                  "classificationCount": 0,
+                  "sourceIds": [
+                    "S239"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1430148418",
+              "name": "훗스테이크 광주동명점",
+              "score": 27.319244,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "western",
+                  "label": "양식",
+                  "strong": false,
+                  "count": 1,
+                  "reviewCount": 1,
+                  "classificationCount": 0,
+                  "sourceIds": [
+                    "S290"
+                  ]
+                }
+              ]
+            }
+          ],
+          "changed": false,
+          "changes_when_cls_removed": false
+        },
+        "cafe": {
+          "before": [
+            {
+              "id": "1280763244",
+              "name": "코다",
+              "score": 24.23,
+              "n": 20,
+              "why": [
+                {
+                  "tag": "dessert",
+                  "label": "디저트",
+                  "strong": false,
+                  "count": 14
+                }
+              ]
+            },
+            {
+              "id": "1116850746",
+              "name": "엠버스베이크샵",
+              "score": 23.59,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "dessert",
+                  "label": "디저트",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "1003562809",
+              "name": "코너베이크샵",
+              "score": 23.59,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "dessert",
+                  "label": "디저트",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": "1280763244",
+              "name": "코다",
+              "score": 24.226087,
+              "n": 20,
+              "why": [
+                {
+                  "tag": "dessert",
+                  "label": "디저트",
+                  "strong": false,
+                  "count": 14,
+                  "reviewCount": 14,
+                  "classificationCount": 0,
+                  "sourceIds": [
+                    "S010",
+                    "S018",
+                    "S022",
+                    "S023",
+                    "S037",
+                    "S041",
+                    "S129",
+                    "S133",
+                    "S141",
+                    "S146",
+                    "S148",
+                    "S153",
+                    "S159",
+                    "S199"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1116850746",
+              "name": "엠버스베이크샵",
+              "score": 23.590463,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "dessert",
+                  "label": "디저트",
+                  "strong": false,
+                  "count": 2,
+                  "reviewCount": 1,
+                  "classificationCount": 1,
+                  "sourceIds": [
+                    "B1130-025",
+                    "S242"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1115162576",
+              "name": "컴피코지",
+              "score": 23.590463,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "dessert",
+                  "label": "디저트",
+                  "strong": false,
+                  "count": 1,
+                  "reviewCount": 0,
+                  "classificationCount": 1,
+                  "sourceIds": [
+                    "R1130-002"
+                  ]
+                }
+              ]
+            }
+          ],
+          "changed": true,
+          "changes_when_cls_removed": true
+        }
+      }
+    },
+    {
+      "persona": "지우 (상상)",
+      "input": {
+        "name": "지우 (상상)",
+        "companion": "가족",
+        "food": [
+          "soup"
+        ],
+        "cafe": [
+          "bakery"
+        ],
+        "wait": "exclude",
+        "plan": "식사 후 카페",
+        "secondary": "none",
+        "maxWalk": 20,
+        "remain": "",
+        "cafeMode": "sit"
+      },
+      "results": {
+        "food": {
+          "before": [
+            {
+              "id": "37510805",
+              "name": "샤브향 충장점",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "soup",
+                  "label": "따뜻한 국물",
+                  "strong": true,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "1256613300",
+              "name": "규슈 동명본점",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "soup",
+                  "label": "따뜻한 국물",
+                  "strong": true,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "1419477891",
+              "name": "맛집한겨레",
+              "score": 20,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "soup",
+                  "label": "따뜻한 국물",
+                  "strong": false,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": "37510805",
+              "name": "샤브향 충장점",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "soup",
+                  "label": "따뜻한 국물",
+                  "strong": true,
+                  "count": 1,
+                  "reviewCount": 1,
+                  "classificationCount": 0,
+                  "sourceIds": [
+                    "S226"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1256613300",
+              "name": "규슈 동명본점",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "soup",
+                  "label": "따뜻한 국물",
+                  "strong": true,
+                  "count": 6,
+                  "reviewCount": 1,
+                  "classificationCount": 5,
+                  "sourceIds": [
+                    "B1130-006",
+                    "B1130-037",
+                    "R1130-045",
+                    "R1130-048",
+                    "R1130-074",
+                    "S206"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1419477891",
+              "name": "맛집한겨레",
+              "score": 20,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "soup",
+                  "label": "따뜻한 국물",
+                  "strong": false,
+                  "count": 1,
+                  "reviewCount": 1,
+                  "classificationCount": 0,
+                  "sourceIds": [
+                    "S235"
+                  ]
+                }
+              ]
+            }
+          ],
+          "changed": false,
+          "changes_when_cls_removed": false
+        },
+        "cafe": {
+          "before": [
+            {
+              "id": "1268688244",
+              "name": "일이일오 본점",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "bakery",
+                  "label": "빵·구움과자",
+                  "strong": true,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "13297601",
+              "name": "궁전제과 충장점",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "bakery",
+                  "label": "빵·구움과자",
+                  "strong": true,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "1397353908",
+              "name": "두껍베이커리",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "bakery",
+                  "label": "빵·구움과자",
+                  "strong": true,
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "after": [
+            {
+              "id": "1268688244",
+              "name": "일이일오 본점",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "bakery",
+                  "label": "빵·구움과자",
+                  "strong": true,
+                  "count": 2,
+                  "reviewCount": 1,
+                  "classificationCount": 1,
+                  "sourceIds": [
+                    "R1130-055",
+                    "S240"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "13297601",
+              "name": "궁전제과 충장점",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "bakery",
+                  "label": "빵·구움과자",
+                  "strong": true,
+                  "count": 4,
+                  "reviewCount": 1,
+                  "classificationCount": 3,
+                  "sourceIds": [
+                    "R1130-054",
+                    "R1130-056",
+                    "R1130-060",
+                    "S257"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1397353908",
+              "name": "두껍베이커리",
+              "score": 50,
+              "n": 1,
+              "why": [
+                {
+                  "tag": "bakery",
+                  "label": "빵·구움과자",
+                  "strong": true,
+                  "count": 1,
+                  "reviewCount": 1,
+                  "classificationCount": 0,
+                  "sourceIds": [
+                    "S300"
+                  ]
+                }
+              ]
+            }
+          ],
+          "changed": false,
+          "changes_when_cls_removed": false
+        }
+      }
+    }
+  ]
+}

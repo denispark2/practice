@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY 첫 화면 (20대 취향 시안)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#121212; --card:#1D1D1F; --line:#2E2E31; --text:#F2F2F2; --dim:rgba(242,242,242,.45); --lime:#D4FF3F; }
+  body { margin:0; background:#0a0a0a; font-family:"Noto Sans KR","Malgun Gothic",sans-serif; }
+  .stage { width:390px; height:844px; transform:scale(.4); transform-origin:top center; margin:4px auto 0; }
+  .phone { width:390px; height:844px; background:var(--bg); color:var(--text); display:flex; flex-direction:column; box-sizing:border-box; padding:48px 20px 20px; }
+  .brand { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:20pt; letter-spacing:.04em; display:flex; justify-content:space-between; align-items:center; }
+  .brand i { width:10px; height:10px; border-radius:50%; background:var(--lime); display:inline-block; }
+  .ask { display:flex; align-items:center; gap:10px; margin-top:22px; }
+  .bub { background:var(--card); border:1px solid var(--line); border-radius:18px 18px 18px 4px; padding:10px 14px; font-size:20pt; font-weight:900; letter-spacing:-.02em; }
+  .sub { font-size:16pt; color:var(--dim); margin:10px 0 18px; line-height:1.35; letter-spacing:-.02em; }
+  .ticket { background:var(--card); border:1px solid var(--line); border-radius:20px; position:relative; padding:6px 0; }
+  .ticket::before, .ticket::after { content:""; position:absolute; top:50%; width:18px; height:18px; margin-top:-9px; border-radius:50%; background:var(--bg); border:1px solid var(--line); }
+  .ticket::before { left:-10px; } .ticket::after { right:-10px; }
+  .wh { display:flex; justify-content:center; align-items:center; gap:14px; font-family:"Space Grotesk",sans-serif; font-weight:700; color:var(--lime); font-size:44pt; line-height:1.05; }
+  .wh span { display:block; text-align:center; font-size:16px; color:var(--dim); line-height:1.5; }
+  .small { font-size:16pt; color:var(--dim); margin:14px 0 8px; }
+  .g { display:grid; gap:8px; } .g3 { grid-template-columns:repeat(3,1fr); } .g2 { grid-template-columns:1fr 1fr; }
+  .chip { height:46px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--text); display:flex; align-items:center; justify-content:center; font-size:18pt; font-weight:500; letter-spacing:-.02em; }
+  .t { font-size:20pt; font-weight:900; margin:22px 0 10px; letter-spacing:-.02em; }
+  .go { margin-top:auto; height:58px; border-radius:999px; background:var(--lime); color:#121212; opacity:.35; display:flex; align-items:center; justify-content:center; font-size:18pt; font-weight:900; }
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone">
+  <!-- 1. 이름 + 모자 + 말풍선 + 안내 한 줄 -->
+  <div class="brand">OUR ACC JOURNEY <i></i></div>
+  <div class="ask">
+    <svg width="38" height="30" viewBox="0 0 40 32" fill="none" stroke="#D4FF3F" stroke-width="2.5" stroke-linecap="round"><path d="M6 20 Q20 2 34 20 Z"/><path d="M2 22 H38"/></svg>
+    <div class="bub">돌아가는 기차가 몇 시예요?</div>
+  </div>
+  <div class="sub">남은 시간만 알려 주세요. 그 안에 볼 것을 골라 드려요.</div>
+
+  <!-- 2. 남은 시간 -->
+  <div class="ticket"><div class="wh"><div><span>4</span>5<span>6</span></div>:<div><span>50</span>00<span>10</span></div></div></div>
+  <div class="small">기차가 아니면</div>
+  <div class="g g3"><div class="chip">1시간</div><div class="chip">2시간</div><div class="chip">반나절</div></div>
+
+  <!-- 3. 동행 -->
+  <div class="t">누구와 왔어요?</div>
+  <div class="g g2"><div class="chip">혼자</div><div class="chip">친구·연인</div><div class="chip">아이와</div><div class="chip">부모님과</div></div>
+
+  <!-- 4. 코스 받기 -->
+  <div class="go">코스 받기</div>
+</div></div>
+</body>
+</html>

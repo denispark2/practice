@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OAJ 마지막 단계 길 안내</title>
+<style>
+:root{--bg:#f3f1ec;--card:#fff;--ink:#1d2433;--sub:#6b7280;--line:#e5e2da;--acc:#2f5bd3;--go:#e4572e;--st:#1f9d6b}
+@media (prefers-color-scheme:dark){:root{--bg:#15171c;--card:#1f232b;--ink:#eef0f4;--sub:#9aa1ad;--line:#2e333d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif;display:flex;justify-content:center;padding:16px}
+.ph{width:100%;max-width:380px;background:var(--card);border-radius:28px;border:1px solid var(--line);overflow:hidden}
+.top{padding:14px 18px 10px;border-bottom:1px solid var(--line)}.brand{font-size:11px;letter-spacing:.12em;color:var(--sub)}
+h1{font-size:18px;margin:2px 0 0}.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--sub);margin:6px 4px 0 0}
+.who{padding:10px 18px;font-size:12px;color:var(--sub)}.who b{color:var(--ink)}
+.sum{display:flex;gap:8px;padding:0 18px 10px}.sum div{flex:1;background:var(--bg);border-radius:14px;padding:8px 10px}.sum small{color:var(--sub);font-size:11px}.sum strong{display:block;font-size:20px}
+svg{display:block;width:100%;background:var(--bg)}
+ol{margin:0;padding:10px 18px 4px 38px}li{padding:4px 0;border-bottom:1px dashed var(--line)}li span{color:var(--sub);float:right}
+.btn{margin:12px 18px;display:flex;gap:8px}.btn a{flex:1;text-align:center;padding:11px;border-radius:14px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}.btn a.g{background:var(--bg);color:var(--ink)}
+.note{font-size:10.5px;color:var(--sub);padding:0 18px 14px}
+</style></head><body>
+<div class="ph">
+ <div class="top"><div class="brand">OUR ACC JOURNEY · 5/5 다음 갈 곳</div><h1>관람 끝나고 어디 갈까?</h1>
+  <span class="chip">전시 코스 완료</span><span class="chip">카페</span><span class="chip">공간·분위기</span></div>
+ <div class="who"><b>김서연 (27) · 혼자</b> — 콘서트 전 남은 시간 <b>40분</b> · 고른 곳: 동명동 카페</div>
+ <div class="sum"><div><small>걸어서</small><strong id="t"></strong></div><div><small>거리</small><strong id="d"></strong></div><div><small>왕복 후 남는 시간</small><strong id="r"></strong></div></div>
+ <svg id="m" viewBox="0 0 360 230" role="img" aria-label="ACC에서 카페까지 도보 경로"></svg>
+ <ol id="s"></ol>
+ <div class="btn"><a href="#">여기로 갈게요</a><a class="g" href="#">지도 앱으로 길찾기</a></div>
+ <div class="note">경로: TMAP 보행자 경로안내 응답 (2026-11-30, 출발 · 도착은 시험용 대략 좌표). 지도 배경 없이 경로 좌표만 그림. 페르소나 · 남은 시간 40분은 <code>신희연/design/tour-screens.html</code> 설정 (상상)</div>
+</div>
+<script>
+const P=[[126.920752,35.146973],[126.920877,35.146798],[126.921046,35.146864],[126.921066,35.147153],[126.921807,35.147181],[126.921810,35.148161],[126.921941,35.148253],[126.922110,35.148375],[126.922149,35.148353],[126.922368,35.148456],[126.923007,35.148750],[126.923390,35.148928],[126.924188,35.149261],[126.924368,35.149342],[126.924465,35.149298],[126.924526,35.149334],[126.924649,35.149228],[126.924971,35.148950],[126.925212,35.148839],[126.925435,35.148809],[126.925674,35.148856],[126.926015,35.148964]];
+const T=[[1,"좌회전 후 보행자도로",49],[3,"우회전 후 보행자도로",66],[4,"좌회전 후 제봉로",109],[5,"우측 횡단보도",35],[7,"직진",230],[13,"'화사해'에서 우회전",10],[14,"좌측 횡단보도",7],[15,"'미리아드'에서 우회전",157]];
+const DIST=685,TIME=577,LEFT=40;
+const k=Math.cos(35.148*Math.PI/180),xs=P.map(p=>p[0]*k),ys=P.map(p=>p[1]);
+const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pad=26,s=Math.min((360-2*pad)/(x1-x0),(230-2*pad)/(y1-y0));
+const X=i=>pad+(xs[i]-x0)*s+((360-2*pad)-(x1-x0)*s)/2,Y=i=>230-pad-(ys[i]-y0)*s-((230-2*pad)-(y1-y0)*s)/2;
+const css=getComputedStyle(document.documentElement),c=v=>css.getPropertyValue(v).trim();
+let g=`<polyline points="${P.map((_,i)=>X(i)+','+Y(i)).join(' ')}" fill="none" stroke="${c('--acc')}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+T.forEach((t,n)=>g+=`<circle cx="${X(t[0])}" cy="${Y(t[0])}" r="8" fill="${c('--card')}" stroke="${c('--acc')}" stroke-width="2"/><text x="${X(t[0])}" y="${Y(t[0])+3.5}" font-size="9" text-anchor="middle" fill="${c('--ink')}">${n+1}</text>`);
+const e=P.length-1;
+g+=`<circle cx="${X(0)}" cy="${Y(0)}" r="9" fill="${c('--st')}"/><text x="${X(0)+12}" y="${Y(0)+4}" font-size="11" fill="${c('--ink')}">ACC (출발)</text>`;
+g+=`<circle cx="${X(e)}" cy="${Y(e)}" r="9" fill="${c('--go')}"/><text x="${X(e)-12}" y="${Y(e)-12}" font-size="11" text-anchor="end" fill="${c('--ink')}">카페 (도착)</text>`;
+document.getElementById('m').innerHTML=g;
+const mins=Math.round(TIME/60);
+document.getElementById('t').textContent=mins+'분';document.getElementById('d').textContent=DIST+'m';
+document.getElementById('r').textContent=(LEFT-mins*2)+'분';
+document.getElementById('s').innerHTML=`<li>보행자도로를 따라 이동<span>22m</span></li>`+T.map(t=>`<li>${t[1]}<span>${t[2]}m</span></li>`).join('')+`<li><b>도착</b><span>합계 ${DIST}m</span></li>`;
+</script>
+</body></html>

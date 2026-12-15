@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAJ 추천 QR</title>
+<!-- 폰트·키컬러: ACC 전시 추천 웹앱(박대식/ACC전시추천설문_Index.html)과 같게 — Noto Sans KR, --acc #1f4fd1, --ink #151922 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --acc: #1f4fd1;
+    --accbg: #e7eeff;
+    --ink: #151922;
+    --muted: #5a6170;
+    --line: #d4d9e2;
+    --paper: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9ecf1; }
+  body { font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 210mm; height: 297mm; margin: 0 auto; background: var(--paper); position: relative; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; padding: 30mm 22mm 20mm; }
+  .band { position: absolute; left: 0; right: 0; top: 0; height: 9mm; background: var(--acc); }
+  .logo { width: 66mm; height: auto; display: block; margin-top: -10mm; }
+  .vp { margin-top: 6mm; text-align: center; font-weight: 900; font-size: 30pt; line-height: 1.38; letter-spacing: -.02em; word-break: keep-all; }
+  .vp .hl { color: var(--acc); }
+  .qrbox { margin-top: 12mm; padding: 8mm; border: 1.2mm solid var(--acc); border-radius: 8mm; background: #fff; }
+  #qr { width: 96mm; height: 96mm; }
+  #qr svg { width: 100%; height: 100%; display: block; }
+  .cta { margin-top: 11mm; display: inline-flex; align-items: center; gap: 3mm; background: var(--acc); color: #fff;
+    font-size: 17pt; font-weight: 700; padding: 4mm 10mm; border-radius: 99px; }
+  .sub { margin-top: 6mm; font-size: 12.5pt; color: var(--muted); text-align: center; line-height: 1.6; }
+  .foot { margin-top: auto; font-size: 9pt; color: var(--muted); text-align: center; }
+  @media print { html, body { background: #fff; } .sheet { margin: 0; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="band"></div>
+  <img class="logo" src="oaj-logo.png" alt="OUR ACC JOURNEY">
+  <h1 class="vp">후기 검색하느라 썼던 시간을,<br><span class="hl">나한테 맞는 ACC 전시</span>로<br>채워 드려요</h1>
+  <div class="qrbox"><div id="qr" role="img" aria-label="ACC 전시 추천 설문 QR 코드"></div></div>
+  <div class="cta">QR 찍고 내 전시 추천받기</div>
+  <p class="sub">누구와 · 관람 시간 · 관심 주제 · 유료 여부<br>질문 4개에 답하면 맞는 전시를 골라 드려요</p>
+  <p class="foot">ACC 국립아시아문화전당 · AI 데이터 서비스 4팀</p>
+</div>
+<script>
+  // QR 링크: ACC 전시 추천 웹앱 (Google Apps Script 배포 주소)
+  var URL_ = 'https://script.google.com/macros/s/AKfycbxOfJDg2Bqsbnnb0zlNJxplrzdTw4ooe4LduVvCXFETbj1B6h-Y_A3a6CiBaRwFLEid/exec';
+  var q = qrcode(0, 'M'); q.addData(URL_); q.make();
+  document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true })
+    .replace(/fill="black"/g, 'fill="#151922"');
+</script>
+</body>
+</html>

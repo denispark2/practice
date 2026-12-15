@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY — MVP v0</title>
+<!--
+  MVP v0 (박대식, 2026-12-02) — 팀 mvp/mvp.md 기준
+  흐름: 입력 → 전시 1~2개 추천 → 추천 직후 평가(기대돼요/보통이에요/별로예요) → 한 줄 저장
+  추천 계산: llm_local ACC전시추천설문_AppsScript.gs 1~2절 그대로 (시뮬레이션 md 3판 최종). 바꾼 곳은 120분 최대 2개(mvp "1~2개")
+  저장: 저장 도구 미정(mvp 8번) → v0은 이 브라우저 localStorage에만. 화면 아래 '기록 보기'에서 CSV 내려받기
+  좋은 점: blog-output.csv '좋은 점 한 문장 요약' (요약문만, 블로그 링크·아이디 없음)
+  체감 난이도: 임시 기준 (리서치 R3 미정)
+-->
+<style>
+:root{--navy:#14213d;--ink:#151922;--muted:#5a6170;--line:#d4d9e2;--bg:#eef1f5;--card:#fff;--accent:#2f6fde;--sel:#e6efff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,-apple-system,sans-serif}
+.app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--card);display:flex;flex-direction:column}
+header{background:var(--navy);color:#fff;padding:14px 18px;font-weight:700;letter-spacing:.04em;position:sticky;top:0;z-index:2}
+header small{display:block;font-weight:400;font-size:12px;opacity:.75;letter-spacing:0}
+main{padding:16px 18px 24px;flex:1}
+.q{margin:0 0 18px}
+.q h2{font-size:15px;margin:0 0 8px}
+.q h2 span{font-weight:400;color:var(--muted);font-size:13px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px;color:var(--ink)}
+.opt[aria-pressed=true]{background:var(--sel);border-color:var(--accent);color:var(--accent);font-weight:700}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+input[type=date]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-height:40px}
+.consent{background:#f6f8fb;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.consent label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.consent input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.consent p{margin:6px 0 0 28px;color:var(--muted);font-size:13px}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:14px;cursor:pointer;margin-top:8px}
+.btn.sub{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.err{color:#c0392b;font-size:13px;min-height:18px;margin:6px 0 0}
+.sum{font-size:13px;color:var(--muted);margin:0 0 12px}
+.ex{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.ex .pic{height:150px;background:#222 center/cover no-repeat;position:relative}
+.ex .no{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.ex .body{padding:12px 14px}
+.ex h3{margin:0;font-size:17px}
+.meta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.why{font-size:14px;background:#f2f6ff;border-radius:8px;padding:8px 10px;margin:0 0 8px}
+.lv{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:6px}
+.lv.상{background:#ffe1dd;color:#a3271a}.lv.중{background:#fff1cc;color:#7a5600}.lv.하{background:#ddf4e4;color:#1d6b38}
+.lvnote{font-size:12px;color:var(--muted)}
+.help{font-size:13px;background:#fff7e0;border-radius:8px;padding:6px 10px;margin:8px 0 0}
+.good{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.good li{display:flex;gap:6px;margin:4px 0}.good li::before{content:"👍";flex:none}
+.good-h{font-size:12px;color:var(--muted);margin:10px 0 0}
+.ex a{font-size:13px;color:var(--accent)}
+.fee{font-size:13px;white-space:pre-line;background:#f6f8fb;border-radius:10px;padding:8px 12px;margin:0 0 14px}
+.rate{border:2px solid var(--navy);border-radius:14px;padding:14px;margin:6px 0 14px}
+.rate h2{font-size:16px;margin:0 0 10px;text-align:center}
+.rbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font:inherit;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}
+.rbtn b{font-size:22px;line-height:1.2}
+.rbtn[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.saved{font-size:13px;text-align:center;color:var(--muted);margin:10px 0 0;min-height:18px}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+footer{padding:10px 18px 18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+footer details summary{cursor:pointer;min-height:28px}
+footer .row{display:flex;gap:8px;margin-top:8px}
+footer button{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header>OUR ACC JOURNEY<small>나에게 맞는 ACC 전시 추천 · 테스트 v0</small></header>
+
+<main>
+<!-- 1. 입력 페이지 -->
+<section id="inputView">
+  <div class="q"><h2>머물 시간</h2><div class="opts" data-key="minutes">
+    <button class="opt" data-v="60">1시간</button><button class="opt" data-v="120">2시간</button></div></div>
+  <div class="q"><h2>누구와 왔어요?</h2><div class="opts" data-key="companion">
+    <button class="opt" data-v="혼자">혼자</button><button class="opt" data-v="커플·친구">친구 · 커플</button><button class="opt" data-v="가족">가족</button></div></div>
+  <div class="q"><h2>관심사 <span>최대 2개 · 안 골라도 돼요</span></h2><div class="opts" data-key="topics" data-multi="2">
+    <button class="opt" data-v="명화·그림">명화 · 그림</button><button class="opt" data-v="체험">체험</button><button class="opt" data-v="미디어·사운드">미디어 · 사운드</button><button class="opt" data-v="역사·문화">역사 · 문화</button><button class="opt" data-v="포토존·인증">포토존 · 인증</button></div></div>
+  <div class="q"><h2>유료 전시도 괜찮아요?</h2><div class="opts" data-key="paid">
+    <button class="opt" data-v="괜찮음">괜찮음</button><button class="opt" data-v="무료만">무료만</button></div></div>
+  <div class="q"><h2>관람 날짜</h2><input type="date" id="date"></div>
+  <div class="q"><h2>사는 곳</h2><div class="opts" data-key="home">
+    <button class="opt" data-v="광주시민">광주시민</button><button class="opt" data-v="타지인">타지인</button></div></div>
+  <div class="consent"><label><input type="checkbox" id="consent"> <span>입력값 저장에 동의해요 (선택)</span></label>
+    <p>입력값과 평가는 통계에만 써요. 이름 · 연락처는 받지 않아요. 동의하지 않아도 추천은 받을 수 있어요.</p></div>
+  <p class="err" id="err"></p>
+  <p class="meta" id="dbState">전시 목록 불러오는 중이에요…</p>
+  <button class="btn" id="go">전시 추천 받기</button>
+</section>
+
+<!-- 2. 추천 결과 + 3. 평가 -->
+<section id="resultView" class="hidden">
+  <p class="sum" id="sum"></p>
+  <p class="meta" id="dbSaved"></p>
+  <div id="list"></div>
+  <p class="fee" id="fee"></p>
+  <div class="rate" id="rate">
+    <h2>이 추천, 어떠세요?</h2>
+    <div class="rbtns">
+      <button class="rbtn" data-r="기대돼요"><b>😀</b>기대돼요</button>
+      <button class="rbtn" data-r="보통이에요"><b>😐</b>보통이에요</button>
+      <button class="rbtn" data-r="별로예요"><b>🙁</b>별로예요</button>
+    </div>
+    <p class="saved" id="saved"></p>
+  </div>
+  <button class="btn sub" id="back">조건 다시 고르기</button>
+</section>
+</main>
+
+<footer>
+  <details id="log"><summary>기록 보기 (테스트용)</summary>
+    <p id="logCount"></p>
+    <div class="row"><button id="csv">CSV 내려받기</button><button id="clear">기록 지우기</button></div>
+    <p>이 기록은 이 브라우저에만 저장돼요 (저장 도구 미정, v0).</p>
+  </details>
+  <p>전시 정보 2026-11-25 ACC 공식 누리집 기준 · 소요 시간은 블로그 후기로 낸 추정 · 포스터 출처 ACC</p>
+</footer>
+</div>
+
+<script>
+// ───────────── 1. 전시 데이터 (ACC전시추천설문_AppsScript.gs 그대로) ─────────────
+var EXHIBITIONS = {
+  '인상파, 찬란한 순간들': { short: '인상파', building: '문화창조원', minutes: 60, paid: true,
+    start: '2026-09-23', end: '2027-02-21', reviews: 232, tags: { '명화·그림': 2, '체험': 1, '미디어·사운드': 1, '포토존·인증': 2 },
+    fee: '유료: 성인 13,000원 · 청소년·어린이 10,000원', hours: 'both', entry: 'minus60' },
+  '길 위의 노마드': { short: '노마드', building: '아시아문화박물관', minutes: 60, paid: false,
+    start: '2025-11-25', end: '2027-11-24', reviews: 121, tags: { '체험': 2, '미디어·사운드': 1, '역사·문화': 2, '포토존·인증': 2 },
+    fee: '무료', hours: 'both', entry: null },
+  '식객: 맛의 뒤편': { short: '식객', building: '어린이문화원', minutes: 45, paid: true,
+    start: '2026-09-17', end: '2026-12-13', reviews: 89, tags: { '체험': 1, '미디어·사운드': 1, '포토존·인증': 1 },
+    fee: '유료: 일반 10,000원 · 만 6세 이하 무료', hours: 'day', entry: '17:30' },
+  '몬순으로 열린 세계': { short: '몬순', building: '아시아문화박물관', minutes: 45, paid: false,
+    start: '2024-01-30', end: '2026-12-31', reviews: 73, tags: { '체험': 2, '역사·문화': 2 },
+    fee: '무료', hours: 'both', entry: null, closed: ['2026-11-30', '2026-12-09'] },
+  '2026 ACC 미래상: 김영은': { short: '김영은', building: '문화창조원', minutes: 60, paid: false,
+    start: '2026-09-03', end: '2027-02-14', reviews: 64, tags: { '미디어·사운드': 2 },
+    fee: '무료', hours: 'both', entry: null, note: '60분 순환 재생, 매시 정각 시작' },
+  '미틸라 회화': { short: '미틸라', building: '아시아문화박물관', minutes: 20, paid: false,
+    start: '2026-08-20', end: '2027-02-28', reviews: 30, tags: { '명화·그림': 1, '체험': 1, '역사·문화': 1 },
+    fee: '무료', hours: 'both', entry: null },
+  '사변적 공동체': { short: '사변적 공동체', building: '문화창조원', minutes: 40, paid: false,
+    start: '2026-11-19', end: '2026-11-29', reviews: 8, tags: { '체험': 1, '미디어·사운드': 1 },
+    fee: '무료', hours: 'both', entry: null }
+};
+// 빛의 숲·어린이체험관은 추천 대상에서 뺌 (시뮬레이션 0-1, spec 회의)
+
+var EX_ORDER = Object.keys(EXHIBITIONS);
+var RATIO = {
+  '아이 동반':     [31, 38, 35, 36, 20, 30, 50],
+  '데이트·커플':   [31, 23, 44, 20, 40, 23, 25],
+  '친구와':        [9, 7, 11, 4, 0, 6, 12],
+  '혼자':          [5, 2, 6, 5, 0, 3, 0],
+  '체험형':        [54, 72, 46, 57, 14, 46, 50],
+  '사진·포토존':   [40, 21, 12, 9, 3, 3, 0],
+  '몰입·미디어아트': [41, 45, 34, 28, 34, 23, 25],
+  '해설·도슨트':   [32, 6, 3, 6, 6, 0, 0],
+  '읽을거리·설명': [36, 23, 20, 10, 14, 20, 12],
+  '굿즈·쇼핑':     [40, 9, 35, 6, 6, 6, 0],
+  '명화·원화':     [55, 0, 17, 1, 18, 3, 0],
+  '역사·문명 교류': [14, 90, 7, 84, 21, 26, 0],
+  '현대미술·기술': [18, 21, 25, 16, 98, 46, 100],
+  '예약 필요':     [48, 6, 30, 5, 9, 6, 37],
+  '붐빔':          [11, 6, 2, 2, 3, 3, 0],
+  '쉬움·입문':     [21, 10, 17, 2, 4, 10, 25],
+  '어려움·난해':   [8, 4, 3, 1, 6, 0, 12],
+  '힐링·여유':     [24, 33, 11, 20, 14, 16, 12],
+  '재미·신기':     [37, 57, 41, 54, 15, 16, 50]
+};
+var COMPANION_WEIGHT = {
+  '가족': { '아이 동반': 2, '체험형': 2, '사진·포토존': 0.5, '재미·신기': 0.5, '어려움·난해': -1 },
+  '커플·친구': { '데이트·커플': 1.5, '친구와': 1, '사진·포토존': 1, '굿즈·쇼핑': 0.5, '명화·원화': 0.5,
+    '현대미술·기술': 0.5, '몰입·미디어아트': 0.5, '아이 동반': -0.5 },
+  '혼자': { '혼자': 1, '해설·도슨트': 0.5, '읽을거리·설명': 0.5, '명화·원화': 0.5, '현대미술·기술': 0.5,
+    '역사·문명 교류': 0.5, '힐링·여유': 0.5, '아이 동반': -0.5 }
+};
+var VISITOR_ADJ = { '쉬움·입문': 1, '명화·원화': 0.5, '붐빔': -1, '예약 필요': -0.5 };
+var TASTE_KEYS = ['명화·원화', '현대미술·기술', '몰입·미디어아트', '해설·도슨트', '읽을거리·설명', '역사·문명 교류', '굿즈·쇼핑'];
+var INTRO_ADD = { '재미·신기': 1, '체험형': 1, '쉬움·입문': 1, '어려움·난해': -2 };
+var SHRINK = 30, TAG_REP = 50, TAG_SUB = 20, NEW_BONUS = 20, END_BONUS = 20, PAID_BONUS = 10, WINDOW_DAYS = 28, MOVE_MIN = 10;
+var MAX_EXTRA = 1; // v0: 120분이어도 1등 + 1개 = 최대 2개 (mvp.md "1~2개"). 원래 설문 앱은 2 (최대 3개)
+
+// ───────────── 2. 추천 계산 (설문 앱 그대로) ─────────────
+function ratio_(name, key) { return (RATIO[key] ? RATIO[key][EX_ORDER.indexOf(name)] : 0) / 100; }
+function day_(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function diffDays_(a, b) { return Math.round((a - b) / 86400000); }
+function md_(s) { var p = s.split('-'); return (+p[1]) + '/' + (+p[2]); }
+
+var BLURB = {
+  'T:명화·그림': ['명화', '명화를 직접 볼 수 있어요'], '명화·원화': ['명화', '명화를 직접 볼 수 있어요', '명화·그림'],
+  'T:체험': ['체험', '직접 해 보는 체험형 전시예요'], '체험형': ['체험', '직접 해 보는 체험형 전시예요', '체험'],
+  'T:미디어·사운드': ['미디어', '영상·소리로 즐기는 미디어 전시예요'], '몰입·미디어아트': ['미디어', '몰입형 미디어아트가 있어요', '미디어·사운드'],
+  'T:역사·문화': ['역사', '아시아 역사·문화를 알 수 있어요'], '역사·문명 교류': ['역사', '아시아 역사·문화를 알 수 있어요', '역사·문화'],
+  'T:포토존·인증': ['사진', '사진 찍기 좋은 전시예요'], '사진·포토존': ['사진', '사진 찍기 좋은 전시예요', '포토존·인증'],
+  '아이 동반': ['아이', '아이와 함께 보기 좋아요'], '데이트·커플': ['커플', '커플에게 추천해요'],
+  '친구와': ['친구', '친구와 보기 좋아요'], '혼자': ['혼자', '혼자 보기 좋아요'],
+  '재미·신기': ['재미', '재밌다는 후기가 많아요'], '쉬움·입문': ['쉬움', '처음 봐도 어렵지 않아요'],
+  '해설·도슨트': ['해설', '해설이 잘 되어 있어요'], '읽을거리·설명': ['설명', '설명이 자세해요'],
+  '현대미술·기술': ['현대', '현대미술·기술을 다룬 전시예요', '미디어·사운드'], '힐링·여유': ['힐링', '여유롭게 둘러보기 좋아요'],
+  '굿즈·쇼핑': ['굿즈', '굿즈 구경도 쏠쏠해요']
+};
+var BLURB_SUB = { '명화·그림': '그림을 감상하기 좋아요', '체험': '체험 거리도 있어요', '미디어·사운드': '영상·소리 연출도 있어요',
+  '역사·문화': '역사·문화 이야기도 담겨 있어요', '포토존·인증': '사진 찍을 곳도 있어요' };
+function blurb_(parts) {
+  var seen = {}, out = [];
+  parts.sort(function (p, q) { return q.pts - p.pts; }).forEach(function (p) {
+    if (p.pts <= 0 || seen[p.group]) return;
+    if (out.length >= 3 || (out.length === 2 && p.pts < 25)) return;
+    seen[p.group] = 1; out.push(p.text);
+  });
+  return out.length ? out.join('. ') + '.' : '';
+}
+function companionMatch_(comp, name) {
+  if (comp === '가족') return ratio_(name, '아이 동반') >= 0.3;
+  if (comp === '커플·친구') return ratio_(name, '데이트·커플') + ratio_(name, '친구와') >= 0.3;
+  return true;
+}
+function recommend(a) {
+  var today = new Date(a.date.getFullYear(), a.date.getMonth(), a.date.getDate());
+  var topics = a.topics || [];
+  var intro = topics.length === 0;
+  var paidOk = intro ? false : a.paidOk;
+  var cands = EX_ORDER.filter(function (n) {
+    var x = EXHIBITIONS[n];
+    if (today > day_(x.end) || today < day_(x.start)) return false;
+    if (x.closed && today >= day_(x.closed[0]) && today <= day_(x.closed[1])) return false;
+    if (x.paid && !paidOk) return false;
+    return true;
+  });
+  if (!cands.length) return { route: [], totalMin: 0, scores: {}, reasons: {}, blurbs: {}, intro: intro };
+  var w = {}, k;
+  for (k in COMPANION_WEIGHT[a.companion]) w[k] = COMPANION_WEIGHT[a.companion][k];
+  if (intro) {
+    TASTE_KEYS.forEach(function (t) { delete w[t]; });
+    for (k in INTRO_ADD) w[k] = (w[k] || 0) + INTRO_ADD[k];
+  }
+  var raw = {}, sum = 0;
+  cands.forEach(function (n) {
+    var s = 0, kk;
+    for (kk in w) s += ratio_(n, kk) * w[kk];
+    for (kk in VISITOR_ADJ) s += ratio_(n, kk) * VISITOR_ADJ[kk];
+    raw[n] = s; sum += s;
+  });
+  var mean = sum / cands.length, shr = {}, mx = -Infinity;
+  cands.forEach(function (n) {
+    var r = EXHIBITIONS[n].reviews;
+    shr[n] = (r * raw[n] + SHRINK * mean) / (r + SHRINK);
+    if (shr[n] > mx) mx = shr[n];
+  });
+  var score = {}, match = {}, reasons = {}, flag = {}, blurbs = {};
+  cands.forEach(function (n) {
+    var x = EXHIBITIONS[n], s = shr[n] / mx * 100, m = 0, why = [];
+    var parts = [], r = x.reviews, kk, kp = {};
+    for (kk in w) kp[kk] = (kp[kk] || 0) + ratio_(n, kk) * w[kk];
+    for (kk in VISITOR_ADJ) kp[kk] = (kp[kk] || 0) + ratio_(n, kk) * VISITOR_ADJ[kk];
+    for (kk in kp) if (BLURB[kk] && (!BLURB[kk][2] || x.tags[BLURB[kk][2]])) parts.push({ group: BLURB[kk][0], text: BLURB[kk][1], pts: kp[kk] * r / (r + SHRINK) / mx * 100 });
+    topics.forEach(function (t) {
+      var g = x.tags[t] || 0;
+      if (g === 2) { s += TAG_REP; m += 2; why.push('관심 주제 ' + t + ' 대표 전시'); }
+      else if (g === 1) { s += TAG_SUB; m += 1; why.push('관심 주제 ' + t + ' 관련'); }
+      if (g && BLURB['T:' + t]) parts.push({ group: BLURB['T:' + t][0], text: g === 2 ? BLURB['T:' + t][1] : BLURB_SUB[t], pts: g === 2 ? TAG_REP : TAG_SUB });
+    });
+    if (companionMatch_(a.companion, n)) m += 1;
+    var isNew = diffDays_(today, day_(x.start)) < WINDOW_DAYS;
+    var ending = diffDays_(day_(x.end), today) < WINDOW_DAYS;
+    if (x.paid && paidOk) s += PAID_BONUS;
+    if (isNew) { s += NEW_BONUS; m += 1; flag[n] = 1; parts.push({ group: '새', text: '새로 열린 전시예요', pts: NEW_BONUS }); }
+    else if (ending) { s += END_BONUS; m += 1; flag[n] = 1; parts.push({ group: '종료', text: md_(x.end) + '에 끝나니 놓치지 마세요', pts: END_BONUS }); }
+    score[n] = s; match[n] = m; reasons[n] = why; blurbs[n] = blurb_(parts);
+  });
+  var first, pool;
+  var byScore = function (p, n) { return score[n] > score[p] ? n : p; };
+  if (intro) {
+    first = cands.reduce(byScore);
+    pool = cands.filter(function (n) {
+      if (n === first || !companionMatch_(a.companion, n)) return false;
+      var hasRep = Object.keys(EXHIBITIONS[n].tags).some(function (t) { return EXHIBITIONS[n].tags[t] === 2; });
+      return hasRep || flag[n];
+    });
+  } else {
+    var tagged = cands.filter(function (n) { return topics.some(function (t) { return EXHIBITIONS[n].tags[t]; }); });
+    if (!tagged.length) return { route: [], totalMin: 0, scores: score, reasons: reasons, blurbs: blurbs, intro: intro };
+    first = tagged.reduce(byScore);
+    pool = cands.filter(function (n) { return n !== first && match[n] >= 2; });
+  }
+  var best = { total: score[first], seq: [first] };
+  if (+a.minutes === 120) {
+    combos_(pool, MAX_EXTRA).forEach(function (c) {
+      if (!c.length) return;
+      var seq = order_([first].concat(c));
+      if (routeMin_(seq) > 120) return;
+      var tot = seq.reduce(function (t, n) { return t + score[n]; }, 0);
+      if (tot > best.total) best = { total: tot, seq: seq };
+    });
+  }
+  return { route: best.seq, totalMin: routeMin_(best.seq), scores: score, reasons: reasons, blurbs: blurbs, intro: intro };
+}
+function combos_(arr, maxK) {
+  var out = [[]];
+  arr.forEach(function (x) { out.slice().forEach(function (c) { if (c.length < maxK) out.push(c.concat([x])); }); });
+  return out;
+}
+function order_(seq) {
+  var b = EXHIBITIONS[seq[0]].building;
+  var same = seq.slice(1).filter(function (n) { return EXHIBITIONS[n].building === b; });
+  var other = seq.slice(1).filter(function (n) { return EXHIBITIONS[n].building !== b; });
+  other.sort(function (p, q) { return EXHIBITIONS[p].building < EXHIBITIONS[q].building ? -1 : 1; });
+  return [seq[0]].concat(same, other);
+}
+function routeMin_(seq) {
+  var t = 0;
+  seq.forEach(function (n, i) {
+    t += EXHIBITIONS[n].minutes;
+    if (i && EXHIBITIONS[n].building !== EXHIBITIONS[seq[i - 1]].building) t += MOVE_MIN;
+  });
+  return t;
+}
+var ADULT_FEE = { '인상파, 찬란한 순간들': 13000, '식객: 맛의 뒤편': 10000 };
+var COMBO = { a: '인상파, 찬란한 순간들', b: '식객: 맛의 뒤편', price: 15000 };
+function won_(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+function feeText_(route, d) {
+  var sum = 0;
+  route.forEach(function (n) { sum += ADULT_FEE[n] || 0; });
+  var txt = '1인 관람료(성인): ' + (sum ? won_(sum) : '무료');
+  if (route.indexOf(COMBO.a) >= 0 && route.indexOf(COMBO.b) >= 0 && d <= new Date(2026, 11, 13, 23, 59)) {
+    txt += '\n→ 통합관람권 ' + won_(COMBO.price) + ' (따로 사면 ' + won_(sum) + '), 어린이문화원 식객 매표소에서 구매';
+  }
+  return txt;
+}
+function hoursText_(name, d) {
+  var x = EXHIBITIONS[name], wd = d.getDay();
+  if (wd === 1 || (d.getMonth() === 0 && d.getDate() === 1)) return '이날은 휴관일이에요';
+  var late = x.hours === 'both' && (wd === 3 || wd === 6);
+  var close = late ? '20:00' : '18:00';
+  var entry = x.entry === 'minus60' ? (late ? '19:00' : '17:00') : x.entry;
+  return '10:00~' + close + (entry ? ' (입장 마감 ' + entry + ')' : '') + (x.note ? ' · ' + x.note : '');
+}
+
+// ───────────── 3. 화면용 데이터 ─────────────
+var POSTER = '';  // 포스터는 같은 폴더(박대식/mvp/)에 있음
+var ACC = 'https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=';
+var VIEW = {
+  '인상파, 찬란한 순간들': { title: '인상파, 찬란한 순간들', img: 'impressionism_card.jpg', url: ACC + 'EM_0000009913', level: '하' },
+  '길 위의 노마드': { title: '길 위의 노마드', img: 'nomad_card.jpg', url: ACC + 'EM_0000009132', level: '하' },
+  '식객: 맛의 뒤편': { title: '식객: 맛의 뒤편', img: 'sikgaek_card.jpg', url: ACC + 'EM_0000009927', level: '하' },
+  '몬순으로 열린 세계': { title: '몬순으로 열린 세계', img: 'monsoon_card.jpg', url: ACC + 'EM_0000007015', level: '하' },
+  '2026 ACC 미래상: 김영은': { title: '김영은 《이동하는 소리》', img: 'kimyoungeun_card.jpg', url: ACC + 'EM_0000009929', level: '상',
+    help: '어렵게 느끼는 후기가 있어요. 리플렛을 먼저 읽고, 매시 정각에 맞춰 들어가면 처음부터 들을 수 있어요.' },
+  '미틸라 회화': { title: '미틸라 회화', img: 'mithila_card.jpg', url: ACC + 'EM_0000009948', level: '하' },
+  '사변적 공동체': { title: '사변적 공동체', img: 'speculative_card.jpg', url: ACC + 'EM_0000010284', level: '중' }
+};
+// 좋은 점: blog-output.csv '좋은 점 한 문장 요약' (전시별 최대 10개, 3개 랜덤 표시)
+var GOOD = {
+  '인상파, 찬란한 순간들': ['원화의 색감·붓터치가 사진과 완전히 달랐고 엽서 스탬프 코너가 재미있었음', '미술책 속 작품을 원화로 만나 반가웠고 미디어 전시실 연출과 체험이 마음에 듦', '모네·고흐 등 실제 작품을 광주에서 볼 수 있어 감동', '원화의 붓터치를 직접 볼 수 있어 인상 깊었고 아이는 미디어 전시를 좋아함', '거장들의 진품을 만날 수 있는 정말 힐링되는 전시', '원화의 붓 흔적과 물감 색을 자세히 보고 미디어아트·포토존 체험도 가능', '모네·고흐 원화의 색감·질감, QR 작품 설명, 모네의 정원 포토존이 감동적', '가까이선 거친 붓터치가 멀리선 풍경이 되는 모습이 인상적, 한 시대를 여행한 느낌'],
+  '길 위의 노마드': ['영상미와 몰입감이 좋고 현지 유물이 정교하며 복식·악기 등 체험이 다양했다', '입구 원형 미디어아트와 게르 미디어아트가 압권이고 만지고 입어보는 체험이 좋았다', '인트로가 ACC 전시 중 가장 재미있고 체험거리가 많아 입체적인 인문여행 같았다', '미디어아트가 멋지고 아이가 직접 만지고 복식을 입어볼 수 있어 좋았다', '해외여행 온 듯한 공간과 많은 체험요소·포토존으로 생생하게 즐길 수 있었다', '만지고 체험할 요소가 많고 누워서 영상을 보는 휴식 공간이 가장 좋았다', '이미지·실물 전시라 어렵지 않고 옷 입어보기 체험이 재밌으며 한적해 힐링됐다', '도자기·수자니·카펫이 정교하고 설명이 깊이 있으며 포토존이 예뻤다', '보고 듣고 만지며 유목민의 삶에 초대받은 듯한 감각적인 역사여행이었다', '전시 품목이 기대 이상으로 다양하고 퀄리티가 좋으며 전통 복장 체험이 인상 깊었다'],
+  '식객: 맛의 뒤편': ['음식 뒤의 사람·노동·추억과 삶을 함께 들여다본다는 점에서 의미 있음', '미디어아트 체험형 작품이 너무 좋았음', '음식 뒤 사람과 삶의 이야기에 직접 참여하는 체험이 있어 아이들도 재미있게 봄', '벽면 가득한 만화·원고와 음식을 매개로 한 삶 이야기가 따뜻했고 굿즈가 다양함', '가마솥·염전 등 실물을 보며 아이와 음식 이야기를 나누기 좋았음', '대형 만화 구간과 지무비 협업 영상이 좋고 만져보는 체험이 많음', '만화를 몰라도 이야기가 자연스럽게 들어오고 허영만 작가의 방이 인상적', '음식이 사람과 기억을 잇는 힘을 생각해볼 수 있었던 전시였음', '식객을 새로운 방식으로 풀어 볼거리가 다양하고 체험도 가능', '지무비 영상, 허영만 작업실, 미래의 식탁 체험이 좋았음'],
+  '몬순으로 열린 세계': ['불교 이미지가 좋았고 이미지와 실물로 구성돼 전시 장벽이 낮았다', '그림자극·라탄 등 이국적 문화를 볼 수 있는 아시아 이해를 높이는 좋은 전시였다', '바다 위 실크로드 설명과 VR·헤드폰 체험이 흥미로웠다', '향신료 향 맡기, 선박 모형, 직물 만져보기 등이 흥미로웠다', '배를 타고 항해를 떠나는 듯한 기분이 들었다', '바다·항구·시장을 체험하는 몰입형 공간이 인상 깊었다', '체스 세트·조각상 등 전시품이 힙하고 인상적이어서 재밌게 봤다', '누산타라 컬렉션 금속공예·의복이 이색적이고 해상 실크로드의 역동성을 느꼈다', '월 텍스트가 문학적이고 향신료 체험 등 신경 쓴 좋은 퀄리티의 전시였다', '기대 이상으로 알차고 즐거운 시간을 보냄'],
+  '2026 ACC 미래상: 김영은': ['스피커 사이를 걸으며 소리가 이동하고 위치마다 다르게 들리는 경험이 인상적', '소리로 아시아의 이동과 이주를 경험하는 생각보다 색다른 전시', '115.4채널로 아시아 이동·이주의 소리를 담아 미래에 남길 최고의 선물 같음', '청각 경험과 청취를 중심으로 해 기존 전시와 다른 느낌을 받음', '이동할수록 음성이 다르게 들려 신기했고 옛 시 읽기와 영상물 주제가 흥미로움', '공간 곳곳의 소리를 찾아 들으며 경험하는 방식이 몰입감 있고 재미있었음', '공간감과 스피커 활용이 충격적으로 좋았고 무료라 더 놀라움', '자리에 앉아 소리가 이동하는 방향을 느끼며 집중하는 시간', '115개 스피커와 대형 스크린 사운드 설치에 압도되고 콜라보 굿즈가 좋음', '천장의 많은 스피커로 웅장한 몰입형 사운드를 느낌'],
+  '미틸라 회화': ['여럿이 함께 색칠하는 체험으로 아이가 작품에 관심을 갖고 AR 체험에도 응용함', '여성들의 삶과 전통이 담긴 작품이 아름답고 따뜻하며 인형이 귀여움', '풍요·축복의 이야기와 여성들의 생계를 책임져 온 전통 회화라는 점이 인상 깊음', '알록달록한 그림에 삶과 문화가 담겨 마음과 삶을 잇는 느낌이었고 인형이 마음에 듦', '선명한 색감으로 아기에게 색과 형태를 보여주기 좋고 정적이라 편안히 관람함', '미틸라 공방의 여성 교육·경제활동 지원과 상징·문양, 사회적 메시지가 인상적', '날것의 매력이 있는 그림과 태블릿 색칠 체험에 만족함', '그림 속 이야기와 색을 설명과 함께 읽는 재미와 색칠 체험이 좋음', '테마별로 작은 공간에 알차게 구성되고 AI 채색 체험 결과가 예쁨'],
+  '사변적 공동체': ['작가 설명과 함께 미완성 작품을 보며 작품이 작가를 닮은 듯해 매력적이었음']
+};
+
+// ───────────── 4. 화면 동작 ─────────────
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function pick3(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a.slice(0, 3); }
+function kstToday() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+
+var state = { minutes: null, companion: null, topics: [], paid: null, home: null };
+document.querySelectorAll('.opts').forEach(function (g) {
+  var key = g.dataset.key, multi = +g.dataset.multi || 0;
+  g.querySelectorAll('.opt').forEach(function (b) {
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      var v = b.dataset.v;
+      if (multi) {
+        var i = state.topics.indexOf(v);
+        if (i >= 0) state.topics.splice(i, 1); else if (state.topics.length < multi) state.topics.push(v);
+        g.querySelectorAll('.opt').forEach(function (x) {
+          var on = state.topics.indexOf(x.dataset.v) >= 0;
+          x.setAttribute('aria-pressed', on); x.disabled = !on && state.topics.length >= multi;
+        });
+      } else {
+        state[key] = v;
+        g.querySelectorAll('.opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      }
+      $('err').textContent = '';
+    });
+  });
+});
+$('date').value = $('date').min = kstToday();
+
+var current = null; // 지금 보는 추천 (평가 저장용)
+
+// ───────────── 3-1. Supabase (2026-12-14 DB화) ─────────────
+// 공개용 키만 씀 (브라우저에 있어도 되는 키). 비밀 키는 여기 없음.
+// exhibitions 표: 누구나 읽기 → 날짜·휴실·관람 시간·장소를 표 값으로 덮어씀 (못 불러오면 위 값 그대로)
+// visitor_records 표: 누구나 추가만 → 「전시 추천 받기」 한 번에 한 줄 (저장 동의한 경우만). 이름·연락처 없음
+var SUPABASE_URL = 'https://ertiywnkfvxcmhplcjdg.supabase.co';
+var PUBLIC_KEY = 'sb_publishable_6YjUGoGhRPVmPfnsIFDQKQ_YXnnorYe';
+var PLACE = {};
+$('go').disabled = true;
+fetch(SUPABASE_URL + '/rest/v1/exhibitions?select=*', { headers: { apikey: PUBLIC_KEY } })
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function (list) {
+    var n = 0;
+    list.forEach(function (t) {
+      var x = EXHIBITIONS[t['전시 키']];
+      if (!x) return;
+      n++;
+      x.start = t['시작일']; x.end = t['종료일'];
+      x.closed = t['휴실 시작일'] && t['휴실 종료일'] ? [t['휴실 시작일'], t['휴실 종료일']] : null;
+      if (t['관람 시간(분)'] > 0) x.minutes = t['관람 시간(분)'];
+      PLACE[t['전시 키']] = t['장소'];
+    });
+    $('dbState').textContent = 'Supabase exhibitions 표에서 전시 ' + n + '개 불러옴';
+  })
+  .catch(function () { $('dbState').textContent = '전시 목록을 못 불러와서 저장된 기본값으로 추천해요'; })
+  .then(function () { $('go').disabled = false; });
+
+function saveToDb(res) {
+  if (!$('consent').checked) { $('dbSaved').textContent = ''; return; }
+  var body = {
+    '응답 번호': current.id,
+    '동행': state.companion,
+    '관람 시간': +state.minutes,
+    '관심 주제': state.topics.join(',') || null,
+    '유료 전시': state.paid,
+    '기준일': current.date,
+    '추천 전시 1': res.route[0] || null,
+    '추천 전시 2': res.route[1] || null,
+    '추천 전시 3': res.route[2] || null,
+    '총 시간(분)': res.route.length ? res.totalMin : null
+  };
+  $('dbSaved').textContent = '기록 저장 중…';
+  fetch(SUPABASE_URL + '/rest/v1/visitor_records', {
+    method: 'POST',
+    headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(body)
+  }).then(function (r) {
+    $('dbSaved').textContent = r.ok ? '이 추천 기록이 저장됐어요 (이름·연락처 없음)' : '기록 저장 실패 (' + r.status + ')';
+  }).catch(function () { $('dbSaved').textContent = '기록 저장 실패 (인터넷 연결 확인)'; });
+}
+$('go').addEventListener('click', function () {
+  var miss = [];
+  if (!state.minutes) miss.push('머물 시간');
+  if (!state.companion) miss.push('누구와');
+  if (!state.paid) miss.push('유료 전시');
+  if (!state.home) miss.push('사는 곳');
+  if (!$('date').value) miss.push('날짜');
+  if (miss.length) { $('err').textContent = miss.join(', ') + '을(를) 골라 주세요'; return; }
+  var ds = $('date').value, d = day_(ds);
+  var res = recommend({ companion: state.companion, minutes: +state.minutes, topics: state.topics.slice(), paidOk: state.paid !== '무료만', date: d });
+  current = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    time: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }),
+    minutes: state.minutes + '분', companion: state.companion, topics: state.topics.join(' / ') || '안 고름',
+    paid: state.paid, date: ds, home: state.home,
+    route: res.route.map(function (n) { return EXHIBITIONS[n].short; }).join(' / ') || '추천 없음',
+    consent: $('consent').checked, rating: ''
+  };
+  render(res, d);
+  saveToDb(res);
+});
+
+function render(res, d) {
+  var wd = '일월화수목금토'[d.getDay()];
+  $('sum').textContent = md_($('date').value) + ' (' + wd + ') · ' + current.minutes + ' · ' + current.companion + ' · 관심사 ' + current.topics + ' · ' + current.paid +
+    (res.intro ? ' — 관심사를 안 골라서 처음 보기 쉬운 무료 전시로 골랐어요' : '');
+  if (!res.route.length) {
+    $('list').innerHTML = '<div class="empty">조건에 맞는 전시가 없어요.<br>관심사나 유료 여부를 바꿔 보세요.</div>';
+    $('fee').classList.add('hidden'); $('rate').classList.add('hidden');
+  } else {
+    $('list').innerHTML = res.route.map(function (n, i) {
+      var x = EXHIBITIONS[n], v = VIEW[n];
+      return '<article class="ex"><div class="pic" style="background-image:url(\'' + POSTER + v.img + '\')"><span class="no">추천 ' + (i + 1) + '</span></div>' +
+        '<div class="body"><h3>' + esc(v.title) + '</h3>' +
+        '<p class="meta">' + esc(PLACE[n] || x.building) + ' · 약 ' + x.minutes + '분 (추정) · ' + esc(x.fee) + '<br>' + esc(hoursText_(n, d)) + '</p>' +
+        (res.blurbs[n] ? '<p class="why">' + esc(res.blurbs[n]) + '</p>' : '') +
+        '<span class="lv ' + v.level + '">체감 난이도 ' + v.level + '</span><span class="lvnote">임시 기준</span>' +
+        (v.help ? '<p class="help">💡 ' + esc(v.help) + '</p>' : '') +
+        '<p class="good-h">관람 후기 한 줄 요약</p><ul class="good">' + pick3(GOOD[n] || []).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
+        '<p><a href="' + v.url + '" target="_blank" rel="noopener">ACC 공식 전시 안내 →</a></p></div></article>';
+    }).join('');
+    $('fee').textContent = (res.route.length > 1 ? '두 전시 합쳐 약 ' + res.totalMin + '분 (건물 이동 포함, 추정)\n' : '') + feeText_(res.route, d);
+    $('fee').classList.remove('hidden'); $('rate').classList.remove('hidden');
+  }
+  document.querySelectorAll('.rbtn').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  $('saved').textContent = '';
+  $('inputView').classList.add('hidden'); $('resultView').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+// ───────────── 5. 평가 + 저장 (localStorage, 동의한 경우만) ─────────────
+var KEY = 'oaj_mvp_v0_rows';
+var COLS = [['time', '시각'], ['minutes', '머물 시간'], ['companion', '누구와'], ['topics', '관심사'], ['paid', '유료 여부'], ['date', '날짜'], ['home', '광주시민/타지인'], ['route', '추천된 전시'], ['rating', '평가']];
+function rows() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+function saveRow(r) {
+  var all = rows(), i = all.findIndex(function (x) { return x.id === r.id; });
+  var row = { id: r.id }; COLS.forEach(function (c) { row[c[0]] = r[c[0]]; });
+  if (i >= 0) all[i] = row; else all.push(row);
+  localStorage.setItem(KEY, JSON.stringify(all));
+}
+document.querySelectorAll('.rbtn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!current) return;
+    current.rating = b.dataset.r;
+    document.querySelectorAll('.rbtn').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    if (current.consent) {
+      try { saveRow(current); $('saved').textContent = '고마워요! 평가가 저장됐어요.'; }
+      catch (e) { $('saved').textContent = '저장에 실패했어요 (브라우저 저장소를 쓸 수 없음).'; }
+    } else {
+      $('saved').textContent = '고마워요! (저장에 동의하지 않아 기록은 남기지 않았어요)';
+    }
+    logCount();
+  });
+});
+$('back').addEventListener('click', function () {
+  $('resultView').classList.add('hidden'); $('inputView').classList.remove('hidden'); window.scrollTo(0, 0);
+});
+
+function logCount() { $('logCount').textContent = '저장된 기록: ' + rows().length + '줄'; }
+$('log').addEventListener('toggle', logCount);
+$('csv').addEventListener('click', function () {
+  var q = function (s) { s = String(s == null ? '' : s); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  var lines = [COLS.map(function (c) { return q(c[1]); }).join(',')].concat(rows().map(function (r) { return COLS.map(function (c) { return q(r[c[0]]); }).join(','); }));
+  var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mvp_v0_기록_' + kstToday() + '.csv'; a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+});
+$('clear').addEventListener('click', function () {
+  if (confirm('이 브라우저에 저장된 기록을 모두 지울까요?')) { localStorage.removeItem(KEY); logCount(); }
+});
+</script>
+</body>
+</html>

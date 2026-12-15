@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAJ 포지셔닝 맵</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f5f2; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --ink-3: #8a8984;
+    --line: #e4e3df; --grid: #eeede9; --quad: #fff1ea;
+    --s-ours: #eb6834; --s-direct: #2a78d6; --s-indirect: #1baf7a;
+    --warn-bg: #fdf3dc; --warn-ink: #6b4a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #121211; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #8f8e86;
+      --line: #33322f; --grid: #262624; --quad: #2b1f19;
+      --s-ours: #d95926; --s-direct: #3987e5; --s-indirect: #199e70;
+      --warn-bg: #2e2612; --warn-ink: #f0d58f;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #8f8e86;
+    --line: #33322f; --grid: #262624; --quad: #2b1f19;
+    --s-ours: #d95926; --s-direct: #3987e5; --s-indirect: #199e70;
+    --warn-bg: #2e2612; --warn-ink: #f0d58f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; line-height: 1.55; }
+  main { max-width: 960px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+  .meta { color: var(--ink-2); font-size: 13px; margin: 0 0 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0 0 6px; }
+  .thesis { display: grid; gap: 6px; }
+  .thesis .k { font-size: 12px; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; }
+  .thesis .big { font-size: 20px; font-weight: 800; line-height: 1.45; text-wrap: balance; }
+  .thesis .big em { font-style: normal; color: var(--s-ours); }
+  .thesis .small { font-size: 13.5px; color: var(--ink-2); }
+  .axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 6px 0 10px; }
+  .axis { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--ink-2); min-width: 0; }
+  .axis b { display: block; color: var(--ink); font-size: 14px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin: 4px 0 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend svg { flex-shrink: 0; width: auto; }
+  .chart-wrap { position: relative; }
+  #chart { width: 100%; height: auto; display: block; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12.5px;
+    padding: 6px 9px; border-radius: 8px; max-width: 260px; opacity: 0; transition: opacity .12s; z-index: 2; }
+  .detail { border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--ink-3); margin-top: 8px; min-height: 64px; }
+  .detail.on { border-style: solid; color: var(--ink); background: var(--bg); }
+  .detail-head { font-size: 15px; margin-bottom: 2px; }
+  .detail-meta { font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+  .note { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tbody tr { cursor: pointer; }
+  tbody tr.on { background: var(--bg); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 6px; }
+  .table-scroll { overflow-x: auto; }
+  ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+  li { margin-bottom: 4px; }
+  li b { color: var(--ink); }
+  .src { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+  g.pt:focus-visible .sel-ring { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>OUR ACC JOURNEY 포지셔닝 맵</h1>
+  <p class="meta">팀 4 · 정리 신희연 (Claude 보조) · 2026-12-01 · 축: X 나에게 맞춤, Y 흩어진 후기를 전시별로 모아 정리 (2026-12-01 신희연) · 점 위치는 판단값 <b>(상상)</b>, 실측 아님</p>
+
+  <section class="card thesis">
+    <div class="k">한 문장 포지셔닝</div>
+    <div class="big">흩어진 후기를 <em>전시별로 모아</em>, 지금 <em>나에게 맞는</em> 전시만 골라 주는 건 우리뿐이다.</div>
+    <div class="small">네이버 플레이스·예매 사이트는 후기를 모아 주지만 장소 단위이거나 모두에게 같고, ChatGPT는 맞춰 답하지만 어떤 후기를 봤는지 근거를 대지 않는다.</div>
+  </section>
+
+  <section class="card">
+    <h2>두 축</h2>
+    <div class="axes">
+      <div class="axis"><b>X축 · 나에게 맞춰 주나</b>모두에게 같은 안내 → 누구와 · 머물 시간 · 유료 여부 · 관람 방식에 맞춘 추천</div>
+      <div class="axis"><b>Y축 · 흩어진 후기를 모아 정리해 주나</b>낱개 후기를 직접 찾아 읽음 → 전시별로 모아 요약해 줌</div>
+    </div>
+    <div class="legend">
+      <span><svg width="14" height="14"><polygon points="7,1 8.8,5.2 13.4,5.4 9.8,8.3 11,12.8 7,10.3 3,12.8 4.2,8.3 0.6,5.4 5.2,5.2" fill="var(--s-ours)"/></svg>우리 서비스</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--s-direct)"/></svg>직접 경쟁 (전시를 골라 주거나 안내)</span>
+      <span><svg width="12" height="12"><rect x="1.5" y="1.5" width="9" height="9" transform="rotate(45 6 6)" fill="var(--s-indirect)"/></svg>간접 경쟁 (ACC에서 볼 것을 알아볼 때 씀)</span>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chart" viewBox="0 0 720 560" role="img" aria-label="X 나에게 맞춤, Y 후기를 전시별로 모아 정리 포지셔닝 맵"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite">점(★ ● ◆)이나 아래 표의 줄을 누르면 그 자리에 놓은 근거가 여기에 나와요.</div>
+    <div class="note">후기를 모아 주는 경쟁도 있다. 예매 사이트 관람후기와 네이버 플레이스 AI 브리핑은 왼쪽 위에 있지만, 유료 전시만 있거나 장소(ACC 전체) 단위이고 모두에게 같은 내용이다. 네이버·카카오 지도 AI는 맞춰 주지만 장소 단위라 가운데에 머문다. 후기를 전시별로 모아 나에게 맞게 골라 주는 오른쪽 위에는 우리만 있다.</div>
+  </section>
+
+  <section class="card">
+    <h2>왜 이 두 축인가</h2>
+    <ul>
+      <li><b>X축은 취향보다 상황과 관람 방식이다.</b> 취향은 사람마다 다 다르고 끝이 없어 선택지로 다 담을 수 없다. 누구와·머물 시간·유료 여부는 누구에게나 있고 답이 몇 개로 정해져 있다. 관람 방식(가볍게 둘러보기 / 설명 들으며 천천히 / 어려워도 새로운 것)은 블로그 후기의 가장 큰 불만 "어렵다" 29문장을 막는다 (<code>박대식/ACC전시추천수요_블로그근거.md</code> 1-2).</li>
+      <li><b>Y축은 README 사용자 문제 그대로다.</b> "다녀간 사람들의 후기에 답이 있지만 너무 많고 흩어져 있어, 직접 뒤지다 지치거나 기대와 다른 전시를 보게 된다." ACC 플레이스 블로그 후기만 10,495개다 (<code>readme.md</code> 근거 3).</li>
+      <li><b>네이버와 ChatGPT가 함께 내려간다.</b> 네이버·SNS는 후기가 있지만 하나씩 열어 읽어야 한다. ChatGPT는 말로 정리해 주지만 어떤 후기를 몇 개 봤는지 대지 않았다 (<code>조민식/bm/chatgpt-test.md</code>).</li>
+      <li><b>'가 보기 전에 실제 모습을 알 수 있나'를 쓰지 않은 이유.</b> 검색·SNS도 실제 모습을 보여 줘서 위쪽에 경쟁자가 몰린다. '후기를 모아 정리'는 경쟁 중 아무도 하지 않는다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>점 위치와 근거</h2>
+    <div class="table-scroll"><table id="table"></table></div>
+    <p class="src">대상·분류: <code>market/competitors.md</code> (정선아 기준 취합). 맵에서 뺀 것: 대체재 5개, 서비스가 아닌 방법(지인 추천·현장 안내·정보 없이 둘러보기), 기능을 확인 못 한 것(인스타그램 큐레이션 계정·큐피커). ACC 홈페이지·길라잡이 앱·도슨트는 한 점으로 묶었다. 후기를 모아 주는 경쟁(예매 사이트 관람후기, 네이버 플레이스 AI 브리핑·키워드 리뷰, 네이버·카카오 지도 AI 추천)은 2026-12-01 추가했다. 출처: <a href="https://www.navercorp.com/media/pressReleasesDetail?seq=34423">네이버 보도자료</a>, <a href="https://nol.yanolja.com/ticket/products/26011839">NOL 티켓 인상파전</a>, <a href="https://www.ceoscoredaily.com/page/view/2026091709574119149">CEO스코어데일리</a>, <a href="https://www.kakaocorp.com/page/detail/11619">카카오 보도자료</a>. 점 위치는 2026-12-01 새 축 기준 판단값 (상상). 기능 출처 번호(①~㊼): <code>박대식/전시추천서비스조사.md</code>.</p>
+  </section>
+
+  <section class="card">
+    <h2>남은 논의</h2>
+    <ul>
+      <li><b>관람 방식 문항은 아직 없다 (미정).</b> X축의 '관람 방식'은 블로그 데이터 기반 문항 수정안이다. 지금 웹앱 문항은 누구와·관람 시간·관심 주제·유료 여부다. 문항을 바꿀지는 팀이 정하고, README 입력 표와 웹앱을 함께 고친다.</li>
+      <li><b>후기를 모아 주는 경쟁의 실제 화면 확인.</b> 네이버 플레이스 AI 브리핑 대상은 음식점·카페 등 일부 업종으로 안내되어 ACC 페이지 적용 여부는 확인 못 함. 예매 사이트 관람후기는 유료 전시만 해당하고 광주 인상파전은 리뷰 0건이었다. ACC 페이지·상품 페이지를 직접 열어 보고 위치를 다시 맞춘다.</li>
+      <li><b>구글 지도 리뷰 요약은 뺐다.</b> Gemini 리뷰 요약이 있지만 한국 지도 앱 제공 여부를 확인하지 못했다.</li>
+      <li><b>'전시별 정리'가 화면에 보여야 성립한다.</b> 추천 결과마다 후기 몇 건 기준인지, 좋은 점 요약, 체감 난이도, 원문 링크가 보여야 한다 (README 출력 ①).</li>
+      <li><b>README와 단어가 다르다 (미정).</b> README 결정 문장은 "내 취향·동행에 맞는", 차별점은 "취향 기반으로 전시를 추천한다"이다.</li>
+      <li><b>우리 점(8.8, 8.8)은 목표값이다.</b> 베타 설문 "추천 결과가 내 기대에 잘 맞았나요" 4~5점 비율로 뒷받침한다 (<code>신희연/project/review-questions.md</code>).</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const T = { ours: '우리 서비스', direct: '직접 경쟁', indirect: '간접 경쟁' };
+// x: 나에게 맞춤 0(모두에게 같은 안내) ~ 10(누구와·머물 시간·유료 여부·관람 방식에 맞춤)
+// y: 후기 정리 0(낱개 후기를 직접 찾아 읽음 / 후기 없음) ~ 10(전시별로 모아 요약)
+// lab: [dx, dy, text-anchor]
+const P = [
+  { n: '우리 (OUR ACC JOURNEY)', t: 'ours', acc: true, x: 8.8, y: 8.8, lab: [8, -16, 'end'],
+    why: '전시별로 후기를 모아 좋은 점 3개·체감 난이도로 정리하고, 누구와·시간·유료 여부에 맞는 전시 1~2개와 원문 링크를 준다. 위치는 목표값', src: 'README 출력 ①' },
+  { n: '예매 사이트 관람후기 (NOL 티켓 등)', t: 'indirect', acc: true, x: 0.8, y: 6.0, lab: [10, 4, 'start'],
+    why: '전시 상품마다 관람후기·평점이 모인다(전시 단위). 다만 유료 전시만 있고, 모두에게 같은 목록이다. 광주 인상파전 NOL 페이지는 리뷰 0건(2026-12-01 검색 기준)', src: 'NOL 티켓 상품 페이지' },
+  { n: '네이버 플레이스 AI 브리핑·키워드 리뷰', t: 'indirect', acc: true, x: 1.6, y: 5.4, lab: [10, 4, 'start'],
+    why: '최신 리뷰를 AI가 요약하고 키워드 리뷰("이런 점이 좋았어요")로 모아 보여 준다. 다만 장소(ACC 전체) 단위이고 전시별이 아니며, AI 브리핑 대상은 음식점·카페 등 일부 업종이라 ACC 적용은 확인 못 함', src: '네이버 보도자료·스마트플레이스 도움말' },
+  { n: '네이버·카카오 지도 AI 추천', t: 'indirect', acc: true, x: 6.2, y: 4.4, lab: [10, 4, 'start'],
+    why: '조건을 문장으로 넣으면 장소를 추천하고 추천 이유를 답한다(네이버 플레이스 에이전트, 카카오맵 AI 추천). 리뷰를 바탕으로 하지만 장소 단위이고, ACC 안의 전시를 골라 주지는 않음', src: 'CEO스코어데일리 2026-09-17 · 카카오 보도자료' },
+  { n: '네이버 블로그 검색', t: 'indirect', acc: true, x: 1.4, y: 3.0, lab: [10, 4, 'start'],
+    why: '후기는 가장 많지만(ACC 플레이스 블로그 10,495개) 하나씩 열어 읽어야 한다', src: 'README 근거 3' },
+  { n: 'ACC 소개 콘텐츠 (여행 정보 사이트)', t: 'direct', acc: true, x: 1.2, y: 2.6, lab: [10, 4, 'start'],
+    why: '"보통 2~3시간" 같은 운영자의 일반 추천. 후기를 모은 것이 아니고 누구에게나 같은 내용', src: '⑰' },
+  { n: 'SNS·영상 (인스타·유튜브)', t: 'indirect', acc: true, x: 2.6, y: 2.2, lab: [10, 4, 'start'],
+    why: '해시태그로 게시물을 하나씩 넘겨 봐야 한다. 모아 정리해 주지 않음. 실제로 이렇게 고르는지는 확인 못 함', src: '팀 자료 없음' },
+  { n: 'ChatGPT 등 범용 AI', t: 'indirect', acc: true, x: 7.3, y: 3.2, lab: [10, 4, 'start'],
+    why: '조건을 말하면 맞춰 답하고 현재 전시도 맞혔지만, 어떤 후기를 몇 개 봤는지 근거를 대지 않았다. 제미나이는 확인 못 함', src: 'chatgpt-test' },
+  { n: '전시 추천 앱 (아트맵 등)', t: 'direct', acc: false, x: 3.0, y: 1.7, lab: [-10, 4, 'end'],
+    why: '작가·설문·위치로 취향은 맞추지만 ACC 안의 시간·동행은 다루지 않음. ACC 전시 후기를 모아 주는 기능은 확인 못 함', src: '① ㉙ ㉜ ② ㊼' },
+  { n: '다른 박물관 안내 앱', t: 'direct', acc: false, x: 5.2, y: 1.6, lab: [10, 4, 'start'],
+    why: '국립중앙박물관 안내 앱. 짧은 시간·아이 동반 코스(추가 예정)로 상황을 일부 고려. 후기 정리 없음, ACC 아님', src: '㉑ ㉒' },
+  { n: '여행 앱·일정 AI', t: 'indirect', acc: true, x: 6.0, y: 1.0, lab: [10, 4, 'start'],
+    why: '트리플·AI 콕콕 등. 일정에 맞춰 코스를 짜 주지만 ACC 전시 후기를 모아 주는 기능은 확인 못 함', src: '앱스토어·기사' },
+  { n: 'ACC 공식 안내', t: 'direct', acc: true, x: 1.6, y: 0.9, lab: [10, 4, 'start'],
+    why: '홈페이지 전시 목록, 길라잡이 앱(투어·최단 코스), 도슨트. 정확하지만 모두에게 같은 안내이고 후기 자체가 없음', src: '⑫ ⑬ ⑭ · README 데이터' },
+  { n: '광주 아트패스', t: 'indirect', acc: true, x: 3.6, y: 0.9, lab: [10, 4, 'start'],
+    why: '광주 동구 앱. 진행 중인 축제·전시·공연 목록과 이용권. 후기 정리·취향 맞춤 기능은 확인 못 함', src: '앱스토어' },
+];
+
+const W = 720, H = 560, M = { l: 70, r: 24, t: 24, b: 64 };
+const PW = W - M.l - M.r, PH = H - M.t - M.b;
+const sx = v => M.l + v / 10 * PW, sy = v => M.t + (10 - v) / 10 * PH;
+const svg = document.getElementById('chart'), tip = document.getElementById('tip'), detail = document.getElementById('detail');
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const color = t => `var(--s-${t})`;
+const rings = [], rows = [];
+
+function mark(p, cx, cy) {
+  if (p.t === 'ours') {
+    const pts = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 6 : 13, a = -Math.PI / 2 + i * Math.PI / 5; pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); }
+    return el('polygon', { points: pts.join(' '), fill: color(p.t), stroke: 'var(--surface)', 'stroke-width': 2 });
+  }
+  if (p.t === 'direct') return el('circle', { cx, cy, r: 7, fill: color(p.t), stroke: 'var(--surface)', 'stroke-width': 2 });
+  return el('rect', { x: cx - 6, y: cy - 6, width: 12, height: 12, transform: `rotate(45 ${cx} ${cy})`, fill: color(p.t), stroke: 'var(--surface)', 'stroke-width': 2 });
+}
+
+function select(i) {
+  const p = P[i];
+  rings.forEach((r, k) => r.setAttribute('opacity', k === i ? 1 : 0));
+  rows.forEach((r, k) => r.classList.toggle('on', k === i));
+  tip.style.opacity = 0;
+  detail.innerHTML = `<div class="detail-head"><span class="dot" style="background:${color(p.t)}"></span><b>${p.n}</b></div>`
+    + `<div class="detail-meta">${T[p.t]} · ACC 전시 ${p.acc ? '다룸' : '안 다룸·확인 못 함'} · 나에게 맞춤 ${p.x} / 후기 정리 ${p.y} (0~10, 상상) · 출처 ${p.src}</div>`
+    + `<div>${p.why}</div>`;
+  detail.classList.add('on');
+}
+
+svg.appendChild(el('rect', { x: sx(5), y: sy(10), width: PW / 2, height: PH / 2, fill: 'var(--quad)' }));
+for (let v = 0; v <= 10; v += 2.5) {
+  svg.appendChild(el('line', { x1: sx(v), x2: sx(v), y1: sy(0), y2: sy(10), stroke: 'var(--grid)' }));
+  svg.appendChild(el('line', { x1: sx(0), x2: sx(10), y1: sy(v), y2: sy(v), stroke: 'var(--grid)' }));
+}
+svg.appendChild(el('line', { x1: sx(5), x2: sx(5), y1: sy(0), y2: sy(10), stroke: 'var(--ink-3)' }));
+svg.appendChild(el('line', { x1: sx(0), x2: sx(10), y1: sy(5), y2: sy(5), stroke: 'var(--ink-3)' }));
+const quad = ['후기를 모아 주지만 모두에게 같음', '우리 자리: 후기를 모아 나에게 맞게', '낱개 정보를 직접 찾아야 함', '맞춰 주지만 후기를 모으진 않음'];
+const qs = [[sx(0) + 8, sy(10) + 18, 'start'], [sx(10) - 8, sy(10) + 18, 'end'], [sx(0) + 8, sy(0) - 8, 'start'], [sx(10) - 8, sy(0) - 8, 'end']];
+quad.forEach((q, i) => svg.appendChild(el('text', { x: qs[i][0], y: qs[i][1], 'text-anchor': qs[i][2], 'font-size': 12, fill: i === 1 ? 'var(--ink)' : 'var(--ink-3)', 'font-weight': i === 1 ? 700 : 400 }, q)));
+svg.appendChild(el('text', { x: sx(0), y: H - 24, 'font-size': 13, fill: 'var(--ink-2)' }, '← 모두에게 같은 안내'));
+svg.appendChild(el('text', { x: sx(10), y: H - 24, 'font-size': 13, fill: 'var(--ink-2)', 'text-anchor': 'end' }, '나에게 맞춤 →'));
+const yl = (txt, y, anchor) => svg.appendChild(el('text', { x: 0, y: 0, 'font-size': 13, fill: 'var(--ink-2)', 'text-anchor': anchor, transform: `translate(26 ${y}) rotate(-90)` }, txt));
+yl('← 낱개 후기를 직접 읽음', sy(0), 'start'); yl('전시별로 모아 정리 →', sy(10), 'end');
+
+P.map((p, i) => [p, i]).sort((a, b) => (a[0].t === 'ours') - (b[0].t === 'ours')).forEach(([p, i]) => {
+  const cx = sx(p.x), cy = sy(p.y), [dx, dy, anchor] = p.lab;
+  const g = el('g', { class: 'pt', tabindex: 0, role: 'button', 'aria-label': p.n + ' 근거 보기', style: 'cursor:pointer;outline:none' });
+  const ring = el('circle', { class: 'sel-ring', cx, cy, r: p.t === 'ours' ? 18 : 13, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, opacity: 0 });
+  rings[i] = ring;
+  g.appendChild(ring);
+  g.appendChild(el('circle', { cx, cy, r: 16, fill: 'transparent' }));
+  g.appendChild(mark(p, cx, cy));
+  g.appendChild(el('text', { x: cx + dx, y: cy + dy, 'text-anchor': anchor, 'font-size': p.t === 'ours' ? 13.5 : 12, 'font-weight': p.t === 'ours' ? 700 : 500, fill: 'var(--ink)' }, p.n));
+  g.addEventListener('mouseenter', () => {
+    tip.textContent = p.n + ' · 클릭하면 아래에 근거가 나와요';
+    const box = svg.getBoundingClientRect(), k = box.width / W;
+    let left = cx * k + 14; if (left + 260 > box.width) left = cx * k - 264;
+    tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, cy * k - 10) + 'px'; tip.style.opacity = 1;
+  });
+  g.addEventListener('mouseleave', () => tip.style.opacity = 0);
+  g.addEventListener('click', () => select(i));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } });
+  svg.appendChild(g);
+});
+
+const table = document.getElementById('table');
+table.innerHTML = '<thead><tr><th>이름</th><th>구분</th><th>ACC 전시</th><th>나에게 맞춤 (X)</th><th>후기 정리 (Y)</th><th>위치 근거 (상상)</th><th>출처</th></tr></thead>';
+const tb = document.createElement('tbody');
+P.forEach((p, i) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><span class="dot" style="background:${color(p.t)}"></span>${p.n}</td><td>${T[p.t]}</td><td>${p.acc ? '다룸' : '안 다룸·확인 못 함'}</td><td class="num">${p.x}</td><td class="num">${p.y}</td><td>${p.why}</td><td>${p.src}</td>`;
+  tr.addEventListener('click', () => { select(i); detail.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  rows[i] = tr; tb.appendChild(tr);
+});
+table.appendChild(tb);
+</script>
+</body>
+</html>

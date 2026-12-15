@@ -1,0 +1,14 @@
+{
+  "name": "먹어도 될까? 메뉴판 번역",
+  "short_name": "먹어도될까",
+  "description": "메뉴판 사진을 번역하고 내 알레르기·식이 조건과 맞는지 알려 줘요",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1f6f5c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

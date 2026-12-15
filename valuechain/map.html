@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY 밸류체인 맵</title>
+<!--
+  팀 취합본: 정선아 · 박대식 · 신희연 valuechain/map.html (2026-11-24)
+  미정이 많은 돈 · 표 · 누가 칸은 빼고, 단계와 병목 · 비용 · 기회만 남겼다.
+  각 표시 옆 점(신 · 정 · 박)은 그 표시를 넣은 사람이다. 세 사람이 모두 넣은 표시는 진하게 보인다.
+-->
+<style>
+:root{--navy:#1F2A44;--cream:#F5F1E8;--bg:#FBF9F4;--muted:#6f7486;--orange:#E8792B;
+  --bn:#C0392B;--cost:#D98E04;--op:#2E8B57}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--navy);font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;padding:30px 36px 34px;min-width:1360px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.lede{font-size:14.5px;color:var(--muted);margin-top:6px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin:16px 0 14px;align-items:center;flex-wrap:wrap}
+.legend .t{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.lanes{display:grid;grid-template-columns:3fr 4fr 2fr;gap:14px}
+.lane{background:var(--cream);border-radius:16px;padding:12px 12px 14px}
+.lane h2{font-size:15px;font-weight:800;margin:0 2px 10px}
+.cards{display:grid;gap:10px}
+.l1 .cards{grid-template-columns:repeat(3,1fr)}.l2 .cards{grid-template-columns:repeat(4,1fr)}.l3 .cards{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1.5px solid var(--navy);border-radius:12px;padding:12px 12px 12px;min-height:300px;display:flex;flex-direction:column}
+.card.core{border:2.5px solid var(--orange)}
+.card.sub{border:1.5px dashed #9aa0b0;background:#fbfaf6;opacity:.72}
+.card.sub .name{font-size:15.5px}
+.no{font-size:12.5px;font-weight:800;color:var(--orange)}
+.name{font-size:18px;font-weight:800;margin:2px 0 6px;letter-spacing:-.3px}
+.what{font-size:12.5px;line-height:1.5;color:#3b4766;margin-bottom:10px}
+.marks{display:flex;flex-direction:column;gap:7px;margin-top:auto}
+.m{border-radius:9px;padding:7px 9px 7px 10px;font-size:12.5px;line-height:1.4;border-left:5px solid;background:#faf8f3}
+.m b{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;margin-bottom:2px}
+.m.bn{border-color:var(--bn)} .m.bn b{color:var(--bn)}
+.m.cost{border-color:var(--cost)} .m.cost b{color:#a06a00}
+.m.op{border-color:var(--op)} .m.op b{color:var(--op)}
+.m.all{background:#fff;box-shadow:0 0 0 1.5px currentColor inset}
+.m.bn.all{color:var(--bn)} .m.cost.all{color:#a06a00} .m.op.all{color:var(--op)}
+.m.all span.txt{color:var(--navy);font-weight:700}
+.who{display:inline-flex;gap:3px}
+.who i{font-style:normal;font-size:10px;font-weight:800;width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#e9e6de;color:#9a9fae}
+.who i.on{background:var(--navy);color:#fff}
+.flow{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px 0 4px;font-size:13.5px;color:var(--muted);font-weight:700}
+.flow em{font-style:normal;color:var(--orange)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.s{background:#fff;border-radius:14px;padding:14px 16px;border-top:6px solid}
+.s h3{font-size:15px;font-weight:800;margin-bottom:6px}
+.s p{font-size:13.5px;line-height:1.6;color:#33405e}
+.s.bn{border-color:var(--bn)} .s.cost{border-color:var(--cost)} .s.op{border-color:var(--op)}
+.foot{font-size:11.5px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<h1>OUR ACC JOURNEY 밸류체인 맵</h1>
+<div class="lede">사용자가 직접 정한 시간에 맞춰 ACC 관람 코스를 추천하는 9단계(⑦ 다음 갈 곳은 부가 서비스) · 광주를 찾는 모든 방문객 · 정선아 · 박대식 · 신희연 지도 취합 · 단계마다 병목 · 비용 · 기회만 남김</div>
+
+<div class="legend">
+  <span class="t"><span class="dot" style="background:var(--bn)"></span>병목 — 막히면 다음 단계로 못 감</span>
+  <span class="t"><span class="dot" style="background:var(--cost)"></span>비용 — 팀의 시간·돈이 드는 곳</span>
+  <span class="t"><span class="dot" style="background:var(--op)"></span>기회 — 키우면 가치가 커지는 곳</span>
+  <span class="t"><span class="who"><i class="on">신</i><i class="on">정</i><i class="on">박</i></span> 표시를 넣은 사람 · 세 명 모두면 테두리 강조</span>
+  <span class="t"><span style="display:inline-block;width:18px;height:12px;border:2.5px solid var(--orange);border-radius:3px"></span>핵심 단계</span>
+  <span class="t"><span style="display:inline-block;width:18px;height:12px;border:1.5px dashed #9aa0b0;border-radius:3px"></span>부가 서비스 (비중 낮음)</span>
+</div>
+
+<div class="lanes" id="lanes"></div>
+
+<div class="flow">① 모으기 <em>→</em> ② 정리 <em>→</em> ③ 코스 엔진 <em>→</em> ④ 알리기 <em>→</em> ⑤ 코스 받기 <em>→</em> ⑥ 관람 <em>→</em> ⑦ 다음 갈 곳 <em>→</em> ⑧ 2문항·공유 <em>→</em> ⑨ 운영자 화면 &nbsp; <em>↺</em> ⑧의 실제 걸린 시간이 ③으로 돌아가 코스를 고친다</div>
+
+<div class="sum">
+  <div class="s bn"><h3>가장 큰 병목 — 시간 데이터</h3><p>세 사람 모두 ③ 코스 엔진과 ⑥ 관람에 병목을 표시했다. 전시별 관람 시간과 도보 시간이 있어야 시간 안 코스를 짤 수 있다. ④ 첫 노출 채널도 세 사람 공통 병목이다.</p></div>
+  <div class="s cost"><h3>비용이 몰린 곳 — 만들기 구간</h3><p>①~③에 세 사람 모두 비용을 표시했다. 리뷰 수집과 도보 시간 측정, AI 요약과 검수, 서버·지도 API가 여기에 든다.</p></div>
+  <div class="s op"><h3>가장 큰 기회 — 사용 뒤</h3><p>⑧ 관람 후 2문항이 시간 데이터를 채우는 첫 방법이고, ⑨ 관람 데이터 리포트가 ACC에 가치를 증명하는 근거가 된다. 두 곳 모두 세 사람 공통 기회다.</p></div>
+</div>
+<div class="foot">출처: 정선아 · 박대식 · 신희연 valuechain/map.html, 팀 valuechain/to-check.md (2026-11-24). 기회의 Smartify · 스파크 사례는 박대식 지도에서 가져옴. 돈 · 표 · 누가 칸은 미정이 많아 이 지도에서 뺐다. 2026-11-24 수정(박대식): 리뷰 자료가 블로그 리뷰 3,200건으로 통합돼 ① 병목 '두 리뷰 자료 기준 통일'을 지움. 같은 날 수정(박대식): 대상을 KTX 방문객에서 광주를 찾는 모든 방문객으로 넓히고, 송정역·문화전당역 한정과 기차 시간 역산 대신 사용자가 직접 정한 시간에 맞춰 코스를 추천하도록 ③·⑤·⑥ 설명을 바꿈. ⑦ 다음 갈 곳은 핵심이 아닌 부가 서비스로 비중을 낮춤(흐린 점선 카드).</div>
+
+<script>
+/* 세 사람 지도에서 가져온 표시. by: 신(신희연) 정(정선아) 박(박대식) */
+const LANES = [
+ {name:"만들기", cls:"l1", stages:[
+  {no:"①", name:"데이터 모으기", what:"블로그 리뷰 3,200건(통합) · ACC 공식 정보 · 데이터랩을 모으고 도보 시간을 직접 잰다", marks:[
+    {k:"cost", t:"리뷰 수집 · 도보 시간 측정", by:"신정박"}]},
+    /* 2026-11-24 박대식: '두 리뷰 자료(87건 · 390건) 기준 통일' 병목은 블로그 리뷰 3,200건(박대식 수집)으로 통합돼 해결 → 삭제 */
+  {no:"②", name:"리뷰 정리·태그", what:"협찬 글을 거르고 AI가 태그 · 요약해 기대치 카드를 만든다", marks:[
+    {k:"cost", t:"AI 요약 · 사람 검수", by:"신정박"},
+    {k:"bn", t:"태그 표 정의", by:"박"},
+    {k:"op", t:"스파크식 분류 키워드 태그", by:"박"}]},
+  {no:"③", name:"코스 엔진", core:true, what:"사용자가 정한 시간 안에서 동행에 맞는 전시를 걷기 짧은 순서로 잇는다", marks:[
+    {k:"bn", t:"전시별 관람 시간 · 도보 시간", by:"신정박"},
+    {k:"cost", t:"서버 · 지도 API", by:"신정박"},
+    {k:"op", t:"Smartify식 시간 → 경로 계산", by:"박"}]}]},
+ {name:"만나기·쓰기", cls:"l2", stages:[
+  {no:"④", name:"알리기·유입", what:"설치 · 로그인 없는 웹 링크와 카톡 공유로 처음 만난다", marks:[
+    {k:"bn", t:"타깃이 링크를 처음 보는 채널", by:"신정박"},
+    {k:"op", t:"설치 없는 웹 링크", by:"박"}]},
+  {no:"⑤", name:"코스 받기", what:"쓸 시간을 직접 정하고 동행을 고른다", marks:[
+    {k:"bn", t:"입력 개수 정하기 (2개 vs 4종)", by:"박"},
+    {k:"op", t:"개인 휴대폰으로 바로 쓰는 웹", by:"박"}]},
+  {no:"⑥", name:"ACC 관람", what:"ACC 도착 → 길 안내 → 전시 1~2개, 나갈 시각 알림", marks:[
+    {k:"bn", t:"실제 관람 시간 기록", by:"신정박"},
+    {k:"op", t:"체류 시간 · 이탈 지점 수집", by:"박"}]},
+  {no:"⑦", name:"다음 갈 곳", sub:true, what:"(부가) 남은 시간 안에서 옛 도청 · 동명동 · 양림동과 음식점 · 카페", marks:[
+    {k:"op", t:"지역 상권으로 가치 확대", by:"신정"},
+    {k:"cost", t:"가게 리뷰 수집", by:"박"},
+    {k:"bn", t:"가게 데이터 기준 정하기", by:"박"}]}]},
+ {name:"사용 뒤", cls:"l3", stages:[
+  {no:"⑧", name:"관람 후 2문항·공유", what:"실제 걸린 시간과 동행에 맞았는지 묻고, 코스를 공유한다", marks:[
+    {k:"op", t:"실제 걸린 시간을 재는 첫 방법", by:"신정박"},
+    {k:"bn", t:"사용 기록을 담을 틀", by:"박"}]},
+  {no:"⑨", name:"운영자 화면·리뷰 대시보드", core:true, what:"전시 성적표 · 불만 경보 · 혼잡 · 외지 비율 · 빠진 전시를 ACC에 보여 준다", marks:[
+    {k:"op", t:"관람 데이터 리포트로 가치 증명", by:"신정박"},
+    {k:"bn", t:"요일 · 시간대별 관람객 데이터", by:"정박"},
+    {k:"cost", t:"정보공개청구 · ACC 인터뷰", by:"박"}]}]}
+];
+const LABEL = {bn:"병목", cost:"비용", op:"기회"};
+const ORDER = {bn:0, cost:1, op:2};
+const who = by => ["신","정","박"].map(c=>`<i class="${by.includes(c)?'on':''}">${c}</i>`).join("");
+document.getElementById("lanes").innerHTML = LANES.map(l=>`
+  <div class="lane ${l.cls}"><h2>${l.name}</h2><div class="cards">
+  ${l.stages.map(s=>`<div class="card${s.core?' core':''}${s.sub?' sub':''}">
+     <div class="no">${s.no}${s.core?' 핵심':''}${s.sub?' 부가':''}</div><div class="name">${s.name}</div><div class="what">${s.what}</div>
+     <div class="marks">${s.marks.slice().sort((a,b)=>(b.by.length-a.by.length)||(ORDER[a.k]-ORDER[b.k])).map(m=>`
+       <div class="m ${m.k}${m.by.length===3?' all':''}"><b>${LABEL[m.k]}<span class="who">${who(m.by)}</span></b><span class="txt">${m.t}</span></div>`).join("")}</div>
+  </div>`).join("")}
+  </div></div>`).join("");
+</script>
+</body>
+</html>

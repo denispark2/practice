@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html><head><base target="_top"><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script data-leaflet>window.LEAFLET=window.L?window.L.noConflict():null;</script>
+<style>
+:root{--bg:#f3f1ec;--card:#fff;--ink:#1d2433;--sub:#6b7280;--line:#e5e2da;--a:#2f5bd3;--b:#e4572e;--g:#1f9d6b}
+@media (prefers-color-scheme:dark){:root{--bg:#15171c;--card:#1f232b;--ink:#eef0f4;--sub:#9aa1ad;--line:#2e333d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif;display:flex;justify-content:center;padding:16px}
+.ph{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.hd{padding:14px 18px;border-bottom:1px solid var(--line)}.brand{font-size:11px;letter-spacing:.12em;color:var(--sub)}h1{font-size:18px;margin:2px 0}
+.sec{padding:10px 18px}.q{font-weight:600;margin:8px 0 6px}.q small{font-weight:400;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 12px;font:inherit;cursor:pointer}
+.chips button.on{background:var(--a);border-color:var(--a);color:#fff}
+.agree{font-size:12px;color:var(--sub);display:flex;gap:6px;align-items:flex-start;margin-top:10px}
+.go{display:block;width:calc(100% - 36px);margin:12px 18px 16px;padding:12px;border:0;border-radius:14px;background:var(--a);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.go:disabled{opacity:.4}.card{border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;cursor:default}.card.tap{cursor:pointer}.card.sel{border-color:var(--b)}
+.card b{font-size:15px}.card small{display:block;color:var(--sub);font-size:12px}.tag{display:inline-block;font-size:11px;background:var(--bg);border-radius:99px;padding:1px 7px;margin:3px 3px 0 0}
+.note{font-size:11px;color:var(--sub);padding:0 18px 12px}.msg{color:var(--b);font-size:12.5px;padding:0 18px}
+details{font-size:12px;color:var(--sub)}
+.back{background:none;border:0;color:var(--sub);font:inherit;cursor:pointer;padding:0}
+.map{height:240px;border-radius:12px;margin-top:8px;background:var(--bg);z-index:0}.map-fail{display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:12px}
+.route-sum{font-size:12px;color:var(--sub);margin:10px 0 2px}
+.steps{list-style:none;margin:6px 0 0;padding:0}.step{display:flex;gap:12px;align-items:center;padding:7px 6px;border-radius:12px;cursor:pointer}.step.on{background:var(--bg)}.step[hidden]{display:none}
+.tile{flex:0 0 46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;background:#f0f0f0;color:#1d2433}
+.tile.start{background:#f6e4ea;color:#8a3a55;font-size:13px}.tile.end{background:#e3edf8;color:#2f5b8f;font-size:13px}.tile svg{width:24px;height:24px;margin:0;background:none}
+.step-t{font-size:15px;line-height:1.3}.step-s{font-size:12px;color:var(--sub)}.more{display:inline-block;margin:8px 0 2px;background:var(--bg);border:0;border-radius:99px;color:var(--a);font:inherit;font-size:12.5px;cursor:pointer;padding:5px 12px}
+.num{background:#fff;border:2px solid #2f5bd3;border-radius:50%;color:#2f5bd3;font:700 10px/14px sans-serif;text-align:center;width:18px!important;height:18px!important}.num.on{background:#2f5bd3;color:#fff}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:#222;color:#fff;font-size:13px;padding:9px 14px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:1000}.toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<div class="ph"><div class="hd"><div class="brand">OUR ACC JOURNEY</div><h1 id="title">관람 끝나고 어디 갈까?</h1></div>
+ <!-- 3. 관람 끝나고 어디 갈까? -->
+ <div id="s3"><div class="sec"><div id="companionFallback" hidden><div class="q">누구와 왔어요?</div><div class="chips" data-companion><button data-v="혼자">혼자</button><button data-v="친구·커플">친구·커플</button><button data-v="가족">가족</button></div></div>
+  <div class="q">지금 뭐가 필요해요?</div>
+  <div class="chips" data-store="plan"><button data-v="food">밥</button><button data-v="cafe" class="on">커피·디저트</button><button data-v="both">둘 다 (밥 → 카페)</button></div>
+  <div id="foodQuestion" hidden><div class="q">어떤 음식이 당겨요? <small>선택 안 해도 돼요</small></div>
+   <div class="chips" data-store="food" data-multi="2"><button data-v="soup">따뜻한 국물</button><button data-v="world">양식·멕시칸</button><button data-v="meatbeer">고기·술 한잔</button><button data-v="portion">든든하게</button><button data-v="quick">가볍고 빠르게</button></div></div>
+  <div id="cafeQuestion"><div class="q">카페에서 무엇을 즐기고 싶어요?</div>
+   <div class="chips" data-store="cafe" data-multi="2"><button data-v="coffee">커피 맛</button><button data-v="dessert">디저트</button><button data-v="concept">콘셉트 공간</button><button data-v="bakery">빵·구움과자</button></div></div>
+  <div class="q">기다림과 이용 시간</div>
+  <div class="chips" data-store="wait"><button data-v="show" class="on">기다려도 괜찮아요</button><button data-v="exclude">오래 기다리기 어려워요</button></div>
+  <label class="agree"><input type="checkbox" id="late"> 저녁 늦게 가요 (늦게·브레이크타임 없음 언급 후보)</label>
+  </div><button class="go" id="go3">내 취향 코스 추천 받기</button>
+  <div class="msg" id="m3" role="status" aria-live="polite"></div></div>
+
+ <!-- 4. 내 취향 코스 (추천 결과 페이지) -->
+ <div id="s4" hidden><div class="sec"><button class="back" onclick="tourPage(false)">‹ 취향 다시 고르기</button>
+  <div class="msg" id="m4" role="status" aria-live="polite"></div>
+  <div id="courseSummary"></div><div id="route"></div><div id="stList"></div></div>
+  </div>
+</div>
+<script>
+
+var BOOT=/*OAJ_CONTEXT*/{};
+var API_URL='https://script.google.com/macros/s/AKfycbwQl8x9bHesTrU5pH41Fe4LFUey5fDlKVOG8EqNyreZxM1Wu10L7FGGBdKGocZ0ShAs/exec';
+// Apps Script 안에서는 google.script.run, 파일로 따로 열면 배포된 웹앱의 JSON 주소로 같은 서버 함수를 부른다.
+function serverCall(name,args,ok,fail){
+ if(window.google&&google.script&&google.script.run){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(fail);r[name].apply(r,args);return;}
+ fetch(API_URL+'?api='+encodeURIComponent(name)+'&args='+encodeURIComponent(JSON.stringify(args))).then(function(res){if(!res.ok)throw new Error('서버 응답 '+res.status);return res.json();})
+  .then(function(j){if(j&&j.ok)ok(j.result);else fail(new Error(j&&j.error||'서버 오류'));})
+  .catch(function(){jsonpCall(name,args,ok,fail);});
+}
+// fetch가 막힌 환경(휴대폰 파일 미리보기 등)용 대체 경로: <script> 태그로 같은 JSON 주소를 부른다.
+function jsonpCall(name,args,ok,fail){
+ var cb='oajCb'+Date.now()+Math.floor(Math.random()*1000),s=document.createElement('script'),done=false;
+ function end(){done=true;clearTimeout(timer);try{delete window[cb];}catch(e){window[cb]=undefined;}s.remove();}
+ var timer=setTimeout(function(){if(!done){end();fail(new Error(OFFLINE_MSG));}},25000);
+ window[cb]=function(j){if(done)return;end();if(j&&j.ok)ok(j.result);else fail(new Error(j&&j.error||'서버 오류'));};
+ s.onerror=function(){if(!done){end();fail(new Error(OFFLINE_MSG));}};
+ s.src=API_URL+'?api='+encodeURIComponent(name)+'&args='+encodeURIComponent(JSON.stringify(args))+'&callback='+cb;
+ document.head.appendChild(s);
+}
+var OFFLINE_MSG='서버에 연결하지 못했어요. 휴대폰에서 파일로 열었다면 인터넷 연결을 확인하거나, 브라우저에서 공개 링크('+API_URL+'?screen=after-visit)로 열어 주세요.';
+(function(){if(Object.keys(BOOT).length)return;try{var p=new URLSearchParams(location.search),who=p.get('who')||p.get('with');if(who)BOOT.who=who;if(p.get('originBld'))BOOT.originBld=p.get('originBld');}catch(e){}})();
+var IN={topics:[]},REC=null,STORE={plan:'cafe',food:[],cafe:[],wait:'show',late:false},tourRequest=0;
+var VISIT_KEY='oaj.afterVisit.context.v1',VISIT={};
+function visitContext(){return Object.assign({},VISIT);}
+function setVisitContext(value){
+ value=value||{};
+ var stored={};try{stored=JSON.parse(sessionStorage.getItem(VISIT_KEY)||'{}')||{};}catch(e){}
+ var who=['혼자','친구·커플','가족'],blds=['문화창조원','박물관','어린이문화원'];
+ var previous=Object.assign({},stored,VISIT);
+ VISIT={};
+ if(who.indexOf(previous.who)>=0)VISIT.who=previous.who;
+ if(blds.indexOf(previous.originBld)>=0)VISIT.originBld=previous.originBld;
+ if(who.indexOf(value.who)>=0)VISIT.who=value.who;
+ if(blds.indexOf(value.originBld)>=0)VISIT.originBld=value.originBld;
+ try{sessionStorage.setItem(VISIT_KEY,JSON.stringify(VISIT));}catch(e){}
+ if(VISIT.who)IN.who=VISIT.who;
+ var label=document.getElementById('storeWho');if(label)label.textContent=VISIT.who||'동행 정보를 먼저 선택해 주세요.';
+ document.querySelectorAll('[data-k="who"] button,[data-companion] button').forEach(function(b){b.classList.toggle('on',b.dataset.v===VISIT.who);});
+ var fallback=document.getElementById('companionFallback');if(fallback)fallback.hidden=!!VISIT.who;
+ if((previous.who!==VISIT.who||previous.originBld!==VISIT.originBld)&&typeof clearTour==='function')clearTour();
+ return visitContext();
+}
+window.OAJAfterVisit={setContext:setVisitContext,getContext:visitContext};
+
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+// 화면 아래 잠깐 뜨는 알림
+function toast(text){var el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=text;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on');},1800);}
+function clearTour(){tourRequest++;document.getElementById('go3').disabled=false;document.getElementById('go3').textContent='내 취향 코스 추천 받기';['courseSummary','route','stList','m3','m4'].forEach(function(id){document.getElementById(id).innerHTML='';});}
+// 취향 질문(s3) ↔ 추천 결과 페이지(s4). 결과는 스크롤이 아니라 다음 페이지로 보여 준다.
+function tourPage(on){document.getElementById('s3').hidden=on;document.getElementById('s4').hidden=!on;var t=document.getElementById('title');if(t)t.textContent=on?'내 취향 코스':'관람 끝나고 어디 갈까?';window.scrollTo(0,0);}
+function storeVisibility(){document.getElementById('foodQuestion').hidden=STORE.plan==='cafe';document.getElementById('cafeQuestion').hidden=STORE.plan==='food';}
+document.querySelectorAll('[data-store]').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=g.dataset.store,v=b.dataset.v,m=+g.dataset.multi||0;
+ if(m){var i=STORE[k].indexOf(v);if(i>=0)STORE[k].splice(i,1);else if(STORE[k].length<m)STORE[k].push(v);else{toast('최대 '+m+'개까지만 선택이 가능해요');return;}g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',STORE[k].indexOf(x.dataset.v)>=0);});}
+ else{STORE[k]=v;g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});}clearTour();storeVisibility();});});
+document.getElementById('late').onchange=function(){STORE.late=this.checked;clearTour();};
+document.getElementById('go3').onclick=function(){
+ clearTour();var seq=tourRequest,button=this;button.disabled=true;button.textContent='취향에 맞는 가게와 경로를 불러오는 중…';
+ var prefs=Object.assign({},STORE);
+ serverCall('planTour',[visitContext(),prefs],function(r){if(seq!==tourRequest)return;button.disabled=false;button.textContent='내 취향 코스 추천 받기';tourPage(true);drawTour(r);},function(e){if(seq!==tourRequest)return;button.disabled=false;button.textContent='내 취향 코스 추천 받기';document.getElementById('m3').textContent='불러오지 못했어요: '+e.message;});
+};
+function storeCard(s){var positive=Object.keys(s.tags).filter(function(t){return s.tags[t]>0;}).slice(0,4).map(function(t){return '<span class="tag">'+esc(t)+' '+s.tags[t]+'/'+s.n+'</span>';}).join('');
+ var refs=s.refs.slice(0,3).map(function(r){return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.id)+' 원문</a>';}).join(' · ');
+ return '<div class="card"><b>'+esc(s.name)+'</b><small>'+esc(s.kind)+' · ACC 광장 기준 도보 '+s.walk+'분 · 수집 후기 '+s.n+'건 기준</small>'+(s.hit.length?'<small>맞는 분류: '+esc(s.hit.join(' · '))+' (제목·업종 또는 명시적 후기 근거)</small>':'')+(positive?'<small>긍정 후기 (글/수집 후기)</small>'+positive:'<small>긍정 평가 집계 없음 · 제목·업종 분류로 연결</small>')+(s.late?'<small>늦게·브레이크타임 없음 언급이 있어요. 현재 영업시간은 확인해 주세요.</small>':'')+'<small>'+refs+'</small></div>';}
+function drawTour(r){document.getElementById('m4').textContent=r.text||'';
+ if(r.status==='ok'){
+  document.getElementById('courseSummary').innerHTML='<div class="card"><b>'+r.stops.map(function(s){return esc(s.name);}).join(' → ')+'</b>'+'<small>'+esc(r.note)+'</small></div>';
+  document.getElementById('route').innerHTML=r.legs.map(function(w,i){return routeHtml(w,i);}).join('');
+  try{initMaps(r.legs);}catch(e){document.querySelectorAll('.map').forEach(function(el){el.classList.add('map-fail');el.textContent='지도를 불러오지 못했어요. 아래 길 안내를 확인해 주세요.';});}
+  document.getElementById('stList').innerHTML='<details><summary>추천 가게 정보 보기</summary>'+r.stops.map(storeCard).join('')+'</details>';
+ }else{document.getElementById('courseSummary').innerHTML='<small>'+esc(r.note)+'</small>';}
+ var alternatives=(r.candidates.food||[]).concat(r.candidates.cafe||[]).filter(function(s){return !r.stops.some(function(p){return p.id===s.id;});});
+ if(alternatives.length)document.getElementById('stList').innerHTML+='<details><summary>취향에 맞는 다른 후보 '+alternatives.length+'곳 (도보·동행 순)</summary>'+alternatives.map(storeCard).join('')+'</details>';
+}
+var TURN={11:'↑',12:'←',13:'→',14:'↶',16:'↙',17:'↖',18:'↗',19:'↘'};
+var ICON={walk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 7v10M12 7v10M16 7v10"/></svg>',
+ stairs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg>',
+ bridge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15h18M6 15V9h12v6M9 9V6h6v3"/></svg>',
+ under:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M5 9v8a7 7 0 0 0 14 0V9"/></svg>',
+ ramp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19h18L3 9z"/></svg>',
+ lift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l3-3 3 3M9 15l3 3 3-3"/></svg>'};
+// TMAP 보행자 turnType → 단계 카드 타일 (출발·도착은 글자 타일)
+function stepTile(st,i,n){
+ if(i===0||st.kind==='SP'||st.turn===200)return '<div class="tile start">출발</div>';
+ if(i===n-1||st.kind==='EP'||st.turn===201)return '<div class="tile end">도착</div>';
+ var t=st.turn,ic=TURN[t]?TURN[t]:(t>=211&&t<=217)?ICON.walk:t===127?ICON.stairs:t===125?ICON.bridge:t===126?ICON.under:t===128?ICON.ramp:t===218?ICON.lift:'•';
+ return '<div class="tile">'+ic+'</div>';
+}
+function stepCards(w,i){
+ var steps=w.steps||[],n=steps.length,cross=steps.filter(function(s){return s.turn>=211&&s.turn<=217;}).length;
+ var html='<div class="route-sum">도보 약 '+Math.ceil(w.seconds/60)+'분 · '+w.meters+'m'+(cross?' · 횡단보도 '+cross+'회':'')+'</div>'+(n?'<button class="more" data-leg="'+i+'" aria-expanded="false" aria-controls="steps-'+i+'">더보기 · 상세 길 안내 '+n+'단계</button>':'')+'<ol class="steps" id="steps-'+i+'" hidden>';
+ steps.forEach(function(st,k){
+  var title=k===0?esc(w.from.name)+'에서 출발':k===n-1?esc(w.to.name)+' 도착':esc(st.text||'계속 이동');
+  var sub=[];if(k===0&&st.text)sub.push(esc(st.text));if(st.near&&k!==0&&k!==n-1)sub.push(esc(st.near)+' 부근');if(k!==n-1&&st.meters)sub.push(st.meters+'m · 약 '+Math.max(1,Math.round(st.seconds/60))+'분');
+  html+='<li class="step" data-leg="'+i+'" data-k="'+k+'">'+stepTile(st,k,n)+'<div><div class="step-t">'+title+'</div>'+(sub.length?'<div class="step-s">'+sub.join(' · ')+'</div>':'')+'</div></li>';
+ });
+ return html+'</ol>';
+}
+function routeHtml(w,i){
+ var title='<b>구간 '+(i+1)+'. '+esc(w.from.name)+' → '+esc(w.to.name)+'</b>';
+ if(w.error)return '<div class="card">'+title+'<small>'+esc(w.error)+'</small></div>';
+ return '<div class="card">'+title+'<div class="map" id="map-'+i+'" role="img" aria-label="'+esc(w.from.name+'에서 '+w.to.name+'까지 도보 경로 지도')+'"></div>'+
+  '<small>녹색 출발 · 주황 도착 · 번호는 길 안내 단계 · 경로 TMAP</small>'+stepCards(w,i)+'</div>';
+}
+var LEGMAPS=[];
+function openSteps(i,open){var ol=document.getElementById('steps-'+i),b=document.querySelector('.more[data-leg="'+i+'"]');if(!ol)return;ol.hidden=!open;if(b){b.setAttribute('aria-expanded',String(open));b.textContent=open?'접기':'더보기 · 상세 길 안내 '+ol.children.length+'단계';}}
+function focusStep(i,k,pan){
+ var m=LEGMAPS[i];document.querySelectorAll('#steps-'+i+' .step').forEach(function(li){li.classList.toggle('on',+li.dataset.k===k);});
+ if(!m)return;m.markers.forEach(function(mk,j){var el=mk&&mk.getElement&&mk.getElement();if(el)el.classList.toggle('on',j===k);});
+ if(pan&&m.steps[k])m.map.setView([m.steps[k].lat,m.steps[k].lon],17);
+}
+function initMaps(legs){
+ LEGMAPS=[];var Lf=window.LEAFLET;
+ legs.forEach(function(w,i){
+  var el=document.getElementById('map-'+i);if(!el)return;
+  if(!Lf||!w.path||!w.path.length){el.classList.add('map-fail');el.textContent='지도를 불러오지 못했어요. 아래 길 안내를 확인해 주세요.';return;}
+  var map=Lf.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+  // 키 없는 OSM 타일(HOT, OSM France 운영). 파일로 열어도(Referer 없음) 한국 지도가 나온다.
+  Lf.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',{maxZoom:19,subdomains:'abc',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · HOT'}).addTo(map);
+  var line=w.path.map(function(p){return [p[1],p[0]];});
+  Lf.polyline(line,{color:'#fff',weight:9,opacity:1}).addTo(map);
+  Lf.polyline(line,{color:'#2f5bd3',weight:5,opacity:1}).addTo(map);
+  var steps=w.steps||[],markers=steps.map(function(st,k){
+   if(k===0||k===steps.length-1)return null; // 출발·도착은 녹색·주황 원으로 표시
+   var mk=Lf.marker([st.lat,st.lon],{icon:Lf.divIcon({className:'num',html:String(k+1),iconSize:[18,18]}),title:(k+1)+'단계'}).addTo(map);
+   mk.on('click',function(){focusStep(i,k,false);var li=document.querySelector('#steps-'+i+' .step[data-k="'+k+'"]');if(li){openSteps(i,true);li.scrollIntoView({block:'nearest',behavior:'smooth'});}});
+   return mk;});
+  Lf.circleMarker(line[0],{radius:9,color:'#fff',weight:3,fillColor:'#1f9d6b',fillOpacity:1}).addTo(map).bindTooltip(String(w.from.name));
+  Lf.circleMarker(line[line.length-1],{radius:9,color:'#fff',weight:3,fillColor:'#e4572e',fillOpacity:1}).addTo(map).bindTooltip(String(w.to.name));
+  map.fitBounds(Lf.latLngBounds(line),{padding:[24,24]});
+  LEGMAPS[i]={map:map,markers:markers,steps:steps};
+ });
+}
+document.addEventListener('click',function(e){
+ var li=e.target.closest('.step');if(li){focusStep(+li.dataset.leg,+li.dataset.k,true);return;}
+ var more=e.target.closest('.more');if(more){openSteps(+more.dataset.leg,more.getAttribute('aria-expanded')!=='true');}
+});
+setVisitContext(BOOT);
+
+document.querySelector('[data-companion]').addEventListener('click',function(e){var b=e.target.closest('button');if(b){setVisitContext({who:b.dataset.v});clearTour();}});
+</script>
+</body></html>

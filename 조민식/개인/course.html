@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B2340">
+<title>오늘 코스 짜기 · OUR ACC JOURNEY</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!--
+  앱 안의 '코스 짜기' 화면 (시안)
+  - 돌아가는 기차 시각(또는 머물 시간) → ACC에서 나올 시각과 남은 관람 시간 계산
+    · 광주송정역까지 열차 약 23분: 광주교통공사 역간 소요시간 데이터(2022-12-30 기준, 문화전당역→광주송정역 23분 14초)
+    · 걷기·기다리기 여유 20분: 이 화면에서 정한 가정 (팀 기준 필요)
+  - 오는 방법, 볼 전시를 고르면 내부 약도(acc-inside.html)로 길 안내를 넘김
+  - 전시 목록은 acc-exhibitions.js 를 같이 씀
+-->
+<style>
+  :root { --ink:#2B2340; --dim:rgba(43,35,64,.58); --line:rgba(43,35,64,.1); --acc:#F0743E; --acc2:#E0567A; --card:#fff;
+          --cc:#8E7CC3; --ci:#7CB342; --ch:#E0B01F; --dp:#5B9BD5; --at:#E06666; --pl:#F0A36E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#e9e4ee; font-family:Pretendard,"Malgun Gothic",sans-serif; color:var(--ink); }
+  .phone { width:390px; min-height:844px; margin:20px auto; padding:20px 16px 150px; position:relative; overflow:hidden;
+           background:#FFF4E8; border-radius:36px; box-shadow:0 20px 60px rgba(43,35,64,.18); }
+  @media (max-width:430px) {
+    body { background:#FFF4E8; }
+    .phone { width:100%; min-height:100vh; margin:0; border-radius:0; box-shadow:none; padding:calc(14px + env(safe-area-inset-top, 0px)) 16px calc(150px + env(safe-area-inset-bottom, 0px)); }
+  }
+  /* 배경: 천천히 떠다니는 색 */
+  .bg { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .bg i { position:absolute; border-radius:50%; filter:blur(40px); opacity:.55; animation:float 14s ease-in-out infinite alternate; }
+  .bg i:nth-child(1) { width:260px; height:260px; background:#FFC59E; left:-80px; top:-60px; }
+  .bg i:nth-child(2) { width:220px; height:220px; background:#F5B4CF; right:-90px; top:180px; animation-delay:-4s; }
+  .bg i:nth-child(3) { width:240px; height:240px; background:#CDBDF2; left:-60px; top:620px; animation-delay:-8s; }
+  @keyframes float { to { transform:translate(30px,40px) scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) { .bg i { animation:none; } }
+  .wrap { position:relative; z-index:1; display:flex; flex-direction:column; gap:14px; }
+
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  .back { font:800 12.5px Pretendard,sans-serif; color:var(--ink); text-decoration:none; background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 12px; }
+  .steps { display:flex; gap:5px; }
+  .steps i { width:22px; height:6px; border-radius:3px; background:rgba(43,35,64,.15); transition:background .3s, width .3s; }
+  .steps i.on { background:var(--acc); width:30px; }
+  .k { font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--acc); margin-top:4px; }
+  h1 { margin:2px 0 0; font-size:28px; font-weight:900; letter-spacing:-.03em; line-height:1.25; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,var(--acc),var(--acc2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  /* 기차표 카드 */
+  .ticket { background:var(--ink); color:#fff; border-radius:24px; padding:16px 16px 14px; position:relative; box-shadow:0 14px 30px rgba(43,35,64,.25); }
+  .ticket::before, .ticket::after { content:""; position:absolute; top:118px; width:22px; height:22px; border-radius:50%; background:#FFF4E8; }
+  .ticket::before { left:-11px; } .ticket::after { right:-11px; }
+  .route { display:flex; align-items:center; gap:8px; font:800 12px Pretendard,sans-serif; letter-spacing:.06em; opacity:.85; }
+  .route .ln { flex:1; height:2px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 6px,transparent 6px 11px); position:relative; }
+  .route .ln b { position:absolute; left:0; top:-9px; font-size:15px; animation:ride 6s linear infinite; }
+  @keyframes ride { to { left:calc(100% - 16px); } }
+  @media (prefers-reduced-motion: reduce) { .route .ln b { animation:none; } }
+  .mode { display:flex; gap:6px; margin:12px 0 8px; }
+  .mode button { flex:1; height:34px; border-radius:10px; border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff; font:800 12.5px Pretendard,sans-serif; cursor:pointer; }
+  .mode button.on { background:#fff; color:var(--ink); }
+  .clock { display:flex; align-items:center; justify-content:center; gap:10px; padding:4px 0 10px; }
+  .clock .big { font:900 54px/1 Pretendard,sans-serif; letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+                background:linear-gradient(90deg,#FFD1B3,#FF9BB8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .clock .big { border:0; cursor:pointer; font-family:inherit; padding:0 4px; border-bottom:2px dashed rgba(255,255,255,.25); }
+  #trainIn { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .tiphint { text-align:center; font-size:11.5px; opacity:.6; margin:-4px 0 8px; }
+  .clock button:not(.big) { width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:#fff; font:900 20px Pretendard,sans-serif; cursor:pointer; }
+  .stay { display:none; flex-direction:column; gap:10px; padding:4px 0 12px; }
+  .stay .row { display:flex; align-items:center; justify-content:center; gap:10px; }
+  .stay .big { font:900 36px/1.1 Pretendard,sans-serif; letter-spacing:-.03em; font-variant-numeric:tabular-nums; flex:1; min-width:0; white-space:nowrap; text-align:center;
+               background:linear-gradient(90deg,#FFD1B3,#FF9BB8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stay .row button { width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:#fff; font:900 20px Pretendard,sans-serif; cursor:pointer; flex:none; }
+  .stay input[type=range] { width:100%; accent-color:#FF9BB8; height:28px; }
+  .stay .scale { display:flex; justify-content:space-between; font-size:11px; opacity:.6; margin-top:-6px; }
+  .stay .quick { display:flex; gap:6px; }
+  .stay .quick button { flex:1; height:34px; border-radius:10px; border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff; font:800 12.5px Pretendard,sans-serif; cursor:pointer; }
+  .stay .quick button.on { background:rgba(255,255,255,.95); color:var(--ink); }
+  .ticket.staymode .clock { display:none; } .ticket.staymode .stay { display:flex; }
+  .perf { border-top:2px dashed rgba(255,255,255,.25); margin:2px -16px 12px; }
+  .calc { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; }
+  .calc small { display:block; font-size:11.5px; opacity:.7; }
+  .calc b { font-size:20px; font-weight:900; font-variant-numeric:tabular-nums; }
+  .calc .left b { color:#FFD1B3; }
+  .calc .late b { color:#FF8A8A; }
+  .note { font-size:11px; opacity:.6; margin:10px 0 0; line-height:1.45; }
+
+  section.card { background:rgba(255,255,255,.88); backdrop-filter:blur(6px); border:1px solid var(--line); border-radius:22px; padding:14px; }
+  section.card h2 { margin:0 0 10px; font-size:17px; font-weight:900; display:flex; justify-content:space-between; align-items:center; }
+  section.card h2 small { font-size:12px; color:var(--dim); font-weight:700; }
+  .arr { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .arr button { height:72px; border-radius:16px; border:1px solid var(--line); background:#fff; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+                font:800 13px Pretendard,sans-serif; color:var(--ink); }
+  .arr button em { font-style:normal; font-size:24px; }
+  .arr button small { font-size:10.5px; color:var(--dim); font-weight:600; }
+  .arr button.on { border:2px solid var(--acc); background:#FFF1E8; }
+  .feef { display:flex; gap:6px; margin-bottom:10px; }
+  .feef button { flex:1; height:36px; border-radius:10px; border:1px solid var(--line); background:#fff; font:800 12.5px Pretendard,sans-serif; color:var(--ink); cursor:pointer; }
+  .feef button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .exs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .ex { position:relative; text-align:left; border:1px solid var(--line); background:#fff; border-radius:18px; padding:0 0 10px; cursor:pointer; overflow:hidden;
+        font-family:inherit; color:var(--ink); display:flex; flex-direction:column; transition:transform .15s; }
+  .ex:active { transform:scale(.97); }
+  .ex .ph { height:88px; background:linear-gradient(135deg,var(--c1),var(--c2)); position:relative; display:flex; align-items:flex-end; padding:8px; }
+  .ex .ph .fl { font:900 11px Pretendard,sans-serif; background:rgba(0,0,0,.35); color:#fff; padding:3px 7px; border-radius:6px; }
+  .ex .chk { position:absolute; right:8px; top:8px; width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.9); display:flex; align-items:center; justify-content:center;
+             font:900 14px Pretendard,sans-serif; color:transparent; border:2px solid #fff; }
+  .ex.on { border:2px solid var(--acc); box-shadow:0 8px 18px rgba(240,116,62,.25); }
+  .ex.on .chk { background:var(--acc); color:#fff; }
+  .ex b { font-size:13.5px; font-weight:900; line-height:1.3; padding:8px 10px 2px; }
+  .ex small { font-size:11px; color:var(--dim); padding:0 10px; line-height:1.35; }
+  .ex .tags { display:flex; flex-wrap:wrap; gap:4px; padding:6px 10px 0; }
+  .fee, .st { font:900 10.5px Pretendard,sans-serif; padding:2px 6px; border-radius:6px; }
+  .fee.free { background:#E3F4EA; color:#21794F; } .fee.paid { background:#FDE7DD; color:#B3361A; }
+  .st.on { background:#E3F4EA; color:#21794F; } .st.warn { background:#FFF0D6; color:#A86400; } .st.off { background:rgba(43,35,64,.08); color:var(--dim); } .st.soon { background:#E7EEFB; color:#2F5DAA; }
+  .datanote { background:#FFF6DA; color:#7A5600; border:1px solid #F2D27A; border-radius:14px; padding:10px 12px; font-size:13px; font-weight:700; line-height:1.5; margin:0 0 12px; }
+  .datanote a { color:inherit; }
+  .datanote[hidden] { display:none; }
+  .ex[hidden] { display:none; }
+  .ex.dim { opacity:.55; }
+
+  .cta { position:fixed; left:50%; bottom:0; transform:translateX(-50%); width:min(390px,100%); padding:10px 16px calc(14px + env(safe-area-inset-bottom, 0px)); z-index:20;
+         background:linear-gradient(180deg,rgba(255,244,232,0),#FFF4E8 30%); }
+  @media (min-width:431px) { .cta { bottom:20px; border-radius:0 0 36px 36px; } }
+  .cta .sum { font-size:12.5px; color:var(--dim); text-align:center; margin-bottom:6px; min-height:16px; }
+  .cta button { width:100%; height:58px; border:0; border-radius:18px; color:#fff; font:900 17px Pretendard,sans-serif; cursor:pointer;
+                background:linear-gradient(90deg,var(--acc),var(--acc2)); box-shadow:0 10px 22px rgba(224,86,122,.35); position:relative; overflow:hidden; }
+  .cta button::after { content:""; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+                       transform:skewX(-20deg); animation:shine 3.2s ease-in-out infinite; }
+  @keyframes shine { 60%,100% { left:130%; } }
+  .cta button:disabled { background:#C9C2D3; box-shadow:none; cursor:default; }
+  .cta button:disabled::after { display:none; }
+  @media (prefers-reduced-motion: reduce) { .cta button::after { animation:none; display:none; } }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--acc); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="bg"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="top"><a class="back" href="app.html">⌂ 홈</a><div class="steps" id="steps"><i></i><i></i><i></i></div></div>
+    <div>
+      <div class="k">OUR ACC JOURNEY</div>
+      <h1>오늘, <em>몇 시까지</em><br>볼 수 있을까요?</h1>
+    </div>
+
+    <!-- 1. 시간 -->
+    <div class="ticket" id="ticket">
+      <div class="route"><span>ACC</span><span class="ln"><b>🚆</b></span><span>광주송정역</span></div>
+      <div class="mode"><button data-m="train" class="on">돌아가는 기차 시각</button><button data-m="stay">머물 시간</button></div>
+      <div class="clock">
+        <button id="minus" aria-label="10분 앞으로">−</button>
+        <button class="big" id="trainT" aria-label="기차 시각 직접 고르기">17:00</button>
+        <input type="time" id="trainIn" step="60" aria-label="돌아가는 기차 시각">
+        <button id="plus" aria-label="10분 뒤로">+</button>
+      </div>
+      <p class="tiphint" id="trainHint">숫자를 누르면 시각을 직접 고를 수 있어요</p>
+      <div class="stay" id="stay">
+        <div class="row"><button id="sMinus" aria-label="10분 줄이기">−</button><span class="big" id="stayT">2시간</span><button id="sPlus" aria-label="10분 늘리기">+</button></div>
+        <input type="range" id="stayR" min="30" max="360" step="10" value="120" aria-label="머물 시간 (분)">
+        <div class="scale"><span>30분</span><span>2시간</span><span>4시간</span><span>6시간</span></div>
+        <div class="quick" id="stayQ"><button data-s="60">1시간</button><button data-s="90">1시간 반</button><button data-s="120">2시간</button><button data-s="180">3시간</button></div>
+      </div>
+      <div class="perf"></div>
+      <div class="calc">
+        <div><small>ACC에서 나올 시각</small><b id="leaveT">–</b></div>
+        <div class="left" id="leftBox"><small>남은 관람 시간</small><b id="leftT">–</b></div>
+      </div>
+      <p class="note" id="calcNote">문화전당역 → 광주송정역 열차 약 23분(광주교통공사 2022-12-30 기준) + 걷기·기다리기 여유 20분(가정)을 빼서 계산해요.</p>
+    </div>
+
+    <!-- 2. 오는 방법 -->
+    <section class="card">
+      <h2>어떻게 왔어요?</h2>
+      <div class="arr" id="arr">
+        <button data-a="sub" class="on"><em>🚇</em>지하철<small>5번 출구</small></button>
+        <button data-a="bus"><em>🚌</em>버스<small>동구청 정류장</small></button>
+        <button data-a="car"><em>🚗</em>차<small>주차장B</small></button>
+      </div>
+    </section>
+
+    <!-- 3. 전시 -->
+    <section class="card">
+      <h2>볼 전시를 골라요 <small id="exSrc"></small></h2>
+      <div class="feef" id="feef"><button data-f="" class="on">전체</button><button data-f="무료">무료만</button><button data-f="유료">유료만</button></div>
+      <p class="datanote" id="dataNote" hidden></p>
+      <div class="exs" id="exs"></div>
+      <p class="note" style="color:var(--dim);opacity:1">카드 사진은 전시가 열리는 공간 사진이에요 (ACC 누리집 '주요 공간'). 전시 작품 사진이 아니에요.</p>
+    </section>
+  </div>
+</div>
+
+<div class="cta">
+  <div class="sum" id="sum"></div>
+  <button id="go" disabled>볼 전시를 골라 주세요</button>
+</div>
+
+<script src="acc-exhibitions.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  // 전시 정보 상태: 못 불러왔거나 기준일이 30일 넘었으면 안내
+  function exDataNote() {
+    if (!window.ACC_EXHIBITIONS) return '⚠ 전시 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.';
+    const d = window.ACC_EXHIBITIONS_DATE; if (!d) return '';
+    const days = Math.floor((Date.now() - new Date(d + 'T00:00:00').getTime()) / 86400000);
+    return days > 30 ? `⚠ 전시 정보 기준일(${d})에서 ${days}일 지났어요. 바뀐 전시가 있을 수 있으니 ACC 누리집에서 확인해 주세요.` : '';
+  }
+  { const n = exDataNote(); if (n) { $('dataNote').hidden = false; $('dataNote').innerHTML = n + " <a href=\"https://www.acc.go.kr/main/exhibition.do?PID=0202\" target=\"_blank\" rel=\"noopener\">현재전시 보기 ↗</a>"; } }
+  const NOW = new Date(), nowMin = NOW.getHours() * 60 + NOW.getMinutes();
+  const today = NOW.getFullYear() + '-' + String(NOW.getMonth() + 1).padStart(2, '0') + '-' + String(NOW.getDate()).padStart(2, '0');
+  const fmt = m => String(Math.floor(((m % 1440) + 1440) % 1440 / 60)).padStart(2, '0') + ':' + String(((m % 60) + 60) % 60).padStart(2, '0');
+  const dur = m => m <= 0 ? '0분' : (m >= 60 ? Math.floor(m / 60) + '시간 ' : '') + (m % 60 ? m % 60 + '분' : '');
+  const TRAIN_RIDE = 23, BUFFER = 20;           // 열차 약 23분(근거 있음) + 여유 20분(가정)
+
+  // 상태
+  let mode = 'train', train = Math.max(Math.ceil((nowMin + 150) / 10) * 10, 600), stay = 120, arrive = 'sub', fee = '';
+  const picked = new Set();
+
+  // 1. 시간
+  function leftMin() { return mode === 'train' ? train - BUFFER - TRAIN_RIDE - nowMin : stay; }
+  function renderTime() {
+    $('ticket').classList.toggle('staymode', mode === 'stay');
+    document.querySelectorAll('.mode button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+    $('stayT').textContent = dur(stay); $('stayR').value = stay;
+    document.querySelectorAll('#stayQ button').forEach(b => b.classList.toggle('on', +b.dataset.s === stay));
+    $('trainT').textContent = fmt(train);
+    const left = leftMin();
+    $('leaveT').textContent = mode === 'train' ? fmt(train - BUFFER - TRAIN_RIDE) : fmt(nowMin + stay);
+    $('leftT').textContent = left > 0 ? dur(left) : '시간이 부족해요';
+    $('leftBox').className = left > 0 ? 'left' : 'late';
+    $('calcNote').hidden = mode !== 'train'; $('trainHint').hidden = mode !== 'train';
+    renderEx(); renderCta();
+  }
+  document.querySelectorAll('.mode button').forEach(b => b.onclick = () => { mode = b.dataset.m; renderTime(); });
+  $('minus').onclick = () => { train -= 10; renderTime(); };
+  // 숫자를 누르면 휴대폰 시간 선택창으로 바로 고르기
+  $('trainT').onclick = () => {
+    $('trainIn').value = fmt(train);
+    try { $('trainIn').showPicker(); } catch (e) { $('trainIn').style.pointerEvents = 'auto'; $('trainIn').focus(); }
+  };
+  $('trainIn').onchange = e => { if (!e.target.value) return; const [h, m] = e.target.value.split(':').map(Number); train = h * 60 + m; renderTime(); };
+  $('plus').onclick = () => { train += 10; renderTime(); };
+  // 머물 시간: 10분 단위로 30분~6시간
+  const setStay = m => { stay = Math.min(360, Math.max(30, m)); renderTime(); };
+  $('sMinus').onclick = () => setStay(stay - 10);
+  $('sPlus').onclick = () => setStay(stay + 10);
+  $('stayR').oninput = e => setStay(+e.target.value);
+  document.querySelectorAll('#stayQ button').forEach(b => b.onclick = () => setStay(+b.dataset.s));
+
+  // 2. 오는 방법
+  document.querySelectorAll('#arr button').forEach(b => b.onclick = () => {
+    arrive = b.dataset.a; document.querySelectorAll('#arr button').forEach(x => x.classList.toggle('on', x === b)); renderCta();
+  });
+
+  // 3. 전시 — 오늘 볼 수 있는지·남은 시간 안에 입장 가능한지 표시
+  const COL = { cc:['#B9A6EA','#7E68C0'], ci:['#BFE38F','#6FA83A'], ch:['#FFE18A','#E0A91F'], at:['#FFB3B3','#D95454'], pl:['#FFD0A8','#E98B4C'], dp:['#AFD3F5','#4F8FCF'] };
+  const FL = f => f.endsWith('F') ? '지상 ' + f[0] + '층' : '지하 ' + f.slice(1) + '층';
+  const hm = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  function win(e) {
+    const day = NOW.getDay(); if (day === 1 && e.key !== 'facade') return null;
+    const r = e.time.match(/(\d{1,2}:\d{2})–(\d{1,2}:\d{2})/); if (!r) return null;
+    let open = hm(r[1]), close = hm(r[2]);
+    if (/수·토 20:00까지/.test(e.time) && (day === 3 || day === 6)) close = 1200;
+    let last = close; const lm = e.time.match(/입장 마감 (\d{1,2}:\d{2})/); if (lm) last = hm(lm[1]);
+    if (/입장 마감 1시간 전/.test(e.time)) last = close - 60;
+    return { open, close, last };
+  }
+  function state(e) {
+    const w = win(e); if (!w) return ['off', NOW.getDay() === 1 ? '오늘 휴관' : '시간 확인 필요'];
+    const end = nowMin + Math.max(leftMin(), 0);
+    if (nowMin >= w.last) return ['off', '오늘 입장 끝'];
+    if (end <= w.open) return ['off', fmt(w.open) + ' 시작 · 시간 안 됨'];
+    if (nowMin < w.open) return ['soon', fmt(w.open) + '에 열어요'];
+    if (w.last - nowMin <= 60) return ['warn', '곧 입장 마감 ' + fmt(w.last)];
+    return ['on', '입장 ' + fmt(w.last) + '까지'];
+  }
+  const LIVE = (window.ACC_EXHIBITIONS || []).filter(e => today >= e.start && (!e.end || today <= e.end));
+  $('exSrc').textContent = window.ACC_EXHIBITIONS_SOURCE ? window.ACC_EXHIBITIONS_SOURCE.replace('ACC 누리집 현재전시 · ', '') : '';
+  function renderEx() {
+    $('exs').innerHTML = LIVE.map(e => {
+      const r = (e.rooms || [])[0] || [], c = COL[r[1]] || ['#ddd', '#aaa'], s = state(e);
+      return `<button class="ex${picked.has(e.key) ? ' on' : ''}${s[0] === 'off' ? ' dim' : ''}" data-k="${e.key}" ${fee && e.fee !== fee ? 'hidden' : ''} aria-pressed="${picked.has(e.key)}">
+        <span class="ph" style="--c1:${c[0]};--c2:${c[1]};${e.photo ? `background-image:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45)),url(acc-photos/${e.photo});background-size:cover;background-position:center` : ''}"><span class="fl">${r[0] ? FL(r[0]) + (r[3] ? '(추정)' : '') : ''}</span></span><span class="chk">✓</span>
+        <b>${e.name}</b><small>${e.place}</small>
+        <span class="tags"><span class="fee ${e.fee === '유료' ? 'paid' : 'free'}">${e.fee || ''}</span><span class="st ${s[0]}">${s[1]}</span></span></button>`;
+    }).join('');
+    $('exs').querySelectorAll('.ex').forEach(b => b.onclick = () => {
+      picked.has(b.dataset.k) ? picked.delete(b.dataset.k) : picked.add(b.dataset.k); renderEx(); renderCta();
+    });
+  }
+  document.querySelectorAll('#feef button').forEach(b => b.onclick = () => {
+    fee = b.dataset.f; document.querySelectorAll('#feef button').forEach(x => x.classList.toggle('on', x === b)); renderEx();
+  });
+
+  // 진행 표시 + 아래 버튼
+  function renderCta() {
+    const left = leftMin(), n = picked.size;
+    const done = [left > 0, true, n > 0];
+    document.querySelectorAll('#steps i').forEach((i, k) => i.classList.toggle('on', done[k]));
+    $('go').disabled = !n || left <= 0;
+    $('go').textContent = left <= 0 ? '기차 시각을 늦춰 주세요' : n ? `전시 ${n}개 · 길 안내 받기 ›` : '볼 전시를 골라 주세요';
+    const ARR = { sub:'지하철', bus:'버스', car:'차' };
+    $('sum').textContent = left > 0 ? `${ARR[arrive]}로 옴 · 남은 관람 ${dur(left)}` : '';
+  }
+  $('go').onclick = () => {
+    const left = leftMin(); if (left <= 0 || !picked.size) return;
+    location.href = 'acc-inside.html?ex=' + [...picked].join(',') + '&min=' + left + '&a=' + arrive;
+  };
+  // 내부 약도에서 '코스 다시 짜기'로 오면 고른 것 그대로 채워 둠
+  const q = new URLSearchParams(location.search);
+  (q.get('ex') || '').split(',').filter(k => LIVE.some(e => e.key === k)).forEach(k => picked.add(k));
+  if (['sub','bus','car'].includes(q.get('a'))) { arrive = q.get('a'); document.querySelectorAll('#arr button').forEach(x => x.classList.toggle('on', x.dataset.a === arrive)); }
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  renderTime();
+</script>
+</body>
+</html>

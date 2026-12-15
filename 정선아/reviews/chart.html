@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACC 리뷰 대시보드</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #eef0f5;
+    --surface-1: #ffffff;
+    --surface-2: #f6f7fb;
+    --text-primary: #14151a;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --grid: #e6e7ee;
+    --border: rgba(20,21,26,0.06);
+    --shadow: 0 6px 24px rgba(31,41,80,0.07), 0 1px 3px rgba(31,41,80,0.05);
+    --series-1: #2a78d6;      /* 네이버 방문자 (N) */
+    --series-1-soft: #cde2fb;
+    --series-2: #eb6834;      /* 네이버 블로그 (B) */
+    --series-2-soft: #fbd9c9;
+    --star-5: #184f95;
+    --star-45: #2a78d6;
+    --star-4: #5598e7;
+    --star-1: #86b6ef;
+    --track: #edf1f8;
+    --accent: #6250d6;
+    --chip-sure-bg: #e3f1e3;  --chip-sure-ink: #006300;
+    --chip-hypo-bg: #f1eefc;  --chip-hypo-ink: #4a3aa7;
+    --tip-bg: #14151a; --tip-text: #f0efec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0d0d0d; --surface-1: #1a1a19; --surface-2: #222221;
+      --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781;
+      --grid: #2c2c2a; --border: rgba(255,255,255,0.08); --shadow: none;
+      --series-1: #3987e5; --series-1-soft: #1c3557;
+      --series-2: #d95926; --series-2-soft: #4a2617;
+      --star-5: #86b6ef; --star-45: #5598e7; --star-4: #2a78d6; --star-1: #184f95;
+      --track: #262624; --accent: #9085e9;
+      --chip-sure-bg: #12301a; --chip-sure-ink: #0ca30c;
+      --chip-hypo-bg: #26213f; --chip-hypo-ink: #b3abf2;
+      --tip-bg: #f0efec; --tip-text: #14151a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface-1: #1a1a19; --surface-2: #222221;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781;
+    --grid: #2c2c2a; --border: rgba(255,255,255,0.08); --shadow: none;
+    --series-1: #3987e5; --series-1-soft: #1c3557;
+    --series-2: #d95926; --series-2-soft: #4a2617;
+    --star-5: #86b6ef; --star-45: #5598e7; --star-4: #2a78d6; --star-1: #184f95;
+    --track: #262624; --accent: #9085e9;
+    --chip-sure-bg: #12301a; --chip-sure-ink: #0ca30c;
+    --chip-hypo-bg: #26213f; --chip-hypo-ink: #b3abf2;
+    --tip-bg: #f0efec; --tip-text: #14151a;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--page); color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; line-height: 1.5;
+  }
+  .app {
+    max-width: 1280px; margin: 24px auto; background: var(--surface-1); border-radius: 24px;
+    box-shadow: var(--shadow); display: grid; grid-template-columns: 196px 1fr; min-height: calc(100vh - 48px); overflow: hidden;
+  }
+
+  /* sidebar */
+  .side { padding: 28px 18px; border-right: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+  .logo { display: block; width: 34px; height: 34px; border-radius: 10px; position: relative; flex: none; }
+  .logo::before, .logo::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; mix-blend-mode: multiply; }
+  .logo::before { left: 0; top: 6px; background: var(--series-1); }
+  .logo::after  { right: 0; top: 6px; background: var(--series-2); opacity: .9; }
+  .brand b { font-size: 15px; letter-spacing: .02em; }
+  .nav a {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: var(--text-secondary); text-decoration: none;
+  }
+  .nav a:hover, .nav a.on { background: var(--surface-2); color: var(--text-primary); }
+  .nav .ico { width: 18px; height: 18px; flex: none; color: var(--text-muted); }
+  .nav a.on .ico { color: var(--accent); }
+
+  /* main */
+  .main { padding: 22px 32px 40px; min-width: 0; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .crumb { font-size: 13px; color: var(--text-secondary); }
+  .crumb b { color: var(--text-primary); font-weight: 600; }
+  .toplinks { display: flex; gap: 22px; align-items: center; font-size: 13px; }
+  .toplinks a { color: var(--text-secondary); text-decoration: none; padding-bottom: 4px; }
+  .toplinks a.on { color: var(--accent); border-bottom: 2px solid var(--accent); }
+  .theme-btn { font: inherit; font-size: 12px; color: var(--text-secondary); background: var(--surface-2); border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.01em; }
+  .path { font-size: 12.5px; color: var(--text-muted); margin: 0 0 22px; }
+
+  .grid { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 24px; align-items: start; }
+  .panel { background: var(--surface-2); border-radius: 20px; padding: 22px 22px 18px; }
+  .panel + .panel { margin-top: 24px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .panel h2 { font-size: 17px; margin: 0; }
+  .panel .desc { font-size: 12.5px; color: var(--text-secondary); margin: 2px 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-secondary); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+  /* pill bar rows */
+  .scale { display: grid; grid-template-columns: 210px 1fr 74px; gap: 14px; font-size: 11.5px; color: var(--text-muted); margin-bottom: 6px; }
+  .scale .ticks { position: relative; height: 16px; }
+  .scale .ticks span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  .rows { position: relative; }
+  .rows::before { /* vertical gridlines behind pills */
+    content: ""; position: absolute; top: 0; bottom: 0; left: calc(210px + 14px); right: calc(74px + 14px);
+    background-image: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 100%);
+    background-size: var(--tick) 100%; pointer-events: none;
+  }
+  .prow { position: relative; display: grid; grid-template-columns: 210px 1fr 74px; gap: 14px; align-items: center; }
+  .prow + .prow { margin-top: 12px; }
+  .chip {
+    display: flex; align-items: center; gap: 10px; background: var(--surface-1); border-radius: 999px;
+    padding: 6px 12px 6px 6px; box-shadow: var(--shadow); min-width: 0;
+  }
+  .badge {
+    width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    font-size: 12px; font-weight: 700; color: var(--text-primary); background: var(--surface-2); border: 2px solid var(--grid);
+  }
+  .chip .t { font-size: 12.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip .s { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+  .pill { position: relative; height: 34px; border-radius: 999px; background: var(--track); }
+  .pill .fill { position: absolute; left: 0; top: 0; bottom: 0; display: flex; gap: 2px; border-radius: 999px; overflow: hidden; }
+  .seg { height: 100%; min-width: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; outline: none; cursor: default; }
+  .seg:hover, .seg:focus-visible { filter: brightness(1.12); }
+  .seg:focus-visible { box-shadow: inset 0 0 0 2px var(--surface-1); }
+  .end { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .end b { display: block; font-size: 17px; color: var(--text-primary); line-height: 1.1; }
+
+  /* KPI rings */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 24px; }
+  .kpi { background: var(--surface-2); border-radius: 20px; padding: 16px; display: flex; align-items: center; gap: 14px; }
+  .ring { width: 58px; height: 58px; flex: none; }
+  .ring text { font-size: 15px; font-weight: 700; fill: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .kpi .k { font-size: 12px; color: var(--text-secondary); }
+  .kpi .v { font-size: 20px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi .v small { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+  /* right column */
+  .rcol .card { background: var(--surface-1); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+  .rcol .card + .card { margin-top: 18px; }
+  .rcol h3 { font-size: 14px; margin: 0 0 12px; }
+  .profile { text-align: center; padding-top: 22px !important; }
+  .profile .logo { width: 54px; height: 54px; margin: 0 auto 10px; }
+  .profile .logo::before, .profile .logo::after { width: 34px; height: 34px; top: 10px; }
+  .profile b { display: block; font-size: 16px; }
+  .profile span { font-size: 12px; color: var(--text-muted); }
+  .src { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .src + .src { margin-top: 8px; }
+  .src .bar { width: 3px; align-self: stretch; border-radius: 3px; }
+  .src .n { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .src small { display: block; color: var(--text-muted); font-size: 11px; }
+  .pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; text-align: center; }
+  .pair + .pair { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--grid); }
+  .pair .lbl { grid-column: 1 / -1; font-size: 12px; color: var(--text-secondary); text-align: left; margin-bottom: 2px; }
+  .pair .who { font-size: 11px; color: var(--text-muted); }
+
+  /* insight columns */
+  .cols-title { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 28px 0 10px; }
+  .cols-title div { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--text-secondary); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .icard { background: var(--surface-1); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+  .tag.sure { background: var(--chip-sure-bg); color: var(--chip-sure-ink); }
+  .tag.hypo { background: var(--chip-hypo-bg); color: var(--chip-hypo-ink); }
+  .icard h4 { font-size: 14px; margin: 10px 0 10px; line-height: 1.4; }
+  .ev { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--text-secondary); }
+  .ev + .ev { margin-top: 6px; }
+  .ev b { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .ids { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+
+  .note { font-size: 11.5px; color: var(--text-muted); margin: 12px 0 0; }
+  details { margin-top: 10px; font-size: 12.5px; }
+  summary { cursor: pointer; color: var(--text-secondary); }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 12px; background: var(--surface-1); border-radius: 10px; overflow: hidden; }
+  th, td { border-bottom: 1px solid var(--grid); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tip {
+    position: fixed; z-index: 10; pointer-events: none; max-width: 300px; background: var(--tip-bg); color: var(--tip-text);
+    border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; opacity: 0; transition: opacity .08s;
+  }
+  .tip.on { opacity: 1; }
+
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: 1fr; }
+    .rcol { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .rcol .card + .card { margin-top: 0; }
+    .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; margin: 0; border-radius: 0; }
+    .side { border-right: 0; border-bottom: 1px solid var(--border); padding: 14px 16px 8px; }
+    .brand { margin-bottom: 10px; }
+    .nav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 6px; }
+    .nav a { flex: none; padding: 8px 10px; }
+    .main { padding: 16px 16px 32px; }
+    .toplinks a { display: none; }
+    h1 { font-size: 24px; }
+    .panel { padding: 16px 14px 14px; }
+    .scale, .prow { grid-template-columns: 92px 1fr 54px; gap: 8px; }
+    .rows::before { left: calc(92px + 8px); right: calc(54px + 8px); }
+    .chip { padding: 4px 8px 4px 4px; gap: 6px; }
+    .badge { width: 24px; height: 24px; font-size: 11px; }
+    .chip .s { display: none; }
+    .pill { height: 28px; }
+    .end b { font-size: 15px; }
+    .kpis { gap: 10px; }
+    .kpi { padding: 12px; gap: 10px; }
+    .ring { width: 46px; height: 46px; }
+    .kpi .v { font-size: 17px; }
+    .cols, .cols-title { grid-template-columns: 1fr; }
+    .cols-title { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><b>ACC 리뷰</b></div>
+    <nav class="nav" aria-label="바로가기">
+      <a href="#overview" class="on"><svg class="ico" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="2"/><rect x="10" y="1" width="7" height="7" rx="2"/><rect x="1" y="10" width="7" height="7" rx="2"/><rect x="10" y="10" width="7" height="7" rx="2"/></svg>개요</a>
+      <a href="#stars"><svg class="ico" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M9 1.5l2.2 4.6 5 .7-3.6 3.5.9 5L9 12.9l-4.5 2.4.9-5L1.8 6.8l5-.7z"/></svg>별점</a>
+      <a href="#keywords"><svg class="ico" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="3" width="16" height="3" rx="1.5"/><rect x="1" y="8" width="11" height="3" rx="1.5"/><rect x="1" y="13" width="7" height="3" rx="1.5"/></svg>키워드</a>
+      <a href="#compare"><svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M9 2.5v13"/></svg>출처 비교</a>
+      <a href="#insights"><svg class="ico" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M9 1a6 6 0 0 0-3.5 10.9V14h7v-2.1A6 6 0 0 0 9 1zM6.5 15.5h5V17h-5z"/></svg>인사이트</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="crumb">정선아 › D4 광주지역자원 › <b>ACC 리뷰</b></div>
+      <div class="toplinks">
+        <a href="#stars" class="on">별점</a><a href="#keywords">키워드</a><a href="#insights">인사이트</a>
+        <button class="theme-btn" id="themeBtn" type="button">화면 밝기 전환</button>
+      </div>
+    </div>
+    <h1 id="overview">국립아시아문화전당 리뷰 대시보드</h1>
+    <p class="path">원본 reviews.xlsx · 네이버 방문자 리뷰 N1~N50 · 네이버 블로그 리뷰 B1~B50 · 작성 2026-11-16 · 정선아 (Claude 보조) · 숫자는 모두 리뷰 수</p>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid">
+      <div>
+        <section class="panel" id="stars" aria-labelledby="h-stars">
+          <div class="panel-head">
+            <div><h2 id="h-stars">대상별 별점 분포</h2><p class="desc">네이버 방문자 리뷰 50건 · 블로그 리뷰는 별점이 없어 빠짐</p></div>
+            <div class="legend" id="lg1"></div>
+          </div>
+          <div class="scale" id="sc1"></div>
+          <div class="rows" id="chart1"></div>
+          <p class="note">오른쪽 숫자 = 평균 별점 · 리뷰 수. 막대에 마우스를 올리면 리뷰 번호가 보입니다.</p>
+          <details><summary>표로 보기</summary><table id="t1"></table></details>
+        </section>
+
+        <section class="panel" id="keywords" aria-labelledby="h-kw">
+          <div class="panel-head">
+            <div><h2 id="h-kw">자주 나온 키워드 TOP 10</h2><p class="desc">87건 (방문자 50 + 블로그 37, ACC 공식 블로그 글 13건 제외) · 한 리뷰에 여러 번 나와도 1로 셈</p></div>
+            <div class="legend" id="lg2"></div>
+          </div>
+          <div class="scale" id="sc2"></div>
+          <div class="rows" id="chart2"></div>
+          <p class="note">기관 이름(ACC·아시아문화전당), "좋다" 같은 일반적인 말, "전시"는 뺐습니다. 인상파 = 인상파·인상주의, 미디어 = 미디어아트·미디어월 등, 가격 = 입장료·관람료·○○원. 뜻이 다른 말은 손으로 확인해 뺐습니다(「아이, 휴먼」·"자주 묻는 질문"·그림 속 "물놀이"). "아이"는 잘못 잡히는 말이 많아 순위에서 빼고 동행 태그로 대신했습니다(아이·가족 13건). 블로그는 2026-11-16에 다시 읽은 본문과 제목으로 셌습니다.</p>
+          <details><summary>표로 보기 (근거 번호 포함)</summary><table id="t2"></table></details>
+        </section>
+      </div>
+
+      <aside class="rcol" id="compare">
+        <div class="card profile">
+          <span class="logo" aria-hidden="true"></span>
+          <b>국립아시아문화전당</b>
+          <span>전남광주통합특별시 동구 · 네이버 플레이스 37039338</span>
+        </div>
+        <div class="card">
+          <h3>수집 출처</h3>
+          <div class="src"><span class="bar" style="background:var(--series-1)"></span><div>네이버 방문자 리뷰<small>방문일 2026-05-29 ~ 11-12</small></div><span class="n">50</span></div>
+          <div class="src"><span class="bar" style="background:var(--series-2)"></span><div>네이버 블로그 리뷰<small>작성일 2026-11-06 ~ 11-16 · 공식 글 13건 제외</small></div><span class="n">37</span></div>
+        </div>
+        <div class="card">
+          <h3>출처별 비교</h3>
+          <div id="pairs"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="insights" aria-label="인사이트">
+      <div class="cols-title"><div>인사이트 ①</div><div>인사이트 ②</div><div>인사이트 ③</div></div>
+      <div class="cols">
+        <article class="icard">
+          <span class="tag sure">확실</span>
+          <h4>전시 반응은 블로그에서, 공간·편의 반응은 방문자 리뷰에서 나온다</h4>
+          <div class="ev">전시명 언급 · 블로그 <b>28/37 (76%)</b></div>
+          <div class="ev">전시명 언급 · 방문자 <b>8/50 (16%)</b></div>
+          <div class="ev">방문자 미분류 <b>20</b> · 공간 <b>13</b></div>
+          <p class="ids">근거: N6, N7, N14, N16, N18, N19, N20, N22 / 블로그 전시 태그 28건</p>
+        </article>
+        <article class="icard">
+          <span class="tag hypo">가설</span>
+          <h4>누구와 오느냐에 따라 찾는 대상이 다르다</h4>
+          <div class="ev">체험 리뷰 <b>6건</b> 모두 아이·가족 동행</div>
+          <div class="ev">아이·가족 <b>13건</b>: 체험 <b>6</b> · 공간 3 · 전시 3 · 미분류 1</div>
+          <div class="ev">연인·친구 <b>6건</b>: 전시 <b>3</b> · 공간 2 · 미분류 1</div>
+          <p class="ids">근거: N21, N31, N36, N42, N48, B43 / B10, B13, B42 · 데이트 글 B1, B13, B24, B41 · 동행을 밝힌 리뷰 19/87</p>
+        </article>
+        <article class="icard">
+          <span class="tag hypo">가설</span>
+          <h4>유료 전시일수록 실망이 나온다: 가격이 기대치를 정한다</h4>
+          <div class="ev">유료 전시 언급 불만·섞임 <b>4/23 (17%)</b></div>
+          <div class="ev">그 밖의 리뷰 불만·섞임 <b>3/58 (5%)</b></div>
+          <div class="ev">비교 기준은 서울 · 무료는 "알차다"는 칭찬</div>
+          <p class="ids">근거: N7, N22, B32, B37 / N42, B33, B43 · 서울 비교 B7, B32, B37, N25, B30 · 무료 칭찬 N9, B19, B49</p>
+        </article>
+      </div>
+      <p class="note">자세한 근거와 한계는 같은 폴더의 my-analysis.md에 있습니다. "가설"은 근거가 몇 건뿐이라 더 많은 리뷰로 확인이 필요합니다.</p>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+// ---- data: 대상별 별점 (reviews.xlsx 방문자리뷰_태그 시트, 2026-11-16) ----
+const STARS = [
+  { key: "5",   label: "5점",   color: "var(--star-5)",  ink: "#ffffff" },
+  { key: "4.5", label: "4.5점", color: "var(--star-45)", ink: "#ffffff" },
+  { key: "4",   label: "4점",   color: "var(--star-4)",  ink: "#ffffff" },
+  { key: "1",   label: "1점",   color: "var(--star-1)",  ink: "#0b0b0b" },
+];
+const TARGETS = [
+  { name: "미분류", en: "UNSORTED", ids: { "5": ["N2","N4","N8","N10","N11","N12","N13","N29","N30","N32","N34","N35","N37","N41","N44","N46","N50"], "4.5": ["N43","N45"], "4": ["N5"], "1": [] } },
+  { name: "공간",   en: "SPACE",    ids: { "5": ["N1","N17","N23","N24","N25","N27","N28","N38","N39","N47","N49"], "4.5": ["N33"], "4": ["N26"], "1": [] } },
+  { name: "전시",   en: "EXHIBITION", ids: { "5": ["N3","N6","N7","N9","N14","N16","N18","N19","N20","N40"], "4.5": [], "4": [], "1": ["N22"] } },
+  { name: "체험",   en: "PROGRAM",  ids: { "5": ["N21","N42"], "4.5": ["N31","N36"], "4": ["N48"], "1": [] } },
+  { name: "공연",   en: "PERFORMANCE", ids: { "5": ["N15"], "4.5": [], "4": [], "1": [] } },
+];
+// ---- data: 키워드 TOP 10 (리뷰 수, 근거 번호) ----
+const KW = [
+  { kw: "체험",   N: ["N16","N20","N21","N27","N31","N36","N47","N48"], B: ["B1","B3","B11","B13","B18","B24","B26","B34","B36","B37","B41","B43","B44","B45","B50"] },
+  { kw: "인상파", N: ["N7","N19","N20"], B: ["B1","B3","B7","B11","B12","B13","B18","B27","B29","B30","B32","B36","B37","B39","B41","B42","B44","B45"] },
+  { kw: "미디어", N: ["N47"], B: ["B3","B4","B7","B18","B24","B26","B29","B30","B32","B33","B34","B36","B37","B39","B41","B43","B50"] },
+  { kw: "무료",   N: ["N9","N20","N21","N22"], B: ["B3","B13","B16","B18","B19","B24","B26","B33","B43","B44","B45","B47","B49"] },
+  { kw: "가격",   N: ["N16","N21"], B: ["B1","B7","B13","B16","B18","B24","B32","B33","B36","B37","B41","B43","B44","B45","B49"] },
+  { kw: "주차",   N: ["N1","N17","N20","N24","N28","N36","N42"], B: ["B1","B19","B24","B32","B43","B44","B45","B49"] },
+  { kw: "자주",   N: ["N2","N4","N8","N10","N12","N21","N44","N46"], B: ["B6","B33","B37","B39"] },
+  { kw: "원화",   N: ["N19"], B: ["B1","B3","B13","B29","B30","B36","B37","B41","B44","B45"] },
+  { kw: "실내",   N: ["N27","N36"], B: ["B1","B13","B18","B24","B26","B32","B34","B39","B41"] },
+  { kw: "식객",   N: ["N6","N7","N14","N16","N22"], B: ["B18","B25","B37","B45","B46"] },
+];
+// ---- data: 출처별 비교 (태그 시트) ----
+const PAIRS = [
+  { label: "전시명을 쓴 리뷰", n: [8, 50], b: [28, 37] },
+  { label: "아이·가족 동행", n: [10, 50], b: [3, 37] },
+  { label: "만족 (판단 가능한 리뷰 중)", n: [47, 50], b: [27, 31] },
+];
+
+const tip = document.getElementById("tip");
+function showTip(e, html) {
+  tip.innerHTML = html; tip.classList.add("on");
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (e.type === "focus") { const b = e.target.getBoundingClientRect(); x = b.left; y = b.bottom + 8; }
+  if (x + r.width > innerWidth - 8) x = innerWidth - r.width - 8;
+  if (y + r.height > innerHeight - 8) y = y - r.height - 28;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip() { tip.classList.remove("on"); }
+function bindTip(el, html) {
+  el.tabIndex = 0;
+  el.addEventListener("mousemove", e => showTip(e, html));
+  el.addEventListener("mouseleave", hideTip);
+  el.addEventListener("focus", e => showTip(e, html));
+  el.addEventListener("blur", hideTip);
+}
+function legend(id, items) {
+  document.getElementById(id).innerHTML = items.map(i => `<span><i class="sw" style="background:${i.color}"></i>${i.label}</span>`).join("");
+}
+function scale(id, max, step) {
+  let t = ""; for (let v = 0; v <= max; v += step) t += `<span style="left:${v / max * 100}%">${v}</span>`;
+  document.getElementById(id).innerHTML = `<div></div><div class="ticks">${t}</div><div></div>`;
+}
+function ring(pct, color, size = 58, label) {
+  const r = 24, c = 2 * Math.PI * r, d = c * pct;
+  return `<svg class="ring" viewBox="0 0 58 58" role="img" aria-label="${label}">
+    <circle cx="29" cy="29" r="${r}" fill="none" stroke="var(--track)" stroke-width="6"/>
+    <circle cx="29" cy="29" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"
+      stroke-dasharray="${d} ${c}" transform="rotate(-90 29 29)"/>
+    <text x="29" y="34" text-anchor="middle">${Math.round(pct * 100)}</text></svg>`;
+}
+function pillRows(containerId, rows, max, step) {
+  const c = document.getElementById(containerId);
+  c.style.setProperty("--tick", (step / max * 100) + "%");
+  rows.forEach(r => {
+    const row = document.createElement("div"); row.className = "prow";
+    row.innerHTML = `<div class="chip"><span class="badge">${r.badge}</span><div style="min-width:0"><div class="t">${r.title}</div><div class="s">${r.sub}</div></div></div>
+      <div class="pill"><div class="fill" style="width:${r.total / max * 100}%"></div></div>
+      <div class="end">${r.end}</div>`;
+    const fill = row.querySelector(".fill");
+    r.segs.forEach(s => {
+      if (!s.ids.length) return;
+      const el = document.createElement("div"); el.className = "seg";
+      el.style.flex = s.ids.length + " 0 0"; el.style.background = s.color; el.style.color = s.ink;
+      el.setAttribute("aria-label", s.tip.replace(/<[^>]+>/g, " "));
+      if (s.ids.length >= 2) el.textContent = s.ids.length;
+      bindTip(el, s.tip);
+      fill.appendChild(el);
+    });
+    c.appendChild(row);
+  });
+}
+
+// KPI ring tiles
+(function () {
+  const k = [
+    { pct: 87 / 100, color: "var(--accent)", ring: false, key: "분석한 리뷰", val: "87<small> 건</small>", sub: "N 50 · B 37" },
+    { pct: 41 / 50, color: "var(--star-5)", key: "5점 비율 (방문자)", val: "82<small> %</small>", sub: "41 / 50 · 평균 4.81" },
+    { pct: 28 / 37, color: "var(--series-2)", key: "전시명 언급 (블로그)", val: "76<small> %</small>", sub: "28 / 37" },
+    { pct: 8 / 50, color: "var(--series-1)", key: "전시명 언급 (방문자)", val: "16<small> %</small>", sub: "8 / 50" },
+  ];
+  document.getElementById("kpis").innerHTML = k.map((x, i) => `<div class="kpi">
+      ${i === 0 ? `<svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="var(--series-1)" stroke-width="6" stroke-dasharray="${2*Math.PI*24*50/87} ${2*Math.PI*24}" transform="rotate(-90 29 29)"/><circle cx="29" cy="29" r="24" fill="none" stroke="var(--series-2)" stroke-width="6" stroke-dasharray="${2*Math.PI*24*37/87 - 3} ${2*Math.PI*24}" stroke-dashoffset="${-(2*Math.PI*24*50/87) - 1.5}" transform="rotate(-90 29 29)"/></svg>`
+        : ring(x.pct, x.color, 58, x.key + " " + x.val.replace(/<[^>]+>/g, ""))}
+      <div><div class="k">${x.key}</div><div class="v">${x.val}</div><div class="k" style="color:var(--text-muted)">${x.sub}</div></div></div>`).join("");
+})();
+
+// chart 1
+(function () {
+  legend("lg1", STARS); scale("sc1", 20, 5);
+  pillRows("chart1", TARGETS.map((t, i) => {
+    const n = STARS.reduce((s, st) => s + t.ids[st.key].length, 0);
+    const avg = STARS.reduce((s, st) => s + t.ids[st.key].length * parseFloat(st.key), 0) / n;
+    return {
+      badge: t.name.slice(0, 1), title: t.name, sub: t.en, total: n,
+      end: `<b>${avg.toFixed(2)}</b>${n}건`,
+      segs: STARS.map(st => ({ ids: t.ids[st.key], color: st.color, ink: st.ink, tip: `<b>${t.name} · ${st.label} ${t.ids[st.key].length}건</b><br>${t.ids[st.key].join(", ")}` })),
+    };
+  }), 20, 5);
+  document.getElementById("t1").innerHTML = `<tr><th>대상</th>${STARS.map(s => `<th class="num">${s.label}</th>`).join("")}<th class="num">합계</th><th class="num">평균</th></tr>` +
+    TARGETS.map(t => {
+      const n = STARS.reduce((s, st) => s + t.ids[st.key].length, 0);
+      const sum = STARS.reduce((s, st) => s + t.ids[st.key].length * parseFloat(st.key), 0);
+      return `<tr><td>${t.name}</td>${STARS.map(s => `<td class="num">${t.ids[s.key].length}</td>`).join("")}<td class="num">${n}</td><td class="num">${(sum / n).toFixed(2)}</td></tr>`;
+    }).join("") + `<tr><td><b>전체</b></td><td class="num">41</td><td class="num">5</td><td class="num">3</td><td class="num">1</td><td class="num">50</td><td class="num">4.81</td></tr>`;
+})();
+
+// chart 2
+(function () {
+  const S = [{ key: "N", label: "네이버 방문자 (N)", color: "var(--series-1)" }, { key: "B", label: "네이버 블로그 (B)", color: "var(--series-2)" }];
+  legend("lg2", S); scale("sc2", 25, 5);
+  pillRows("chart2", KW.map((k, i) => ({
+    badge: i + 1, title: k.kw, sub: `N ${k.N.length} · B ${k.B.length}`, total: k.N.length + k.B.length,
+    end: `<b>${k.N.length + k.B.length}</b>건`,
+    segs: S.map(s => ({ ids: k[s.key], color: s.color, ink: "#ffffff", tip: `<b>${k.kw} · ${s.label} ${k[s.key].length}건</b><br>${k[s.key].join(", ")}` })),
+  })), 25, 5);
+  document.getElementById("t2").innerHTML = `<tr><th>순위</th><th>키워드</th><th class="num">합계</th><th class="num">N</th><th class="num">B</th><th>근거 번호</th></tr>` +
+    KW.map((k, i) => `<tr><td class="num">${i + 1}</td><td>${k.kw}</td><td class="num">${k.N.length + k.B.length}</td><td class="num">${k.N.length}</td><td class="num">${k.B.length}</td><td>${k.N.concat(k.B).join(", ")}</td></tr>`).join("");
+})();
+
+// right column: paired rings
+(function () {
+  document.getElementById("pairs").innerHTML = PAIRS.map(p => `<div class="pair"><div class="lbl">${p.label}</div>
+      <div>${ring(p.n[0] / p.n[1], "var(--series-1)", 58, "방문자 " + p.label)}<div class="who">방문자 ${p.n[0]}/${p.n[1]}</div></div>
+      <div>${ring(p.b[0] / p.b[1], "var(--series-2)", 58, "블로그 " + p.label)}<div class="who">블로그 ${p.b[0]}/${p.b[1]}</div></div></div>`).join("") +
+    `<p class="note" style="margin-top:12px">링 안 숫자 = %. 파랑 = 방문자(N), 주황 = 블로그(B).</p>`;
+})();
+
+// nav highlight + theme toggle
+(function () {
+  const links = [...document.querySelectorAll(".nav a")];
+  links.forEach(a => a.addEventListener("click", () => { links.forEach(x => x.classList.remove("on")); a.classList.add("on"); }));
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("acc-chart-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("acc-chart-theme", root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

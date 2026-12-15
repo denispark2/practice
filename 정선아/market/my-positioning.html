@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY 포지셔닝 맵</title>
+<style>
+@font-face{font-family:P;font-weight:300;src:local("Pretendard Light"),url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Light.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:400;src:local("Pretendard Regular"),url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:500;src:local("Pretendard Medium"),url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Medium.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:700;src:local("Pretendard Bold"),url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:900;src:local("Pretendard Black"),url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Black.woff2) format("woff2")}
+:root{
+  --ink:#1B2140; --sub:#5F6675; --soft:#A3A9B6; --line:#D9DCE3; --tint:#F5F6F8;
+  --pink:#D6006E; --pink-bg:#FCEAF3; --blue:#2F5BEA; --blue-bg:#EBF0FD; --yel:#F2A900; --yel-bg:#FEF6E0;
+  --u:16px; --r:10px;
+  --f-title:36px; --f-big:20px; --f-body:15px; --f-src:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:P,"Noto Sans KR",sans-serif;color:var(--ink);width:1600px;height:1131px;padding:28px 32px 18px;display:flex;flex-direction:column;gap:var(--u);font-size:var(--f-body);line-height:1.5;word-break:keep-all}
+.series{font-size:var(--f-src);color:var(--sub);font-weight:500}
+h1{font-size:var(--f-title);font-weight:900;letter-spacing:-.02em;line-height:1.2;margin-top:4px}
+h1 em{font-style:normal;color:var(--pink)}
+.subtitle{color:var(--sub);margin-top:6px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.summary{border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:var(--r);background:var(--tint);padding:12px 16px;width:620px;flex:none}
+.summary b{font-weight:700}
+.summary .more{color:var(--sub);margin-top:2px}
+.legend{display:flex;gap:20px;align-items:center;font-size:var(--f-src);color:var(--sub)}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:var(--f-src);font-weight:700;color:#fff;flex:none}
+.d-us{background:var(--pink)} .d-dir{background:var(--blue)} .d-ind{background:var(--yel);color:var(--ink)}
+.main{flex:1;display:grid;grid-template-columns:960px 1fr;gap:var(--u);min-height:0}
+.mapbox{border:1px solid var(--line);border-radius:var(--r);padding:8px}
+svg text{font-family:P,"Noto Sans KR",sans-serif}
+.side{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+.grp{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.grp h2{font-size:var(--f-body);font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pill{display:inline-block;border-radius:999px;padding:0 10px;font-size:var(--f-src);font-weight:700;line-height:22px;border:1px solid}
+.p-us{color:var(--pink);border-color:var(--pink);background:var(--pink-bg)}
+.p-dir{color:var(--blue);border-color:var(--blue);background:var(--blue-bg)}
+.p-ind{color:#8A6100;border-color:var(--yel);background:var(--yel-bg)}
+.item{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:3px 0}
+.item b{font-weight:700}
+.item small{display:block;font-size:var(--f-src);color:var(--sub);line-height:1.45}
+.us-box{background:var(--pink-bg);border-color:var(--pink)}
+.note{font-size:var(--f-src);color:var(--sub);line-height:1.5}
+footer{font-size:var(--f-src);font-weight:300;color:var(--sub);display:flex;justify-content:space-between;gap:24px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <div class="series">OUR ACC JOURNEY · 시장 검증 · AI 데이터 서비스 4팀</div>
+    <h1>OUR ACC JOURNEY 포지셔닝 맵</h1>
+    <div class="subtitle">ACC 전시를 고를 때 쓰는 서비스 11개를 맞춤 정도와 근거의 종류로 놓았다. 점 위치는 팀 판단(상상)이다</div>
+  </div>
+  <div class="summary">
+    <div><b>네이버 검색은 후기가 많지만 맞춤이 없고, ChatGPT는 맞춤은 되지만 후기 근거를 대지 않았다.</b></div>
+    <div class="more">우리는 다녀간 사람 후기로 취향 · 동행 · 머물 시간에 맞는 전시 1~2개를 골라 준다.</div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><i class="dot d-us">★</i>우리 서비스</span>
+  <span><i class="dot d-dir">1</i>직접 경쟁 (전시를 골라 주거나 안내)</span>
+  <span><i class="dot d-ind">8</i>간접 경쟁 (ACC에서 볼 것을 알아볼 때 씀)</span>
+  <span>분류 기준: <code>market/competitors.md</code> · 대체재는 서비스가 아니라 맵에서 뺐다</span>
+</div>
+
+<div class="main">
+  <div class="mapbox"><svg id="map" viewBox="0 0 944 830" width="944" height="830"></svg></div>
+
+  <div class="side">
+    <div class="grp us-box">
+      <h2><span class="pill p-us">우리</span>OUR ACC JOURNEY</h2>
+      <div class="item"><i class="dot d-us">★</i><div><b>맞춤 높음 · 후기 근거</b><small>입력: 취향 · 동행 · 머물 시간 · 날짜. 출력: 전시 1~2개 + 좋은 점 3개 + 원문 링크 (README.md)</small></div></div>
+    </div>
+
+    <div class="grp">
+      <h2><span class="pill p-dir">직접 경쟁</span></h2>
+      <div id="list-dir"></div>
+    </div>
+
+    <div class="grp">
+      <h2><span class="pill p-ind">간접 경쟁</span></h2>
+      <div id="list-ind"></div>
+    </div>
+
+    <div class="note">맵에서 뺀 것: 대체재 5개(먹고 마시기 등) · 서비스가 아닌 방법(지인 추천, 현장 안내데스크, 정보 없이 둘러보기) · 기능을 확인 못 한 것(인스타그램 큐레이션 계정, 큐피커)</div>
+  </div>
+</div>
+
+<footer>
+  <span>근거: 분류 <code>market/competitors.md</code> (2026-12-01 취합) · ChatGPT 시험 <code>조민식/bm/chatgpt-test.md</code> · 서비스 기능 <code>박대식/전시추천서비스조사.md</code> · 우리 기능 <code>README.md</code></span>
+  <span>정리일 2026-12-01 · 점 위치는 팀 판단(상상) · 초안</span>
+</footer>
+
+<script>
+document.fonts.ready.then(()=>{document.body.dataset.font=document.fonts.check('900 20px P')?'ok':'no'});
+// x: 맞춤 정도 0(누구에게나 같음) ~ 10(취향 · 동행 · 시간에 맞춤)
+// y: 근거의 종류 0(공식 소개 · 일반 정보) ~ 10(다녀간 사람 후기)
+const items = [
+  {n:1, g:'dir', name:'ACC 길라잡이 앱', why:'정해진 코스 + 위치 기준 최단 코스. 공식 정보', x:3.0, y:1.2, src:'⑭'},
+  {n:2, g:'dir', name:'ACC 투어 · 도슨트', why:'정해진 시간 · 동선. "맞춤 프로그램 아님"', x:0.8, y:2.0, src:'⑫ ⑬'},
+  {n:3, g:'dir', name:'취향 전시 추천 앱 (아트맵 · 마이코드 등)', why:'작가 · 설문 · 위치로 추천. ACC 안 시간 · 동행은 없음', x:6.0, y:2.6, src:'① ㉙'},
+  {n:4, g:'dir', name:'다른 박물관 안내 앱 (국립중앙박물관)', why:'짧은 시간 · 아이 동반 코스(예정). 정해진 코스', x:4.4, y:2.0, src:'㉑ ㉒'},
+  {n:5, g:'dir', name:'ACC 정보 콘텐츠 (여행 정보 사이트)', why:'"보통 2~3시간" 같은 모두에게 같은 추천', x:1.4, y:3.6, src:'⑰'},
+  {n:6, g:'ind', name:'네이버 · 구글 검색 (블로그 · 플레이스 후기)', why:'후기 10,369개. 읽고 고르는 일은 이용자 몫', x:1.2, y:9.0, src:'README'},
+  {n:7, g:'ind', name:'범용 AI (ChatGPT · 제미나이)', why:'조건을 말하면 맞춰 답함. 후기 근거는 대지 않음', x:7.4, y:2.2, src:'chatgpt-test'},
+  {n:8, g:'ind', name:'ACC 공식 홈페이지 전시 목록', why:'열린 전시 · 기간 · 요금. 누구에게나 같음', x:0.6, y:0.4, src:'README'},
+  {n:9, g:'ind', name:'SNS · 영상 (인스타 해시태그 · 유튜브)', why:'다녀간 사람 사진 · 영상. 직접 찾아봐야 함', x:2.4, y:7.2, src:'확인 못 함'},
+  {n:10, g:'ind', name:'광주 아트패스 (광주 동구)', why:'진행 중인 축제 · 전시 목록', x:2.8, y:0.3, src:'앱스토어'},
+  {n:11, g:'ind', name:'여행 앱 · 일정 AI (트리플 · AI 콕콕 등)', why:'여행 계획 단계 코스 추천. 광주 결과 품질 확인 못 함', x:5.2, y:3.6, src:'앱스토어 · 기사'},
+];
+const us = {x:8.8, y:8.8};
+
+const W=944,H=830, L=70,R=24,T=24,B=64;
+const pw=W-L-R, ph=H-T-B;
+const X=v=>L+v/10*pw, Y=v=>T+(10-v)/10*ph;
+const C={dir:'#2F5BEA', ind:'#F2A900', ink:'#1B2140', sub:'#5F6675', line:'#D9DCE3', pink:'#D6006E', pinkbg:'#FCEAF3'};
+const svg=document.getElementById('map'); const ns='http://www.w3.org/2000/svg';
+const el=(t,a,txt)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;};
+
+// 빈 자리 (오른쪽 위)
+el('rect',{x:X(5),y:Y(10),width:X(10)-X(5),height:Y(5)-Y(10),fill:C.pinkbg,rx:10});
+el('text',{x:X(5)+16,y:Y(10)+28,fill:C.pink,'font-size':15,'font-weight':700},'후기 근거 + 맞춤');
+el('text',{x:X(5)+16,y:Y(10)+48,fill:C.sub,'font-size':12},'지금은 여기에 들어온 서비스가 없다');
+// 축 · 사분면 선
+el('rect',{x:L,y:T,width:pw,height:ph,fill:'none',stroke:C.line,'stroke-width':1,rx:10});
+el('line',{x1:X(5),y1:T,x2:X(5),y2:T+ph,stroke:C.line,'stroke-width':1});
+el('line',{x1:L,y1:Y(5),x2:L+pw,y2:Y(5),stroke:C.line,'stroke-width':1});
+// 축 이름
+el('text',{x:L+pw/2,y:H-30,'text-anchor':'middle',fill:C.ink,'font-size':16,'font-weight':700},'맞춤 정도 →');
+el('text',{x:L,y:H-30,fill:C.sub,'font-size':12},'누구에게나 같은 내용');
+el('text',{x:L+pw,y:H-30,'text-anchor':'end',fill:C.sub,'font-size':12},'내 취향 · 동행 · 시간에 맞춤');
+const yl=el('text',{x:24,y:T+ph/2,'text-anchor':'middle',fill:C.ink,'font-size':16,'font-weight':700,transform:`rotate(-90 24 ${T+ph/2})`},'근거의 종류 →');
+el('text',{x:44,y:T+ph,fill:C.sub,'font-size':12,transform:`rotate(-90 44 ${T+ph})`},'공식 소개 · 일반 정보');
+el('text',{x:44,y:T,'text-anchor':'end',fill:C.sub,'font-size':12,transform:`rotate(-90 44 ${T})`},'다녀간 사람 후기');
+
+// 점
+const lab=(it,dx,anchor)=>el('text',{x:X(it.x)+dx,y:Y(it.y)+4,'text-anchor':anchor,fill:C.ink,'font-size':13,'font-weight':500},it.short);
+const shortName={1:'ACC 길라잡이 앱',2:'ACC 투어 · 도슨트',3:'취향 전시 추천 앱',4:'다른 박물관 앱',5:'ACC 정보 콘텐츠',6:'네이버 · 구글 검색',7:'ChatGPT · 제미나이',8:'ACC 홈페이지 목록',9:'SNS · 영상',10:'광주 아트패스',11:'여행 앱 · 일정 AI'};
+const side={1:'r',2:'r',3:'r',4:'r',5:'r',6:'r',7:'r',8:'r',9:'r',10:'r',11:'r'};
+items.forEach(it=>{
+  it.short=shortName[it.n];
+  el('circle',{cx:X(it.x),cy:Y(it.y),r:13,fill:C[it.g]});
+  el('text',{x:X(it.x),y:Y(it.y)+4.5,'text-anchor':'middle',fill:it.g==='ind'?C.ink:'#fff','font-size':12,'font-weight':700},it.n);
+  lab(it,19,'start');
+});
+// 우리
+el('circle',{cx:X(us.x),cy:Y(us.y),r:20,fill:C.pink});
+el('text',{x:X(us.x),y:Y(us.y)+6,'text-anchor':'middle',fill:'#fff','font-size':18,'font-weight':900},'★');
+el('text',{x:X(us.x)-28,y:Y(us.y)+6,'text-anchor':'end',fill:C.pink,'font-size':18,'font-weight':900},'OUR ACC JOURNEY');
+
+// 오른쪽 목록
+const li=(g,box)=>{items.filter(i=>i.g===g).forEach(it=>{
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<i class="dot ${g==='dir'?'d-dir':'d-ind'}">${it.n}</i><div><b>${it.name}</b><small>${it.why} · ${it.src}</small></div>`;
+  document.getElementById(box).appendChild(d);});};
+li('dir','list-dir'); li('ind','list-ind');
+</script>
+</body>
+</html>

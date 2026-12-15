@@ -1,0 +1,14 @@
+{
+  "name": "메뉴판 번역",
+  "short_name": "메뉴판번역",
+  "description": "외국어 메뉴판 사진을 우리말 메뉴판으로 옮겨 줘요",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1f6f5c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

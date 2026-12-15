@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR ACC JOURNEY — 피칭덱 (조민식)</title>
+<!--
+  작성: 조민식 (Claude 보조) / 2026-12-03
+  규칙: 장마다 제목 한 문장 + 보여 줄 것 하나. 파일에 없는 숫자는 "모름 · 미정"
+  읽은 자료: readme.md · 박대식/ACC전시추천수요_블로그근거.md · market/size.md · market/unit.xlsx · bm/canvas.md · mvp/mvp.md · 조민식/mvp/v0
+  넘기기: ← → 키, 스페이스, 화면 왼쪽/오른쪽 누르기. 인쇄하면 한 장에 한 쪽
+-->
+<style>
+:root{--bg:#f3efe6;--ink:#1c1b19;--muted:#6b675f;--line:#d9d2c3;--card:#fffdf8;--acc:#b8461f;--acc2:#1f5c4a;--soft:#efe3d3;--warn:#8a6d00;--warnbg:#fff3c4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#2a2825}
+body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);overflow:hidden;word-break:keep-all}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.deck{width:1280px;height:720px;position:relative;transform-origin:center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:56px 72px 52px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.kicker{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--acc);display:flex;gap:10px;align-items:center}
+.kicker .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;letter-spacing:0}
+h2{font-size:36px;line-height:1.35;font-weight:700;margin:14px 0 0;max-width:1080px;text-wrap:balance}
+.show{flex:1;display:flex;align-items:center;justify-content:center;margin-top:24px;min-height:0}
+.src{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
+.src b{color:var(--ink);font-weight:600}
+.flag{position:absolute;top:52px;right:64px;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px}
+.flag.good{background:#dcefe6;color:var(--acc2)}
+.flag.bad{background:var(--warnbg);color:var(--warn)}
+.flag small{display:block;font-weight:400;font-size:12px;margin-top:2px;max-width:260px}
+.unk{color:var(--warn);background:var(--warnbg);padding:0 6px;border-radius:4px;font-weight:700}
+
+/* 표지 */
+.cover{justify-content:center;background:linear-gradient(135deg,#1f5c4a,#16362d);color:#fff}
+.cover .brand{font-size:64px;font-weight:800;letter-spacing:.06em}
+.cover p{font-size:26px;margin-top:18px;opacity:.92;max-width:900px;line-height:1.5}
+.cover .meta{font-size:16px;opacity:.7;margin-top:40px}
+
+/* 1 문제: 막대 */
+.bars{width:880px}
+.bar{display:grid;grid-template-columns:190px 1fr 120px;align-items:center;gap:16px;margin:16px 0}
+.bar .l{font-size:22px;font-weight:600;text-align:right}
+.bar .t{height:46px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bar .f{height:100%;background:var(--acc);border-radius:8px}
+.bar .v{font-size:26px;font-weight:800}
+.bar.main .l,.bar.main .v{color:var(--acc)}
+.bar.sub .f{background:#c9a58e}
+.bar.q .t{background:repeating-linear-gradient(45deg,var(--warnbg),var(--warnbg) 10px,#fbe9a6 10px,#fbe9a6 20px)}
+.bar.q .v{font-size:20px;color:var(--warn)}
+.quote{font-size:20px;color:var(--muted);margin:22px 0 0 206px;font-style:italic}
+
+/* 2 해결: 휴대폰 3개 */
+.flow{display:flex;align-items:center;gap:22px}
+.step{display:flex;flex-direction:column;align-items:center;gap:12px}
+.step .cap{font-size:19px;font-weight:700}
+.step .cap span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc2);color:#fff;font-size:15px;margin-right:6px}
+.arrow{font-size:34px;color:var(--muted);margin-top:-30px}
+.phone{width:236px;height:368px;background:#fff;border:9px solid #24221f;border-radius:30px;padding:12px 10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;font-size:11px}
+.phone .top{font-size:12px;font-weight:800;letter-spacing:.06em;text-align:center;padding:2px 0 4px}
+.phone .lg{font-size:10px;font-weight:700;color:#333;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid #d4d9e2;border-radius:7px;padding:4px 7px;font-size:10px}
+.chip.on{border-color:#1f4fd1;background:#e7eeff;color:#1f4fd1;font-weight:700}
+.btn{margin-top:auto;background:#1f4fd1;color:#fff;border-radius:9px;text-align:center;padding:8px;font-weight:700;font-size:11px}
+.excard{border-radius:10px;background:linear-gradient(#5b4a3f,#2b211b);color:#fff;padding:9px;display:flex;flex-direction:column;gap:5px}
+.excard .tt{font-size:12px;font-weight:700}
+.excard .mm{font-size:9.5px;opacity:.8}
+.excard .bx{background:rgba(255,255,255,.14);border-radius:6px;padding:5px 6px;font-size:9.5px;line-height:1.45}
+.lv{display:inline-block;background:#a5e07a;color:#173300;font-weight:700;border-radius:4px;padding:0 5px}
+.lv.hi{background:#ff9f9f;color:#4a0000}
+.rate{border:1px solid #d4d9e2;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.rate .q{font-weight:700;font-size:12px;text-align:center}
+.rate .opts{display:flex;gap:5px}
+.rate .o{flex:1;border:1px solid #d4d9e2;border-radius:8px;text-align:center;padding:6px 0;font-size:9.5px}
+.rate .o b{display:block;font-size:17px;font-weight:400}
+.rate .o.on{border-color:#1f4fd1;background:#e7eeff;color:#1f4fd1;font-weight:700}
+.saved{font-size:10px;color:#1d7a3a;text-align:center}
+
+/* 3 시장: 넓이 비례 사각형 */
+.mkt{display:flex;align-items:center;gap:56px}
+.sq{position:relative;width:380px;height:380px}
+.sq div{position:absolute;left:0;bottom:0;border-radius:6px}
+.sq .tam{width:380px;height:380px;background:#e6dccb}
+.sq .sam{width:153px;height:153px;background:#d59a7c}
+.sq .som{width:22px;height:22px;background:var(--acc)}
+.legend{display:flex;flex-direction:column;gap:26px}
+.lg2{display:grid;grid-template-columns:22px 1fr;gap:14px;align-items:start}
+.lg2 i{width:22px;height:22px;border-radius:4px;margin-top:8px}
+.lg2 .k{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.lg2 .num{font-size:38px;font-weight:800;line-height:1.15}
+.lg2 .d{font-size:16px;color:var(--muted)}
+
+/* 4 모델: 흐름 */
+.biz{display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:stretch;width:1120px}
+.bz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px;display:flex;flex-direction:column;gap:10px}
+.bz .who{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.bz .what{font-size:22px;font-weight:700;line-height:1.35}
+.bz .money{font-size:30px;font-weight:800;color:var(--acc2)}
+.bz .money.u{font-size:24px}
+.bz .note{font-size:14px;color:var(--muted);line-height:1.5}
+.bz.hl{border:2px solid var(--acc2)}
+.ar{display:grid;place-items:center;font-size:30px;color:var(--muted)}
+
+/* 5 팀 */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:1130px}
+.mb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.mb .nm{font-size:26px;font-weight:800}
+.mb .rl{font-size:15px;font-weight:700;color:var(--acc)}
+.mb ul{padding-left:18px;font-size:15.5px;line-height:1.6;color:#33302b}
+.mb .pth{font-size:12px;color:var(--muted);margin-top:auto;word-break:keep-all}
+
+/* 6 다음 계획: 시간선 */
+.tl{width:1100px;position:relative;padding-top:20px}
+.tl .line{position:absolute;left:0;right:0;top:58px;height:4px;background:var(--line)}
+.tl .pts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.pt{display:flex;flex-direction:column;gap:10px}
+.pt .dt{font-size:17px;font-weight:700;color:var(--muted);height:22px}
+.pt .dot{width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--acc2);margin:6px 0 4px}
+.pt.done .dot{background:var(--acc2)}
+.pt .ttl{font-size:22px;font-weight:700;line-height:1.35}
+.pt .ds{font-size:15px;color:var(--muted);line-height:1.55}
+.pt .goal{margin-top:6px;font-size:16px;font-weight:700;color:var(--acc2);background:#dcefe6;border-radius:8px;padding:8px 10px}
+
+/* 마무리 */
+.close .sum{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:1080px}
+.close .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.close .c h3{font-size:16px;letter-spacing:.06em;margin-bottom:8px}
+.close .c.g h3{color:var(--acc2)}.close .c.b h3{color:var(--warn)}
+.close .c .big{font-size:26px;font-weight:800;margin-bottom:10px}
+.close .c p{font-size:16px;line-height:1.6;color:#33302b}
+
+/* 아래 막대 · 쪽수 */
+.nav{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12)}
+.nav i{display:block;height:100%;background:#e8a37f;transition:width .2s}
+.pg{position:fixed;right:16px;bottom:12px;color:rgba(255,255,255,.6);font-size:13px}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  .stage{position:static;display:block}.deck{transform:none!important;width:auto;height:auto}
+  .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page}
+  .nav,.pg{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck">
+
+<!-- 0 표지 -->
+<section class="slide cover">
+  <div class="brand">OUR ACC JOURNEY</div>
+  <p>후기 검색하느라 썼던 시간을, 나한테 맞는 ACC 전시로 채워 드려요.</p>
+  <div class="meta">AI 데이터 서비스 4팀 · 피칭덱 조민식 안 · 2026-12-03</div>
+</section>
+
+<!-- 1 문제 -->
+<section class="slide">
+  <div class="kicker"><span class="n">1</span>문제</div>
+  <h2>ACC 전시가 이해하기 어려워서, 관람객이 기대와 다른 전시를 보고 중간에 나가 버린다.</h2>
+  <div class="show">
+    <div class="bars">
+      <div class="bar main"><div class="l">어렵다 · 난해하다</div><div class="t"><div class="f" style="width:100%"></div></div><div class="v">29</div></div>
+      <div class="bar sub"><div class="l">생각보다 작다</div><div class="t"><div class="f" style="width:44.8%"></div></div><div class="v">13</div></div>
+      <div class="bar sub"><div class="l">아이에게 안 맞음</div><div class="t"><div class="f" style="width:27.6%"></div></div><div class="v">8</div></div>
+      <div class="bar q"><div class="l">중간에 나갔다</div><div class="t"></div><div class="v">모름 · 미정</div></div>
+      <p class="quote">후기 예: "해설 없이 그냥 보면" 작가 의도를 알기 어렵다 (봄의 선언, 2026-01-01)</p>
+    </div>
+  </div>
+  <p class="src">ACC 전시 후기에서 '기대와 다른 전시' 불만 51문장 중 (<b>박대식/ACC전시추천수요_블로그근거.md</b> 1-2). 중간에 나간 사람 수를 센 자료는 저장소에 없다.</p>
+</section>
+
+<!-- 2 해결 -->
+<section class="slide">
+  <div class="kicker"><span class="n">2</span>해결</div>
+  <h2>취향과 상황을 고르면, 나에게 맞는 전시 1~2개를 이유와 체감 난이도까지 붙여 추천해 준다.</h2>
+  <div class="flag good">자신 있는 장<small>지금 휴대폰에서 실제로 돌아가는 화면이다</small></div>
+  <div class="show">
+    <div class="flow">
+      <div class="step">
+        <div class="phone">
+          <div class="top">OUR ACC JOURNEY</div>
+          <div class="lg">머물 시간</div><div class="chips"><span class="chip">1시간</span><span class="chip on">2시간</span></div>
+          <div class="lg">누구와</div><div class="chips"><span class="chip">혼자</span><span class="chip on">친구·커플</span><span class="chip">가족</span></div>
+          <div class="lg">유료 전시</div><div class="chips"><span class="chip on">괜찮음</span><span class="chip">무료만</span></div>
+          <div class="lg">관심사 (최대 2개)</div><div class="chips"><span class="chip on">명화·그림</span><span class="chip">체험</span><span class="chip on">미디어·사운드</span><span class="chip">역사·문화</span><span class="chip">포토존·인증</span></div>
+          <div class="lg">날짜</div><div class="chips"><span class="chip on">12월 3일 (오늘)</span></div>
+          <div class="btn">전시 추천 받기</div>
+        </div>
+        <div class="cap"><span>1</span>조건 고르기</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="phone">
+          <div class="top">추천 전시 2개 · 약 115분</div>
+          <div class="excard"><div class="tt">인상파, 찬란한 순간들</div><div class="mm">문화창조원 · 60분 · 성인 13,000원</div>
+            <div class="bx"><b>추천 이유</b> 명화를 직접 볼 수 있어요. 커플에게 추천해요.</div>
+            <div class="bx"><b>체감 난이도</b> <span class="lv">하</span> 후기 44건 기준</div>
+            <div class="bx"><b>좋았던 점</b><br>· 데이트 코스로 괜찮음<br>· 도슨트 해설로 자세히 알게 됨</div></div>
+          <div class="excard"><div class="tt">김영은 《이동하는 소리》</div><div class="mm">문화창조원 · 60분 · 무료</div>
+            <div class="bx"><b>체감 난이도</b> <span class="lv hi">상</span> 후기 적음 → 리플렛 먼저 보기</div></div>
+        </div>
+        <div class="cap"><span>2</span>이유 · 난이도 보고 고르기</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="phone">
+          <div class="top">이 추천, 어때요?</div>
+          <div class="rate"><div class="opts"><div class="o on"><b>😊</b>기대돼요</div><div class="o"><b>😐</b>보통이에요</div><div class="o"><b>🙁</b>별로예요</div></div>
+            <div class="saved">'기대돼요'를 남겼어요. 고마워요!</div></div>
+          <div class="lg" style="margin-top:10px">저장되는 것 (동의한 사람만)</div>
+          <div class="chips"><span class="chip">고른 조건</span><span class="chip">추천된 전시</span><span class="chip">평가</span></div>
+          <div class="lg" style="margin-top:10px">받지 않는 것</div>
+          <div class="chips"><span class="chip">이름</span><span class="chip">연락처</span></div>
+        </div>
+        <div class="cap"><span>3</span>추천 직후 평가 남기기</div>
+      </div>
+    </div>
+  </div>
+  <p class="src">화면: <b>조민식/mvp/v0/index.html</b> (팀 정의서 <b>mvp/mvp.md</b> 기준). 체감 난이도 = <b>박대식/blog-output.csv</b> 후기 다수결. 팀 배포본: our-acc-journey.vercel.app (<b>readme.md</b>)</p>
+</section>
+
+<!-- 3 시장 -->
+<section class="slide">
+  <div class="kicker"><span class="n">3</span>시장</div>
+  <h2>ACC 전시 관람객 207만 명 중 외지인 당일 방문 약 34만 명이 우리 시장이고, 첫해 약 6,700명이 목표다.</h2>
+  <div class="show">
+    <div class="mkt">
+      <div class="sq" aria-label="넓이를 인원에 비례하게 그린 사각형"><div class="tam"></div><div class="sam"></div><div class="som"></div></div>
+      <div class="legend">
+        <div class="lg2"><i style="background:#e6dccb"></i><div><div class="k">전체 시장 · TAM</div><div class="num">2,072,463명</div><div class="d">1년 ACC 전시 관람객 (문화창조원 + 문화정보원)</div></div></div>
+        <div class="lg2"><i style="background:#d59a7c"></i><div><div class="k">들어갈 수 있는 시장 · SAM</div><div class="num">약 336,568명</div><div class="d">그중 외지인 20.3% × 당일 방문 80%</div></div></div>
+        <div class="lg2"><i style="background:var(--acc)"></i><div><div class="k">첫해 목표 · SOM</div><div class="num">약 6,731명 <span style="font-size:20px;color:var(--muted);font-weight:600">(월 약 560명)</span></div><div class="d">그중 도달률 약 2% (박물관 앱 다운로드율 평균)</div></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">사각형 넓이 = 인원 비례. 연인원 기준. 출처 <b>market/size.md</b> (TAM: 공공데이터포털, 외지인 · 당일 비율: <b>readme.md</b>, 도달률: Nubart 2.47% · nuseum.ai 1.3% 가중평균). 실제 도달률은 베타에서 잰다.</p>
+</section>
+
+<!-- 4 비즈니스 모델 -->
+<section class="slide">
+  <div class="kicker"><span class="n">4</span>비즈니스 모델</div>
+  <h2>이용자에게는 무료로 주고, 첫해는 공공 지원금으로 검증한 뒤, 모은 이용 숫자를 기관에 판다.</h2>
+  <div class="flag bad">자신 없는 장<small>돈을 내겠다고 확인한 곳이 아직 한 곳도 없다</small></div>
+  <div class="show">
+    <div class="biz">
+      <div class="bz"><div class="who">이용자 (관람객)</div><div class="what">전시 추천을 받는다</div><div class="money">0원</div><div class="note">로그인 · 설치 없이 무료. 돈이 추천 순위에 들어가지 않는다</div></div>
+      <div class="ar">→</div>
+      <div class="bz hl"><div class="who">1년차 · 공공 지원</div><div class="what">한국관광공사 예비관광벤처 등 지원금</div><div class="money">3,000만~7,000만 원</div><div class="note">1년 직접비용 약 914만 원 (파트타임). 우리 선정 여부는 <span class="unk">모름 · 미정</span></div></div>
+      <div class="ar">→</div>
+      <div class="bz"><div class="who">2년차 · 기관 구독</div><div class="what">ACC · 광주 문화기관에 이용 숫자 · 전시 반응 대시보드</div><div class="money u"><span class="unk">모름 · 미정</span></div><div class="note">다른 곳 사례: Smartify 기관 구독 연 약 316만~1,670만 원. ACC 지불 의사 확인 못 함</div></div>
+    </div>
+  </div>
+  <p class="src">출처 <b>bm/canvas.md</b> ⑤ 수익원, <b>market/unit.xlsx</b> (팀 결정 · 지원금 · 2년차 구독 시트). 지원금은 매출이 아니라 한 번 받는 사업비다.</p>
+</section>
+
+<!-- 5 팀 -->
+<section class="slide">
+  <div class="kicker"><span class="n">5</span>팀</div>
+  <h2>네 명이 데이터 · 추천 · 시장 · 화면을 나눠 맡아, 휴대폰에서 돌아가는 서비스까지 만들었다.</h2>
+  <div class="show">
+    <div class="team">
+      <div class="mb"><div class="nm">박대식</div><div class="rl">후기 데이터 · 추천 계산</div><ul><li>블로그 후기 약 3,000건 수집 · 요약</li><li>추천 알고리즘 · 추천 설문 웹앱</li></ul><div class="pth">blog-output.csv · ACC전시추천설문</div></div>
+      <div class="mb"><div class="nm">신희연</div><div class="rl">시장 · 숫자 · 주변 관광</div><ul><li>시장 규모 · 단위경제 팀 취합</li><li>관람 후 맛집 · 카페 코스</li></ul><div class="pth">market/size.md · market/unit.xlsx</div></div>
+      <div class="mb"><div class="nm">정선아</div><div class="rl">전시 데이터 · 취합 · 배포</div><ul><li>ACC 전시 목록 · 공공 API 수집</li><li>캔버스 · MVP 정의서 취합, 웹 배포</li></ul><div class="pth">exhibition-list.csv · mvp/mvp.md</div></div>
+      <div class="mb"><div class="nm">조민식</div><div class="rl">스펙 · 테스트 화면</div><ul><li>서비스 스펙 · MVP 가설 정리</li><li>MVP v0 테스트 화면</li></ul><div class="pth">조민식/spec · 조민식/mvp/v0</div></div>
+    </div>
+  </div>
+  <p class="src">역할은 저장소에 각자 올린 작업으로 적었다. 팀이 정한 공식 역할은 배포 담당(정선아)만 있다 (<b>readme.md</b>). 나머지 역할 · 가용 시간은 <span class="unk">미정</span> (<b>bm/canvas.md</b> ⑥).</p>
+</section>
+
+<!-- 6 다음 계획 -->
+<section class="slide">
+  <div class="kicker"><span class="n">6</span>다음 계획</div>
+  <h2>12월 22일까지 30명에게 써 보게 해 '기대돼요' 70%를 확인하고, 그 숫자로 지원금에 도전한다.</h2>
+  <div class="show">
+    <div class="tl">
+      <div class="line"></div>
+      <div class="pts">
+        <div class="pt done"><div class="dt">12월 3일</div><div class="dot"></div><div class="ttl">웹 배포 완료</div><div class="ds">휴대폰 링크로 바로 열린다</div></div>
+        <div class="pt"><div class="dt">날짜 <span class="unk">미정</span></div><div class="dot"></div><div class="ttl">30명 테스트</div><div class="ds">추천 직후 평가를 모은다. 모집 장소 <span class="unk">미정</span></div><div class="goal">21명 이상 '기대돼요'</div></div>
+        <div class="pt"><div class="dt">12월 22일</div><div class="dot"></div><div class="ttl">결과 발표</div><div class="ds">틀리면 입력 항목 · 추천 이유 문구를 바꾼다</div></div>
+        <div class="pt"><div class="dt">2027년 · 일정 <span class="unk">모름</span></div><div class="dot"></div><div class="ttl">지원금 신청</div><div class="ds">광주 부스트업 (최대 1,000만 원) → 예비관광벤처 (3,000만~7,000만 원)</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">출처 <b>mvp/mvp.md</b> (30명 · 70% · 틀리면 할 일), <b>readme.md</b> (12/22 기한 · 배포 주소), <b>market/unit.xlsx</b> 지원금 시트 (2026년 공고 기준, 2027년 일정은 확인 못 함).</p>
+</section>
+
+<!-- 마무리: 자신 있는 장 · 자신 없는 장 -->
+<section class="slide close">
+  <div class="kicker">정리</div>
+  <h2>가장 자신 있는 장은 '해결', 가장 자신 없는 장은 '비즈니스 모델'이다.</h2>
+  <div class="show">
+    <div class="sum">
+      <div class="c g"><h3>자신 있는 장</h3><div class="big">2. 해결</div><p>말이 아니라 휴대폰에서 실제로 돌아가는 화면이 있다. 추천 조건 240가지를 돌려 규칙 위반 0건을 확인했고, 체감 난이도와 좋았던 점은 모두 실제 후기에서 나왔다.</p></div>
+      <div class="c b"><h3>자신 없는 장</h3><div class="big">4. 비즈니스 모델</div><p>지원금은 선정되기 전까지 모르고, ACC가 대시보드에 돈을 낼지는 아무에게도 묻지 못했다. 다음에 할 일: ACC 담당자 인터뷰로 지불 의사와 예산 부서를 확인한다.</p></div>
+    </div>
+  </div>
+  <p class="src">함께 짚을 것: 1장의 '중간에 나간다'는 후기에서 센 숫자가 없다. '어렵다' 29문장까지만 근거가 있다.</p>
+</section>
+
+</div></div>
+<div class="nav"><i id="bar"></i></div>
+<div class="pg" id="pg"></div>
+<script>
+var S=[].slice.call(document.querySelectorAll(".slide")),i=0,deck=document.getElementById("deck");
+function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform="scale("+k+")"}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle("on",j===i)});
+  document.getElementById("bar").style.width=((i+1)/S.length*100)+"%";document.getElementById("pg").textContent=(i+1)+" / "+S.length;
+  try{history.replaceState(null,"","#"+(i+1))}catch(e){}}
+addEventListener("resize",fit);
+addEventListener("keydown",function(e){if(["ArrowRight","PageDown"," ","Enter"].indexOf(e.key)>=0){e.preventDefault();go(i+1)}
+  else if(["ArrowLeft","PageUp","Backspace"].indexOf(e.key)>=0){e.preventDefault();go(i-1)}else if(e.key==="Home")go(0);else if(e.key==="End")go(S.length-1)});
+addEventListener("click",function(e){go(e.clientX>innerWidth/2?i+1:i-1)});
+fit();go((parseInt(location.hash.slice(1),10)||1)-1);
+</script>
+</body>
+</html>

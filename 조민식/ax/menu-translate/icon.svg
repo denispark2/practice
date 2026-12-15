@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1f6f5c"/>
+  <rect x="96" y="104" width="200" height="280" rx="22" fill="#f6f4ef"/>
+  <text x="196" y="210" font-family="Yu Gothic, sans-serif" font-size="96" font-weight="700" text-anchor="middle" fill="#1f2a2a">あ</text>
+  <rect x="216" y="168" width="200" height="240" rx="22" fill="#e3f1ec" stroke="#f6f4ef" stroke-width="10"/>
+  <text x="316" y="320" font-family="Malgun Gothic, sans-serif" font-size="110" font-weight="700" text-anchor="middle" fill="#1f6f5c">가</text>
+</svg>

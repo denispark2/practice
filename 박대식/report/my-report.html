@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그 채널 리포트 — 박대식 | OUR ACC JOURNEY</title>
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+  :root { --ink:#1a1d24; --sub:#5b6170; --line:#e3e6ec; --blue:#3461d8; --blue-soft:#eaf0fd; --gray-bar:#c5cad4; --warn:#d9822b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:15px/1.65 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:56px 28px 72px; }
+  .eyebrow { font-size:13px; letter-spacing:.25em; color:var(--sub); margin:0 0 10px; }
+  h1 { font-size:34px; line-height:1.3; margin:0 0 14px; letter-spacing:-.02em; }
+  .meta { font-size:13.5px; color:var(--sub); margin:0 0 4px; }
+  .summary { background:var(--blue-soft); border-radius:12px; padding:18px 22px; margin:22px 0 18px; font-size:15.5px; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card .k { font-size:13px; color:var(--sub); }
+  .card .v { font-size:30px; font-weight:700; line-height:1.3; margin:4px 0; }
+  .card .d { font-size:12.5px; color:var(--sub); }
+  .src { font-size:12.5px; color:var(--sub); margin:10px 0 0; }
+  h2 { font-size:21px; margin:44px 0 0; padding-bottom:10px; border-bottom:3px solid var(--ink); }
+  h3 { font-size:16px; margin:24px 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font-weight:500; color:var(--sub); padding:10px 8px; border-bottom:2px solid var(--ink); }
+  td { padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.n, th.n { text-align:right; white-space:nowrap; }
+  .note { font-size:12.5px; color:var(--sub); margin:8px 0 0; }
+  ul.points { padding-left:20px; margin:14px 0 0; }
+  ul.points li { margin:6px 0; }
+  .bars { display:grid; grid-template-columns:150px 1fr 70px; gap:6px 12px; align-items:center; font-size:14px; margin-top:12px; }
+  .bar { height:14px; background:var(--blue); border-radius:3px; min-width:3px; }
+  .bar.gray { background:var(--gray-bar); }
+  .bars .num { font-weight:700; }
+  .bars .num small { font-weight:400; color:var(--sub); margin-left:4px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .daily { display:flex; align-items:flex-end; gap:6px; height:170px; margin-top:16px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+  .day { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; font-size:11.5px; color:var(--sub); }
+  .day .pair { display:flex; align-items:flex-end; gap:2px; width:100%; justify-content:center; }
+  .day .u { width:42%; background:var(--blue); border-radius:2px 2px 0 0; }
+  .day .c { width:42%; background:var(--gray-bar); border-radius:2px 2px 0 0; }
+  .day b { color:var(--ink); font-size:12px; }
+  .daylabels { display:flex; gap:6px; font-size:11.5px; color:var(--sub); }
+  .daylabels span { flex:1; text-align:center; }
+  .legend { font-size:12.5px; color:var(--sub); margin-top:8px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 4px 0 10px; vertical-align:-1px; }
+  .limits { border:1px dashed var(--warn); border-radius:10px; padding:10px 20px; margin-top:14px; }
+  .tag { font-size:12px; color:var(--sub); }
+  code { font-family:"D2Coding", Consolas, monospace; font-size:13.5px; }
+  @media (max-width:720px) { .cards { grid-template-columns:repeat(2,1fr); } .two { grid-template-columns:1fr; } .bars { grid-template-columns:110px 1fr 60px; } }
+  @media print { main { padding:24px 0; } h2 { break-after:avoid; } table, .bars, .daily { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">OUR ACC JOURNEY · 개인 리포트</p>
+  <h1>블로그 채널 리포트 — 노출은 이어지는데 클릭이 멈췄어요</h1>
+  <p class="meta">작성: 박대식 (Claude 보조) · 2026-12-09 · 자료: 네이버 블로그 통계(계정 주인 화면, 12-09 오후 확인) · 설문 대시보드(our-acc-journey.vercel.app/admin) · 응답 시트 '추천+설문' · '방문'</p>
+  <p class="meta">개인 리포트이며 팀 결정이 아니에요. 표시: "확인 못 함" = 자료에 없음 · (상상) = 제 해석 · 팀원 기록은 모두 뺀 숫자예요. 12/9는 하루가 끝나지 않아 뺐어요.</p>
+
+  <div class="summary">
+    <b>한 줄 요약</b> — 블로그는 하루 40~100명씩 꾸준히 보지만, <b>추천까지 이어진 건 11/30~12/2의 13건이 전부</b>예요. 12/3부터는 블로그를 본 사람이 308명인데 추천은 0건이고, 12/7부터 기록한 블로그 링크 방문도 0명이에요. 조회수는 <b>윈터 페스타 글(37%)</b>에 몰려 있고, 추천 1순위로 가장 많이 나오는 노마드 · 인상파 글은 24회씩이에요.
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="k">블로그 순방문자 (11/30~12/8)</div><div class="v">556명</div><div class="d">하루 평균 62명 · 방문 횟수 658회</div></div>
+    <div class="card"><div class="k">ACC 글 조회수 (11/27~12/8)</div><div class="v">645회</div><div class="d">글 14개 · 윈터 페스타 2개가 236회</div></div>
+    <div class="card"><div class="k">블로그 → 추천 결과</div><div class="v">13건</div><div class="d">모두 11/30~12/2 · 순방문자의 2.3%</div></div>
+    <div class="card"><div class="k">블로그 링크 방문 (12/7~)</div><div class="v">0명</div><div class="d">링크 13개 정상 작동 확인 (12/9)</div></div>
+  </div>
+  <p class="src">출처: 네이버 블로그 통계 '순방문자수' · '조회수' 순위 · 대시보드 일별 통계 · '추천+설문' 시트 32건 중 유입 경로 blog 13건 · '방문' 시트 51건</p>
+
+  <h2>1. 블로그 일별 노출</h2>
+  <p class="note" style="margin-top:12px">순방문자수 = 하루에 여러 번 와도 1명으로 셈 (대시보드 '블로그 노출'에 쓰는 숫자). 방문 횟수 = 들어온 횟수를 모두 셈.</p>
+  <div class="daily" aria-label="블로그 일별 순방문자수와 방문 횟수">
+    <div class="day"><b>9</b><div class="pair"><div class="u" style="height:8px"></div><div class="c" style="height:10px"></div></div></div>
+    <div class="day"><b>20</b><div class="pair"><div class="u" style="height:19px"></div><div class="c" style="height:21px"></div></div></div>
+    <div class="day"><b>11</b><div class="pair"><div class="u" style="height:10px"></div><div class="c" style="height:11px"></div></div></div>
+    <div class="day"><b>69</b><div class="pair"><div class="u" style="height:64px"></div><div class="c" style="height:75px"></div></div></div>
+    <div class="day"><b>101</b><div class="pair"><div class="u" style="height:94px"></div><div class="c" style="height:100px"></div></div></div>
+    <div class="day"><b>78</b><div class="pair"><div class="u" style="height:73px"></div><div class="c" style="height:88px"></div></div></div>
+    <div class="day"><b>64</b><div class="pair"><div class="u" style="height:60px"></div><div class="c" style="height:73px"></div></div></div>
+    <div class="day"><b>50</b><div class="pair"><div class="u" style="height:47px"></div><div class="c" style="height:57px"></div></div></div>
+    <div class="day"><b>39</b><div class="pair"><div class="u" style="height:36px"></div><div class="c" style="height:47px"></div></div></div>
+    <div class="day"><b>50</b><div class="pair"><div class="u" style="height:47px"></div><div class="c" style="height:51px"></div></div></div>
+    <div class="day"><b>49</b><div class="pair"><div class="u" style="height:46px"></div><div class="c" style="height:59px"></div></div></div>
+    <div class="day"><b>56</b><div class="pair"><div class="u" style="height:52px"></div><div class="c" style="height:65px"></div></div></div>
+  </div>
+  <div class="daylabels"><span>11/27</span><span>11/28</span><span>11/29</span><span>11/30</span><span>12/1</span><span>12/2</span><span>12/3</span><span>12/4</span><span>12/5</span><span>12/6</span><span>12/7</span><span>12/8</span></div>
+  <div class="legend"><i style="background:var(--blue)"></i>순방문자수 (막대 위 숫자) <i style="background:var(--gray-bar)"></i>방문 횟수</div>
+
+  <table style="margin-top:18px">
+    <tr><th>기간</th><th class="n">순방문자수</th><th class="n">방문 횟수</th><th class="n">하루 평균 (순방문자)</th></tr>
+    <tr><td>11/27~11/29 (첫 글 3개 올린 뒤)</td><td class="n">40</td><td class="n">45</td><td class="n">13</td></tr>
+    <tr><td>11/30~12/2 (글 7개 더 올린 뒤)</td><td class="n">248</td><td class="n">281</td><td class="n">83</td></tr>
+    <tr><td>12/3~12/8</td><td class="n">308</td><td class="n">377</td><td class="n">51</td></tr>
+  </table>
+  <ul class="points">
+    <li><b>글을 한꺼번에 올린 11/30~12/2가 가장 높아요.</b> 12/1 101명이 최고이고, 그 뒤로는 하루 40~60명에서 멈춰 있어요.</li>
+    <li><b>12/3부터 새 글은 하루 1개 안팎이에요.</b> 샤나메(12/3) · 동행(12/4) · 윈터 페스타 두 번째 글(12/7) · 돌봄 춤(12/8)을 올렸지만 순방문자는 크게 늘지 않았어요.</li>
+  </ul>
+
+  <h2>2. 글별 조회수 (11/27~12/8)</h2>
+  <div class="bars">
+    <span>윈터 페스타 (2편)</span><div class="bar" style="width:100%"></div><span class="num">236<small>37%</small></span>
+    <span>12월 공연 총정리</span><div class="bar" style="width:40%"></div><span class="num">94<small>15%</small></span>
+    <span>식객</span><div class="bar" style="width:19%"></div><span class="num">44<small>7%</small></span>
+    <span>어린이체험관</span><div class="bar gray" style="width:19%"></div><span class="num">44<small>7%</small></span>
+    <span>미디어파사드</span><div class="bar" style="width:16%"></div><span class="num">38<small>6%</small></span>
+    <span>몬순</span><div class="bar" style="width:13%"></div><span class="num">31<small>5%</small></span>
+    <span>샤나메의 길</span><div class="bar" style="width:12%"></div><span class="num">29<small>4%</small></span>
+    <span>동행 사진전</span><div class="bar" style="width:11%"></div><span class="num">26<small>4%</small></span>
+    <span>길 위의 노마드</span><div class="bar" style="width:10%"></div><span class="num">24<small>4%</small></span>
+    <span>인상파</span><div class="bar" style="width:10%"></div><span class="num">24<small>4%</small></span>
+    <span>김영은 (ACC 미래상)</span><div class="bar" style="width:10%"></div><span class="num">23<small>4%</small></span>
+    <span>돌보았던 이를 돌보는 춤</span><div class="bar" style="width:7%"></div><span class="num">17<small>3%</small></span>
+    <span>미틸라 회화</span><div class="bar" style="width:6%"></div><span class="num">15<small>2%</small></span>
+  </div>
+  <p class="note">ACC 글 14개, 조회수 합계 645회. 네이버 통계의 날짜별 '조회수 순위'를 더한 값이에요. 회색 = 어린이체험관 글은 일부러 추천 링크 대신 ACC 예매 링크를 걸었어요. ACC와 관계없는 글은 뺐어요.</p>
+  <ul class="points">
+    <li><b>사람들은 '행사 · 공연 정보'를 찾아 들어와요.</b> 윈터 페스타와 공연 총정리가 51%예요. 전시 소개 글 11개를 합친 것(315회)보다 많아요.</li>
+    <li><b>추천 결과로 자주 나오는 전시의 글이 적게 읽혀요.</b> 추천 1순위는 노마드 15건 · 인상파 12건인데(전체 32건), 두 글은 24회씩이에요. 추천 결과와 블로그 글이 서로 손님을 보내 주지 못하고 있어요 (상상).</li>
+  </ul>
+
+  <h2>3. 블로그 → 서비스, 어디서 끊기나</h2>
+  <table style="margin-top:12px">
+    <tr><th>기간</th><th class="n">블로그 순방문자</th><th class="n">블로그 링크 방문</th><th class="n">추천 결과</th><th class="n">사후 설문</th></tr>
+    <tr><td>11/30~12/2</td><td class="n">248</td><td class="n">확인 못 함 *</td><td class="n"><b>13</b> (5.2%)</td><td class="n">2</td></tr>
+    <tr><td>12/3~12/6</td><td class="n">203</td><td class="n">확인 못 함 *</td><td class="n">0</td><td class="n">0</td></tr>
+    <tr><td>12/7~12/8</td><td class="n">105</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+  </table>
+  <p class="note">* 방문 기록은 12/7부터 남아요. 12/7~12/9 '방문' 시트의 blog 줄 2개는 모두 팀원 브라우저(익명 ID가 team…)라서 뺐어요.</p>
+  <ul class="points">
+    <li><b>집계 오류는 아니에요.</b> 12/9에 확인했어요: 글 14개 중 13개 끝에 <code>?src=blog</code> 설문 링크가 걸려 있고(어린이체험관만 예매 링크), 로그인 안 한 브라우저로 열었을 때 '방문' 시트에 바로 한 줄이 생겼어요.</li>
+    <li><b>12/3부터 링크를 누르는 사람이 없어요.</b> 그 전 13건은 글 7개를 한꺼번에 올린 직후에 몰려 있어요. 지인이 먼저 눌러 봤을 가능성도 있지만, 그때는 익명 ID가 없어서 확인 못 함이에요.</li>
+    <li><b>글 끝 링크까지 내려오지 않는 것 같아요 (상상).</b> 많이 읽힌 글이 행사 · 공연 정보 글이라, 읽는 사람이 날짜 · 장소만 보고 나갈 가능성이 커요.</li>
+  </ul>
+
+  <h2>4. 블로그로 들어와 추천 받은 13건</h2>
+  <div class="two">
+    <div>
+      <h3>동행</h3>
+      <div class="bars" style="grid-template-columns:90px 1fr 70px">
+        <span>가족</span><div class="bar" style="width:100%"></div><span class="num">11<small>85%</small></span>
+        <span>커플 · 친구</span><div class="bar" style="width:18%"></div><span class="num">2<small>15%</small></span>
+        <span>혼자</span><div class="bar gray" style="width:0"></div><span class="num">0<small>0%</small></span>
+      </div>
+      <p class="note">전체 32건에서는 가족 41% · 혼자 38%예요.</p>
+    </div>
+    <div>
+      <h3>추천 1순위 전시</h3>
+      <div class="bars" style="grid-template-columns:90px 1fr 70px">
+        <span>노마드</span><div class="bar" style="width:100%"></div><span class="num">6<small>46%</small></span>
+        <span>인상파</span><div class="bar" style="width:67%"></div><span class="num">4<small>31%</small></span>
+        <span>미틸라</span><div class="bar" style="width:33%"></div><span class="num">2<small>15%</small></span>
+        <span>식객</span><div class="bar" style="width:17%"></div><span class="num">1<small>8%</small></span>
+      </div>
+    </div>
+  </div>
+  <table style="margin-top:18px">
+    <tr><th>조건</th><th class="n">건수 (13건 중)</th></tr>
+    <tr><td>머물 시간 60분 / 120분</td><td class="n">11 / 2</td></tr>
+    <tr><td>유료 괜찮음 / 무료만</td><td class="n">7 / 6</td></tr>
+    <tr><td>관심 주제에 '명화 · 그림' 포함</td><td class="n">10</td></tr>
+    <tr><td>관심 주제에 '포토존 · 인증' / '체험' 포함</td><td class="n">4 / 3</td></tr>
+    <tr><td>추천 결과까지 걸린 시간 (중간값)</td><td class="n">9초</td></tr>
+    <tr><td>사후 설문 (기대 부합 · 친구 추천)</td><td class="n">2건 · 5/5, 4/4</td></tr>
+  </table>
+  <ul class="points">
+    <li><b>블로그 손님은 '가족 · 1시간 · 명화'예요.</b> 13건 중 가족 11건, 60분 11건, 명화 · 그림 10건이에요. 블로그 글도 가족 기준(아이와 갈 때, 유모차, 주차)으로 쓰면 맞을 수 있어요 (상상).</li>
+    <li><b>설문 2건은 모두 4점 이상이에요.</b> 다만 2건이라 만족도를 말하기에는 너무 적어요.</li>
+  </ul>
+
+  <h2>5. 대시보드 블로그 노출 연동 (12/9 고침)</h2>
+  <table style="margin-top:12px">
+    <tr><th style="width:14%;white-space:nowrap">항목</th><th>내용</th></tr>
+    <tr><td>문제</td><td>대시보드 '블로그 노출'이 12/7부터 비어 있었어요. 대시보드가 팀 저장소 파일을 직접 읽지 못하고(GitHub 앱 연결 안 됨), 12/7 오후 2:41에 저장한 사본(12/6까지)만 보여 줬어요.</td></tr>
+    <tr><td>고친 것</td><td>시트 '일별 노출' 탭에 <code>날짜 | blog | 순방문자수</code> 줄을 넣어요. 대시보드 코드는 고치지 않았어요. 12/7(49) · 12/8(56)을 넣었고 대시보드에 나오는 걸 확인했어요.</td></tr>
+    <tr><td>앞으로</td><td>매일 아침 9시대에 전날 순방문자수를 자동으로 넣어요. 빠진 날은 다음 실행 때 채워져요.</td></tr>
+    <tr><td>기준</td><td>순방문자수예요. 블로그 통계 첫 화면의 '방문 횟수'(12/7 63회)보다 작게 나와요.</td></tr>
+  </table>
+
+  <h2>6. 다음 주에 할 일 (제안, 상상)</h2>
+  <table style="margin-top:12px">
+    <tr><th style="width:24%">문제</th><th>할 일</th><th style="width:24%">확인할 숫자</th></tr>
+    <tr><td>12/3부터 블로그 → 추천 0건</td><td>링크를 글 끝 한 곳에서 도입부 바로 아래로도 올리고, "1시간 남았을 때 볼 전시 30초 만에"처럼 누를 이유를 한 줄 붙이기</td><td>블로그 링크 방문자 (하루 1명 이상)</td></tr>
+    <tr><td>많이 읽히는 글 = 행사 · 공연 정보</td><td>윈터 페스타 · 공연 글에 "행사 보고 남는 시간에 볼 전시" 연결 문단 넣기 (윈터 페스타는 12/18 시작이라 그 전에)</td><td>윈터 페스타 글 → 추천 결과</td></tr>
+    <tr><td>추천 1순위 전시 글이 덜 읽힘</td><td>노마드 · 인상파 글 제목을 가족 · 무료 · 1시간 같은 검색어로 다시 쓰기</td><td>두 글 조회수 (지금 24회씩)</td></tr>
+    <tr><td>글마다 효과를 나눠 볼 수 없음</td><td>글마다 다른 유입 값 붙이기 (예: <code>?src=blog_winter</code>). 대시보드가 blog로 묶어 세도록 팀원과 상의</td><td>글별 링크 방문</td></tr>
+    <tr><td>식객 12/13 종료</td><td>종료 다음 날 제목에 [전시 종료] 붙이기 (자동 작업 있음)</td><td>-</td></tr>
+  </table>
+
+  <h2>7. 이 리포트의 한계</h2>
+  <div class="limits">
+    <ul class="points" style="margin-top:4px">
+      <li><b>12/6까지는 블로그 링크 방문 기록이 없어요.</b> 그래서 11/30~12/6은 '노출 → 추천'만 볼 수 있고, 링크를 누르고 추천 전에 나간 사람은 확인 못 함이에요.</li>
+      <li><b>추천 13건은 익명 ID가 없어요.</b> 같은 사람이 여러 번 받았는지, 팀원 · 지인이 시험했는지 확인 못 함이에요.</li>
+      <li><b>글별 조회수는 날짜별 '조회수 순위'를 더한 값이에요.</b> 하루에 순위 밖으로 밀린 글이 있으면 조금 작게 나올 수 있어요. 순방문자가 아니라 조회수라서 1번 표와 단위가 달라요.</li>
+      <li><b>숫자가 작아요.</b> 추천 13건, 설문 2건이라 비율이 한두 건에 크게 흔들려요.</li>
+      <li><b>블로그 유입 검색어 · 체류 시간은 보지 않았어요.</b> 글을 어디까지 읽었는지는 확인 못 함이에요.</li>
+    </ul>
+  </div>
+  <p class="src">자료 출처: 네이버 블로그 통계 — 일간 순방문자수 · 방문 횟수 · 날짜별 조회수 순위(11/27~12/8, 12/9 오후 확인) · 설문 대시보드 일별 통계 · 시트 기록(추천+설문 32건, 방문 51건, 일별 노출) · 블로그 글 14개의 설문 링크(12/9 확인). 블로그 주소와 계정은 적지 않았어요.</p>
+</main>
+</body>
+</html>
