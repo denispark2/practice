@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전시 보고 맛집까지 시안</title>
+<!-- 가게 133곳: 신희연/맛집추천/가게데이터 (11.30~12.14). 도보 분: 같은 자료 (5·18민주광장 출발), "약"은 직선거리 추정 25곳. 좌표: 신희연 storelist(출처) 100곳 + 네이버 장소 33곳(2026-12-15). 길 모양: OpenStreetMap 데이터로 계산. 전시와 가게 짝은 시안 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+<style>/*CSS*/</style>
+<style>
+:root{color-scheme:light}
+html{scroll-behavior:smooth}
+body{background:#E4E9F2;color:#16213A;padding:0;margin:0;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+.duo{display:flex;justify-content:center;align-items:flex-start;gap:32px;padding:28px 16px}
+.ph{width:390px;max-width:100%;background:#F5F6F8;border-radius:32px;padding:24px 16px 20px;box-shadow:0 12px 36px rgba(9,48,118,.14);box-sizing:border-box;min-width:0}
+.eat{margin:24px 0 0}.eat h2,.way h2{font-size:22px;font-weight:800;color:#093076;line-height:1.35;margin:0 4px;text-align:left}
+.eat>p,.way>p{font-size:14px;color:#4B5565;margin:4px 4px 12px;line-height:1.5}
+.s{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid transparent;border-radius:20px;padding:10px;margin:0 0 10px;cursor:pointer;box-shadow:0 1px 3px rgba(9,48,118,.06);box-sizing:border-box}
+.s[aria-pressed=true]{border-color:#1A5CFA;background:#F7FAFF}
+.s:focus-visible,.back:focus-visible,.pick button:focus-visible,.tabs button:focus-visible{outline:2px solid #1A5CFA;outline-offset:2px}
+.fpic{position:relative;width:92px;height:108px;border-radius:12px;background:#EEF1F6;display:grid;place-items:center;overflow:hidden;font-size:13px;font-weight:700;color:#4B5565;text-align:center;line-height:1.4}
+.fpic img{position:absolute;inset:0;max-width:none;width:100%;height:100%;object-fit:contain;display:block}
+.ep{display:inline-block;font-size:12px;font-weight:700;color:#8A5300;background:#FFF3D6;border-radius:999px;padding:2px 10px}
+.s .w{display:block;font-size:15px;font-weight:700;color:#093076;line-height:1.4;margin:6px 0 4px;word-break:keep-all}
+.s .n{display:block;font-size:13px;font-weight:700;color:#16213A}.s .i{display:block;font-size:13px;color:#4B5565;line-height:1.45}
+.mapb{position:relative;border-radius:22px;overflow:hidden;background:#F4F5F3;height:430px}
+#map{position:absolute;inset:0;font-family:inherit}
+.fail{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.6;color:#4B5565;padding:24px}.fail[hidden]{display:none}
+.all{position:absolute;left:10px;bottom:10px;z-index:3;font:inherit;font-size:13px;font-weight:700;color:#093076;background:#fff;border:0;border-radius:999px;min-height:38px;padding:0 14px;box-shadow:0 1px 5px rgba(0,0,0,.22);cursor:pointer}
+.mk{display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.mk b{font-size:13px;font-weight:700;line-height:1.3;border-radius:999px;padding:4px 11px;white-space:nowrap;color:#093076;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.mk i{width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#fff;border:5px solid #1A5CFA;box-shadow:0 1px 3px rgba(0,0,0,.3);margin:0 0 4px}
+.mk.end{z-index:2}.mk.end b{color:#fff;background:#D6336C;font-size:14px;padding:5px 13px}.mk.end svg{display:block;margin-top:3px}
+.tabs[hidden]{display:none}.way>.mc{font-size:11px;color:#4B5565;margin:6px 4px 0;text-align:right}.mc a{color:inherit}
+.up{position:sticky;bottom:16px;z-index:5;display:flex;justify-content:flex-end;margin-top:8px;pointer-events:none}
+.up button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:999px;background:#093076;color:#fff;font:inherit;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(9,48,118,.3);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.up button.on{opacity:1;visibility:visible;pointer-events:auto}.up button:focus-visible{outline:2px solid #1A5CFA;outline-offset:2px}
+.nv{display:flex;align-items:center;justify-content:center;min-height:52px;margin:12px 0 0;border-radius:14px;background:#067A3B;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.nv:focus-visible,.all:focus-visible{outline:2px solid #1A5CFA;outline-offset:2px}
+.sum{display:flex;align-items:baseline;gap:8px;margin:14px 4px 10px}.sum b{font-size:26px;font-weight:800;color:#093076}.sum span{font-size:14px;color:#4B5565}
+.st{list-style:none;margin:0;padding:4px 14px;background:#fff;border-radius:20px}
+.st li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:12px 0;font-size:15px;font-weight:700;color:#16213A;line-height:1.45}
+.st li+li{border-top:1px solid #E6EAF1}.st i{width:26px;height:26px;border-radius:50%;background:#1A5CFA;color:#fff;font-style:normal;font-size:13px;font-weight:700;display:grid;place-items:center}
+.st li:last-child i{background:#D6336C}.st small{display:block;font-size:13px;font-weight:400;color:#4B5565}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:13px;font-weight:700;color:#093076;background:#fff;border:1px solid #DCE3F0;border-radius:999px;min-height:38px;padding:0 14px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#093076;color:#fff;border-color:#093076}
+.back{display:none;width:100%;min-height:48px;margin:12px 0 0;font:inherit;font-size:15px;font-weight:700;color:#093076;background:#fff;border:1px solid #C6D0E0;border-radius:14px;cursor:pointer}
+.pick{max-width:812px;margin:0 auto;padding:20px 16px 0;box-sizing:border-box}.pick p{font-size:13px;font-weight:700;color:#4B5565;margin:0 4px 8px}.pick .tabs{flex-wrap:wrap;margin:0;padding:2px}
+.near .tabs{flex-wrap:wrap;margin:0 0 8px;padding:2px 0;overflow:visible}
+.near .tabs.t2 button{font-weight:500;min-height:34px;padding:0 12px}
+.l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:64px;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid transparent;border-radius:16px;padding:10px 14px;margin:0 0 8px;cursor:pointer;box-sizing:border-box}
+.l[aria-pressed=true]{border-color:#1A5CFA;background:#F7FAFF}.l:focus-visible,.more:focus-visible{outline:2px solid #1A5CFA;outline-offset:2px}
+.l b{display:block;font-size:15px;font-weight:700;color:#16213A;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}.l small{display:block;font-size:13px;color:#4B5565;line-height:1.45}.l .mi{font-size:14px;font-weight:700;color:#093076;white-space:nowrap}
+.more{display:block;width:100%;min-height:48px;margin:4px 0 0;font:inherit;font-size:15px;font-weight:700;color:#093076;background:#fff;border:1px solid #C6D0E0;border-radius:14px;cursor:pointer}.more[hidden],.eat[hidden]{display:none}
+.cr{font-size:11px;color:#4B5565;line-height:1.6;margin:12px 4px 0}.cr a{color:inherit}
+@media(min-width:820px){.way{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:none}.mapb{height:clamp(240px,calc(100vh - 580px),430px)}}
+@media(max-width:819px){body{background:#F5F6F8}.pick{max-width:430px}.pick.off{display:none}.duo{padding:0;display:block}.ph{width:auto;max-width:430px;margin:0 auto;border-radius:0;box-shadow:none}.ph.off{display:none}.back{display:block}}
+</style></head><body>
+<div class="pick" id="pk"><p>시안용: 추천된 전시 바꿔 보기</p><div class="tabs" id="ex"></div></div>
+<main class="duo">
+<section class="ph" id="p1">
+  <header class="xhead"><p class="xsit">커플·친구와 2시간 · 유료+무료면</p><h1 class="xh" style="text-align:left">이 전시가 잘 맞아요</h1></header>
+  <div id="list"></div>
+  <div class="eat" id="eb"><h2 id="eh"></h2><p>전시에서 본 이야기와 어울리는 곳이에요. 누르면 가는 길이 나와요.</p><div id="eat"></div><p class="cr" id="cr"></p></div>
+  <div class="eat near"><h2>걸어서 갈 수 있는 맛집·카페</h2><p id="nc" aria-live="polite"></p><div class="tabs" id="kd" role="group" aria-label="식사 또는 카페"></div><div class="tabs t2" id="tg" role="group" aria-label="취향 고르기"></div><div id="near"></div><button type="button" class="more" id="more"></button></div>
+  <div class="up"><button type="button" id="up" aria-label="맨 위로" title="맨 위로"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button></div>
+</section>
+<section class="ph way off" id="p2">
+  <h2 id="wt"></h2><p id="ww"></p>
+  <div class="tabs" id="tabs" aria-label="가게 고르기"></div>
+  <div class="mapb"><div id="map" role="region"></div><p class="fail" id="fail" hidden>지도를 불러오지 못했어요.<br>아래 네이버 지도 버튼으로 볼 수 있어요.</p><button type="button" class="all" id="all">전체 길 보기</button></div>
+  <p class="mc">지도 <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · 자료 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
+  <div class="sum"><b id="mn"></b><span id="mm"></span></div>
+  <ol class="st" id="st"></ol>
+  <a class="nv" id="nv" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+  <button type="button" class="back" id="back">다른 가게 보기</button>
+</section>
+</main>
+<script>
+var answers={companion:"커플·친구"};
+/*FRONT*/
+var EX="@EX",ST="@ST",TG="@TG";
+var ex=0,S=[],cur=null,kind="전체",tag="",shown=10,day=seoulToday(),byId={};
+ST.forEach(function(s){byId[s.id]=s});
+EX=EX.filter(function(x){return day>=x.start&&day<=x.end});
+function mins(s){return(s.est?"약 ":"")+s.min+"분"}
+function kindOf(s){return s.ty?s.ty.split(",").join(" · "):s.k}
+function btn(c,v,t,on){return'<button type="button" class="'+c+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(t)+"</button>"}
+// 전시: 카드 + 이야기가 이어지는 가게
+function showEx(i){ex=i;var x=EX[i],d=D[x.n];
+  $id("ex").innerHTML=EX.map(function(e,k){return btn("",k,e.s,k===i)}).join("");
+  $id("list").innerHTML=card(d,day,new Date(day+"T00:00:00Z").getUTCDay(),"",x.rz,0).split(POSTER_BASE+d.img).join(x.img);
+  S=x.st.map(function(p){return Object.assign({},byId[p.id],p)});$id("eb").hidden=!S.length;
+  $id("eh").textContent=x.s+" 보고, 이어지는 맛집·카페";
+  $id("eat").innerHTML=S.map(function(s){return'<button type="button" class="s" data-id="'+s.id+'"><span class="fpic">'+(s.img?'<img src="'+s.img+'" alt="'+esc(s.n+" "+s.menu)+'">':"사진<br>준비 중")+'</span><span><span class="ep">'+esc(s.ep)+'</span><span class="w">'+esc(s.why)+'</span><span class="n">'+esc(s.n)+'</span><span class="i">'+esc(s.menu)+"<br>광장에서 걸어서 "+mins(s)+"</span></span></button>"}).join("");
+  var c=S.filter(function(s){return s.cr});$id("cr").innerHTML=c.length?"사진: "+c.map(function(s){return esc(s.n)+' <a href="'+s.cr[2]+'" target="_blank" rel="noopener">'+s.cr[0]+"</a> ("+s.cr[1]+")"}).join(" · "):"";
+  pick(S[0]||near()[0])}
+// 가까운 가게 목록: 식사·카페 → 취향 태그 → 가까운 순
+function near(){return ST.filter(function(s){return(kind==="전체"||s.k===kind)&&(!tag||s.tg.indexOf(tag)>=0)}).sort(function(a,b){return a.min-b.min||a.n.localeCompare(b.n,"ko")})}
+function showNear(){var a=near();
+  $id("kd").innerHTML=["전체","식사","카페"].map(function(k){return btn("",k,k,k===kind)}).join("");
+  $id("tg").innerHTML=kind==="전체"?"":TG[kind].map(function(g){return btn("",g[0],g[1],g[0]===tag)}).join("");
+  $id("nc").textContent="5·18민주광장에서 가까운 순 · "+a.length+"곳";
+  $id("near").innerHTML=a.slice(0,shown).map(function(s){return'<button type="button" class="l" data-id="'+s.id+'" aria-pressed="'+(cur&&cur.id===s.id)+'"><span><b>'+esc(s.n)+"</b><small>"+esc(kindOf(s))+(s.tg.length?" · "+s.tg.map(function(g){return"#"+TG.all[g]}).join(" "):"")+'</small></span><span class="mi">'+mins(s)+"</span></button>"}).join("");
+  var left=a.length-shown;$id("more").hidden=left<=0;$id("more").textContent=Math.min(10,left)+"곳 더 보기"}
+$id("ex").onclick=function(e){var b=e.target.closest("button");if(b)showEx(+b.dataset.v)};
+$id("kd").onclick=function(e){var b=e.target.closest("button");if(b){kind=b.dataset.v;tag="";shown=10;showNear();$id("kd").querySelector("[aria-pressed=true]").focus()}};
+$id("tg").onclick=function(e){var b=e.target.closest("button");if(b){var v=b.dataset.v;tag=tag===v?"":v;shown=10;showNear();$id("tg").querySelector('[data-v="'+v+'"]').focus()}};
+$id("more").onclick=function(){var k=shown;shown+=10;showNear();$id("near").children[k].focus()};
+$id("list").addEventListener("click",function(e){var t=e.target.closest(".rr,.rz");if(t){t.dataset.t=Date.now();return tipNext(t)}var c=e.target.closest(".go");if(c)window.open(c.dataset.url,"_blank","noopener")});
+$id("list").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.closest(".rr,.rz,.go")){e.preventDefault();e.target.click()}});
+
+// ── 2D 지도: 끌어서 옮기고 확대할 수 있음 (OpenStreetMap 데이터, OpenFreeMap 지도) ──
+var PLAZA=[126.91935,35.1475],map=null,ready=false,marks=[];
+function line(c){return{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:c}}}
+function mark(cls,html,at,anchor,off){var e=document.createElement("div");e.className="mk "+cls;e.innerHTML=html;var m=new maplibregl.Marker({element:e,anchor:anchor,offset:off||[0,0]}).setLngLat(at).addTo(map);marks.push(m)}
+function view(){if(!map)return;map.resize();var b=new maplibregl.LngLatBounds();cur.r.concat([PLAZA]).forEach(function(p){b.extend(p)});map.fitBounds(b,{padding:{top:82,bottom:100,left:68,right:68},maxZoom:17,animate:false})}
+function draw(){if(!map||!cur)return;var s=cur;marks.forEach(function(m){m.remove()});marks=[];
+  mark("","<i></i><b>5·18민주광장</b>",PLAZA,"top",[0,-8]);
+  mark("end","<b>"+esc(s.n)+'</b><svg width="26" height="33" viewBox="0 0 26 33" aria-hidden="true"><path d="M13 32C13 32 25 20 25 12.5a12 12 0 0 0-24 0C1 20 13 32 13 32z" fill="#D6336C" stroke="#fff" stroke-width="1.5"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/></svg>',s.r[s.r.length-1],"bottom");
+  if(ready)map.getSource("way").setData(line(s.r));view()}
+function fail(){$id("fail").hidden=false;$id("all").hidden=true}
+function start(){
+  if(!window.maplibregl)return fail();
+  fetch("https://tiles.openfreemap.org/styles/bright").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(st){
+    st.layers=st.layers.filter(function(l){return!/shield|oneway|boundary|^building-top$/.test(l.id)});
+    st.layers.forEach(function(l){var p=l.paint=l.paint||{},y=l.layout;
+      if(y&&y["text-field"])y["text-field"]=["coalesce",["get","name:ko"],["get","name"]];
+      if(y&&y["text-font"])y["text-font"]=["Noto Sans Regular"];
+      if(l.id==="poi_transit")l.filter=["all",["==",["geometry-type"],"Point"],["match",["get","class"],["railway","rail"],true,false]];
+      if(/^poi_r/.test(l.id))l.filter=["all",l.filter||true,["!=",["get","class"],"bus"]];
+      if(l.id==="background")p["background-color"]="#F4F5F3";
+      if(l.id==="building"){p["fill-color"]="#E9EAE8";p["fill-outline-color"]="#D5D8D6"}
+      if(/casing/.test(l.id)&&l.type==="line")p["line-color"]="#D3D7DC";
+      else if(/^(highway|bridge|tunnel)-(primary|trunk|secondary|trunk-primary|secondary-tertiary)$/.test(l.id))p["line-color"]="#FFEFB8"});
+    map=new maplibregl.Map({container:"map",style:st,center:PLAZA,zoom:15.5,minZoom:13,maxZoom:19,dragRotate:false,pitchWithRotate:false,touchPitch:false,attributionControl:false,
+      locale:{"NavigationControl.ZoomIn":"확대","NavigationControl.ZoomOut":"축소","Map.Title":"지도"}});
+    map.touchZoomRotate.disableRotation();map.keyboard.disableRotation();
+    map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
+    map.on("load",function(){
+      var rd={"line-cap":"round","line-join":"round"};
+      map.addSource("way",{type:"geojson",data:line(cur.r)});
+      map.addLayer({id:"way0",type:"line",source:"way",layout:rd,paint:{"line-color":"#fff","line-width":10}});
+      map.addLayer({id:"way1",type:"line",source:"way",layout:rd,paint:{"line-color":"#1A5CFA","line-width":6}});
+      ready=true;draw()});
+    draw()}).catch(fail)}
+function pick(s,open){cur=s;var x=EX[ex],hall=D[x.n].m.split(" · ")[0];
+  $id("wt").textContent=s.n+" 가는 길";$id("ww").textContent=s.why||kindOf(s);
+  $id("mn").textContent="걸어서 "+mins(s);$id("mm").textContent=(s.m?s.m+"m · ":"")+"5·18민주광장에서";
+  $id("st").innerHTML="<li><i>1</i><div>"+esc(hall)+"에서 나와요</div></li><li><i>2</i><div>분수대가 있는 5·18민주광장으로 가요<small>여기서부터 걸어서 "+mins(s)+"</small></div></li><li><i>3</i><div>"+esc(s.n)+" 도착<small>"+esc(s.ad)+(s.menu?"<br>"+esc(s.menu):"")+"</small></div></li>";
+  $id("nv").href="https://map.naver.com/p/entry/place/"+s.id;$id("map").setAttribute("aria-label","5·18민주광장에서 "+s.n+"까지 가는 길 지도");
+  var t=S.some(function(q){return q.id===s.id})?S:S.concat([s]);$id("tabs").hidden=t.length<2;
+  $id("tabs").innerHTML=t.map(function(q){return'<button type="button" data-id="'+q.id+'">'+esc(q.n)+"</button>"}).join("");
+  document.querySelectorAll(".s,.l,#tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.id===s.id)});
+  if(open){back=open;$id("p2").classList.remove("off");if(innerWidth<820){$id("p1").classList.add("off");$id("pk").classList.add("off");scrollTo({top:0,behavior:"instant"})}}
+  var b=$id("tabs").querySelector("[aria-pressed=true]");if(b)$id("tabs").scrollLeft=b.offsetLeft-$id("tabs").offsetLeft-60;draw()}
+var back=null;
+function find(id){return S.filter(function(s){return s.id===id})[0]||byId[id]}
+$id("eat").onclick=$id("near").onclick=function(e){var b=e.target.closest("[data-id]");if(b)pick(find(b.dataset.id),b)};
+$id("tabs").onclick=function(e){var b=e.target.closest("button");if(b){pick(find(b.dataset.id));$id("tabs").querySelector("[aria-pressed=true]").focus()}};
+$id("back").onclick=function(){$id("p1").classList.remove("off");$id("pk").classList.remove("off");$id("p2").classList.add("off");if(back){back.scrollIntoView({block:"center",behavior:"instant"});back.focus({preventScroll:true})}};
+// 맛집 목록까지 내려오면 맨 위로 버튼이 보임
+function upShow(){$id("up").classList.toggle("on",scrollY>300)}
+addEventListener("scroll",upShow,{passive:true});$id("up").onclick=function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"})};
+$id("all").onclick=view;addEventListener("resize",view);
+showNear();showEx(0);start();
+</script></body></html>

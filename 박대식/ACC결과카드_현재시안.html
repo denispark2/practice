@@ -59,7 +59,7 @@ summary{cursor:pointer;font-size:13px;color:#a9d2ff;min-height:28px;display:flex
 /* 2026-12-02 상세정보 한 줄씩 */
 .rr{cursor:pointer;min-height:44px;align-items:center;margin:0 -4px;padding:0 4px;border-radius:8px}
 .rr::before{margin-top:0}
-.rr .rvx{flex:1 1 auto;line-height:1.45;padding:4px 0}   /* 긴 정보(통합관람권)는 두 줄로 접혀도 다 보이게 */
+.rr .rvx{flex:1 1 auto;line-height:1.45;padding:4px 0}   /* 긴 정보는 두 줄로 접혀도 다 보이게 */
 .rr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 @media (prefers-reduced-motion:reduce){.rvx{transition:none}}
 /* 2026-12-02 좌상단: 입장 마감 배지 (+새 전시) */
@@ -290,7 +290,7 @@ body{background:#F1F4F9;color:#16213A;padding:0}
 <div id="who">누구와</div><div id="tp">관심 주제(2개까지)</div><button type="button" id="opn" aria-pressed="false">카드 글 모두 펼치기</button>
 </div>
 <div id="list"></div>
-<p class="ft">카드 내용은 2026-12-14에 설문 코드에서 옮김</p>
+<p class="ft">카드 내용은 2026-12-15에 설문 코드에서 옮김</p>
 </main>
 <script>
 var answers={companion:"가족"};
@@ -298,10 +298,10 @@ var POSTER_BASE = "https://raw.githubusercontent.com/denispark2/daesik/main/acc_
 var ACC = "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=";
 // 카드 내용: ACC결과카드_최종시안.html 그대로. key = Code.gs EXHIBITIONS 이름
 var D = {
-"인상파, 찬란한 순간들":{img:"impressionism_card.jpg",combo:1,url:ACC+"EM_0000009913",t:"인상파, 찬란한 순간들",tags:["명화·원화","사진·포토존","굿즈·쇼핑"],start:"2026-09-23",m:"문화창조원 복합전시 6·7관 · 60분 · 성인 13,000원",close:[18,20],entry:-60,tips:["주말 매표 대기, 사전 예매 권장","QR 오디오 해설, 개인 이어폰 필요"],pos:"모네·고흐 원화를 직접 봄",neg:"작품 수가 적어 금방 끝남",more:"청소년·어린이 10,000원 · 전시해설 11:00·14:00·16:00 · 메인 3점: 모네 수련, 고흐 양귀비, 르누아르 장미"},
+"인상파, 찬란한 순간들":{img:"impressionism_card.jpg",url:ACC+"EM_0000009913",t:"인상파, 찬란한 순간들",tags:["명화·원화","사진·포토존","굿즈·쇼핑"],start:"2026-09-23",m:"문화창조원 복합전시 6·7관 · 60분 · 성인 13,000원",close:[18,20],entry:-60,tips:["무료 도슨트 강연 11·14·16시, B3 대나무정원 (선착순 70명)","주말 매표 대기, 사전 예매 권장","QR 오디오 해설, 개인 이어폰 필요"],pos:"모네·고흐 원화를 직접 봄",neg:"작품 수가 적어 금방 끝남",more:"청소년·어린이 10,000원 · 도슨트 강연 11:00·14:00·16:00 · 메인 3점: 모네 수련, 고흐 양귀비, 르누아르 장미"},
 "길 위의 노마드":{img:"nomad_card.jpg",url:ACC+"EM_0000009132",t:"길 위의 노마드",tags:["체험형","전통공예·문양","몰입·미디어아트"],start:"2025-11-25",m:"아시아문화박물관 상설전시실 1 · 60분 · 무료",close:[18,20],tips:["넓은 규모, 구역 순서대로 관람","의복 체험 대기 있음"],q:"입구 위치 (확인 필요)",pos:"체험이 많아 지루하지 않음",neg:"붐비면 천천히 보기 어려움",more:"카라반사라이 → 바자르 → 초원 → 360도 영상"},
 "몬순으로 열린 세계":{img:"monsoon_card.jpg",url:ACC+"EM_0000007015",t:"몬순으로 열린 세계",tags:["역사·문명교류","체험형","자연·환경"],start:"2024-01-30",end:"2026-12-31",closed:["2026-11-30","2026-12-09"],m:"아시아문화박물관 상설전시실 2 · 45분 · 무료",close:[18,20],tips:["새 주제전시 《생활에 깃든 솜씨》도 같은 전시실","대나무 상자·부채 등 한국 공예품 66점","예상보다 긴 관람 시간","VR 대기 있음"],pos:"영상·VR·향 체험이 다양함",neg:"붐빌 때 차분히 보기 어려움",more:"노마드와 이어진 전시실. 항해 → 향신료 → 체험존 → VR"},
-"식객: 맛의 뒤편":{img:"sikgaek_card.jpg",combo:1,url:ACC+"EM_0000009927",t:"식객: 맛의 뒤편",tags:["만화·음식","데이트·커플","굿즈·쇼핑"],start:"2026-09-17",end:"2026-12-13",m:"어린이문화원 다목적홀 · 45분 · 일반 10,000원",close:[18,18],entry:"17:30",tips:["한 방향 동선","할인 다수 (문화패스 5,000원)"],pos:"만화를 몰라도 쉽게 즐김",neg:"전시 규모가 작음",more:"만 6세 이하 무료 · 할인 중복 불가 · 흑백 원화 → 염전 미니어처 → QR 메뉴 추천 → 작업실"},
+"식객: 맛의 뒤편":{img:"sikgaek_card.jpg",url:ACC+"EM_0000009927",t:"식객: 맛의 뒤편",tags:["만화·음식","데이트·커플","굿즈·쇼핑"],start:"2026-09-17",end:"2026-12-13",m:"어린이문화원 다목적홀 · 45분 · 일반 10,000원",close:[18,18],entry:"17:30",tips:["한 방향 동선","할인 다수 (문화패스 5,000원)"],pos:"만화를 몰라도 쉽게 즐김",neg:"전시 규모가 작음",more:"만 6세 이하 무료 · 할인 중복 불가 · 흑백 원화 → 염전 미니어처 → QR 메뉴 추천 → 작업실"},
 "2026 ACC 미래상: 김영은":{img:"kimyoungeun_card.jpg",url:ACC+"EM_0000009929",t:"김영은 《이동하는 소리》",tags:["소리·청각","현대미술·기술","데이트·커플"],start:"2026-09-03",m:"문화창조원 복합전시 1관 · 60분 · 무료",close:[18,20],tips:["매시 정각 시작","리플렛 사전 확인 권장"],q:"입구 위치 (확인 필요)",pos:"스피커에 둘러싸인 소리 몰입",neg:"주제가 어렵게 느껴짐",more:"헤드폰 시 낭송 → 스피커 공간. 자리마다 다른 소리"},
 "미틸라 회화":{img:"mithila_card.jpg",url:ACC+"EM_0000009948",t:"미틸라 회화",tags:["여성·삶의이야기","체험형","전통공예·문양"],start:"2026-08-20",m:"아시아문화박물관 기획전시실 2 · 20분 · 무료",close:[18,20],tips:["안내 영상 먼저 관람 권장","그리기 체험 대기 있음"],pos:"촘촘한 문양과 선명한 색채",neg:null,negNone:"뚜렷한 불만 후기 없음",more:"노마드·몬순과 같은 건물"},
 "사변적 공동체":{img:"speculative_card.jpg",url:ACC+"EM_0000010284",t:"사변적 공동체",tags:["현대미술·기술","무료","재미·신기"],start:"2026-11-19",end:"2026-11-29",m:"문화창조원 창제작 스튜디오 · 40분 · 무료",close:[18,20],tips:[],pos:"제목보다 쉬운 전시",neg:null,negNone:"부정 후기 없음"},
@@ -379,14 +379,14 @@ function situationText(a){
 function resNote(a,route){   // 유료도 괜찮다고 했는데 무료 전시만 나왔을 때
   if(a.paid!=="괜찮음"||!(a.topics||[]).length||!route.length)return"";
   return route.every(function(n){return D[n]&&isFree(D[n])})?"유료까지 봤는데 지금 상황엔 무료 전시가 더 잘 맞아요":""}
-function card(d,day,w,bl,combo,rz,tone){   // rz = 추천 이유 [{h,e}, …], tone = 여러 전시일 때 바탕색 번호(1~3)
+function card(d,day,w,bl,rz,tone){   // rz = 추천 이유 [{h,e}, …], tone = 여러 전시일 때 바탕색 번호(1~3)
   var p=String(d.m||"").split(" · ").map(function(s){return s.trim()}),fee=feeOf(d),
     min=p.filter(function(s){return/^\d+\s*분$/.test(s)})[0]||"",
     price=/무료/.test(fee)?"무료":(fee?"유료\n"+fee:"유료"),
     tl=(isNew(d,day)?'<span class="new">새 전시</span>':"")+badges(d,day),
     img=POSTER_BASE+d.img;
   var fact=function(k,name,val,warn){return'<div class="xf">'+ico(k)+'<span class="xfl">'+name+'</span><span class="xfv">'+esc(val)+(warn?'<span class="xw">'+esc(warn)+"</span>":"")+"</span></div>"};
-  var tips=(combo?["통합관람권(인상파+식객) 15,000원, 식객 매표소 구매"]:[]).concat(d.tips||[]);
+  var tips=d.tips||[];
   return'<section class="xg'+(tone?" tone-"+tone:"")+'" aria-label="'+esc(d.t)+'">'+
     '<div class="xb go" role="link" tabindex="0" data-url="'+esc(d.url)+'" aria-label="'+esc(d.t)+' ACC 공식 안내 열기">'+
       '<img class="xb-bg" src="'+img+'" alt="" loading="lazy"><img class="xb-p" src="'+img+'" alt="" loading="lazy">'+
@@ -795,10 +795,10 @@ function state(n){var x=R.E[n],d=D[n];if(!x)return"none";if(day<x.start)return"p
   if(x.closed&&day>=x.closed[0]&&day<=x.closed[1])return"rest";return"on"}
 function item(n,s){var d=D[n],w=new Date(day+"T00:00:00Z").getUTCDay(),x=s.o[n];answers={companion:who};
   var rz=slides(n,{companion:who,topics:tps,date:R.day(day)}),st=state(n);
-  var tips=(d.combo?["통합관람권(인상파+식객) 15,000원, 식객 매표소 구매"]:[]).concat(d.tips||[]);
+  var tips=d.tips||[];
   var li=function(a){return"<ul>"+a.join("")+"</ul>"};
   return'<div class="it"><p class="cnt">'+(st==="on"?"선택지 "+s.total+"가지 중 <b>"+(x?x.n:0)+"번</b> 나와요":st==="pre"?"<b>"+md(R.E[n].start)+"</b>부터 나와요":"<b>"+md(addDays(R.E[n].closed[1],1))+"</b>부터 다시 나와요")+"</p>"+
-    card(d,day,w,"",d.combo,rz,0).split(POSTER_BASE+d.img).join(IMG[d.img]||POSTER_BASE+d.img)+
+    card(d,day,w,"",rz,0).split(POSTER_BASE+d.img).join(IMG[d.img]||POSTER_BASE+d.img)+
     '<details class="txall"'+(open?" open":"")+'><summary>이 카드에 나오는 글 전부</summary>'+
     (x?Object.keys(x.why).map(function(k){return"<h3>"+esc(k)+"</h3>"+li(Object.keys(x.why[k]).map(function(h){return"<li>"+esc(h)+(x.why[k][h]?"<small>"+esc(x.why[k][h])+"</small>":"")+"</li>"}))}).join(""):"")+
     (tips.length?"<h3>관람 Tip</h3>"+li(tips.map(function(t){return"<li>"+esc(t)+"</li>"})):"")+"</details></div>"}

@@ -1,0 +1,14 @@
+import {spawn} from 'child_process';import fs from 'fs';const S=process.argv[2];
+const p=spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless','--use-angle=swiftshader','--enable-unsafe-swiftshader','--remote-debugging-port=9377','--user-data-dir='+S+'/pdf/prof2','about:blank']);
+const w=ms=>new Promise(r=>setTimeout(r,ms));let t;for(let i=0;i<40&&!t;i++){await w(300);try{t=(await(await fetch('http://127.0.0.1:9377/json')).json()).find(x=>x.type=='page')}catch{}}
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const q={},err=[];ws.onmessage=m=>{const j=JSON.parse(m.data);if(j.id)q[j.id](j.result||j);else if(j.method=='Runtime.exceptionThrown')err.push(j.params.exceptionDetails.exception?.description)};
+const c=(method,params={})=>new Promise(r=>{q[++id]=r;ws.send(JSON.stringify({id,method,params}))});const ev=async e=>(await c('Runtime.evaluate',{expression:e,returnByValue:true})).result.value;
+const shot=async n=>fs.writeFileSync(S+'/osm/'+n,Buffer.from((await c('Page.captureScreenshot')).data,'base64'));
+await c('Runtime.enable');await c('Page.enable');
+await c('Network.enable');const u="JSON.stringify([Math.round(scrollY),getComputedStyle(up).visibility,Math.round(up.getBoundingClientRect().right),Math.round(up.getBoundingClientRect().bottom),document.documentElement.scrollWidth])";
+for(const [W,H,m] of [[360,740,true],[390,800,true],[1280,720,false],[1280,900,false]]){await c('Emulation.setDeviceMetricsOverride',{width:W,height:H,deviceScaleFactor:1,mobile:m});
+await c('Page.navigate',{url:'file:///C:/Users/Administrator/Desktop/llm_local/'+encodeURIComponent('ACC식객_맛집동선_시안.html')});await w(3500);console.log(W,'처음',await ev(u));await ev("scrollTo({top:750,behavior:'instant'})");await w(500);console.log('중간',await ev(u));await shot('u'+W+'.png');if(W==1280)console.log('PC 네이버 버튼 아래끝',await ev('nv.getBoundingClientRect().bottom'),await ev('p2.scrollHeight-p2.clientHeight'));
+await ev("scrollTo({top:99999,behavior:'instant'})");await w(500);console.log('끝',await ev(u));await shot('e'+W+'.png');
+const r=JSON.parse(await ev("JSON.stringify([up.getBoundingClientRect().x+40,up.getBoundingClientRect().y+20])"));for(const t of ['mousePressed','mouseReleased'])await c('Input.dispatchMouseEvent',{type:t,x:r[0],y:r[1],button:'left',clickCount:1});await w(1500);console.log('누른 뒤',await ev(u));
+await ev("document.querySelectorAll('.s')[4].click()");await w(1500);await ev("scrollTo({top:99999,behavior:'instant'})");await w(1500);if(W==390)await shot('w390.png');console.log('순서',await ev("st.getBoundingClientRect().bottom<=nv.getBoundingClientRect().top"))}
+console.log('errors',err);ws.close();p.kill();process.exit()
