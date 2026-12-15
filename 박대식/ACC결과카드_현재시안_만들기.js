@@ -92,10 +92,10 @@ function state(n){var x=R.E[n],d=D[n];if(!x)return"none";if(day<x.start)return"p
   if(x.closed&&day>=x.closed[0]&&day<=x.closed[1])return"rest";return"on"}
 function item(n,s){var d=D[n],w=new Date(day+"T00:00:00Z").getUTCDay(),x=s.o[n];answers={companion:who};
   var rz=slides(n,{companion:who,topics:tps,date:R.day(day)}),st=state(n);
-  var tips=d.tips||[];
+  var tips=(d.combo?["통합관람권(인상파+식객) 15,000원, 식객 매표소 구매"]:[]).concat(d.tips||[]);
   var li=function(a){return"<ul>"+a.join("")+"</ul>"};
   return'<div class="it"><p class="cnt">'+(st==="on"?"선택지 "+s.total+"가지 중 <b>"+(x?x.n:0)+"번</b> 나와요":st==="pre"?"<b>"+md(R.E[n].start)+"</b>부터 나와요":"<b>"+md(addDays(R.E[n].closed[1],1))+"</b>부터 다시 나와요")+"</p>"+
-    card(d,day,w,"",rz,0).split(POSTER_BASE+d.img).join(IMG[d.img]||POSTER_BASE+d.img)+
+    card(d,day,w,"",d.combo,rz,0).split(POSTER_BASE+d.img).join(IMG[d.img]||POSTER_BASE+d.img)+
     '<details class="txall"'+(open?" open":"")+'><summary>이 카드에 나오는 글 전부</summary>'+
     (x?Object.keys(x.why).map(function(k){return"<h3>"+esc(k)+"</h3>"+li(Object.keys(x.why[k]).map(function(h){return"<li>"+esc(h)+(x.why[k][h]?"<small>"+esc(x.why[k][h])+"</small>":"")+"</li>"}))}).join(""):"")+
     (tips.length?"<h3>관람 Tip</h3>"+li(tips.map(function(t){return"<li>"+esc(t)+"</li>"})):"")+"</details></div>"}
